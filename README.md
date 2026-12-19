@@ -1,0 +1,59 @@
+# How I work with AI agents
+
+**[Download the English PDF](https://github.com/Majkey25/agentic-software-engineering/releases/latest/download/Agentic-Software-Engineering-EN.pdf)** · **[Stáhnout české PDF](https://github.com/Majkey25/agentic-software-engineering/releases/latest/download/Agentic-Software-Engineering-CS.pdf)** · [All editions](https://github.com/Majkey25/agentic-software-engineering/releases)
+
+Matěj Teplý · Revision 5 · 19 December 2026 · 81 pages
+
+I use T3 Code to work on an issue while reviewing several pull requests. This guide walks through what I delegate, how I verify the result and when I step in. The download links above always point to the latest release.
+
+| Start with a question | Pages | Try it |
+| --- | --- | --- |
+| What does an agent need before it starts? | 3–8 | Pick one task and reproduce the problem on the original build. |
+| How do I handle conflicting reviews? | 9–15 | Give each reviewer the same evidence. Turn a disagreement into a test. |
+| When does a swarm help? | 16–22 | [Reproduce a bug that appears only after two changes land together.](output/demo/thumbnail_order.py) |
+| What evidence belongs in a pull request? | 35–51 | Compare [the review template](output/rules/EN/cr.md) with a change you've shipped. |
+| How do I keep the same mistake out of the next PR? | 65–73 | Turn one review comment into a project rule and a regression test. |
+
+## Run the examples
+
+[Download the repository ZIP](https://github.com/Majkey25/agentic-software-engineering/archive/refs/heads/main.zip), extract it and run these commands from the folder containing this README. Both examples use only the Python 3 standard library.
+
+```sh
+python output/demo/thumbnail_order.py
+python output/demo/check_balance.py
+```
+
+**Page 21.** The simulation sorts two files while a thumbnail is loading. The fourth case prints `BUG REPRODUCED` because the thumbnail lands on the wrong file. The fifth uses the file ID and prints `OK`.
+
+**Page 36.** The second script checks [13 recorded inputs](output/demo/values.csv). Both versions reach zero on input 7. On input 8 the original stays at zero and the patch reaches −0.04 dB.
+
+<details>
+<summary>Page 47 · Test a browser download against two revisions of ByteNoise</summary>
+
+The [browser test](zdroje/test-download.cjs) requires Node.js, Playwright and Chromium. Run the commands from a fresh copy of the guide. They create two [ByteNoise](https://github.com/Majkey25/ByteNoise) folders next to it. Make sure the names `before` and `after` are free first.
+
+```sh
+git clone https://github.com/Majkey25/ByteNoise.git ../before
+git -C ../before checkout --detach bc1230e9cc3180f88009b1b11c015fc5b915983b
+git -C ../before worktree add --detach ../after e824ae2c4d17e57024855c48ad1810f7e9f75e51
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node zdroje/test-download.cjs ../before/docs ../after/docs
+```
+
+At both viewport widths (390 and 1440 px), the original download loses the byte `0D`. The fix preserves all four bytes and prevents a stale download after editing the input.
+
+</details>
+
+## Adapt the project templates
+
+Pick one language and adapt the four files to your project. Keep the existing rules, name the people who make decisions and include commands you have tested.
+
+| File | Purpose | English | Česky |
+| --- | --- | --- | --- |
+| `AGENTS.md` | How to start, verify work and hand it back | [EN](output/rules/EN/AGENTS.md) | [CS](output/rules/CS/AGENTS.md) |
+| `humans.md` | Who makes decisions about data, budgets and releases | [EN](output/rules/EN/humans.md) | [CS](output/rules/CS/humans.md) |
+| `style.md` | Coding conventions and regression tests | [EN](output/rules/EN/style.md) | [CS](output/rules/CS/style.md) |
+| `cr.md` | Review findings, screenshots and AI disclosure | [EN](output/rules/EN/cr.md) | [CS](output/rules/CS/cr.md) |
+
+The [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7540000217476096000/) includes the English PDF of Revision 5. Pages 74–81 list sources and credit [Theo](https://www.youtube.com/watch?v=XR8DKGE-fMM) and [Lauren Tan](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine).
