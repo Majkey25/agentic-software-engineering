@@ -1,0 +1,5 @@
+{
+  "missing-cr": {"verdict": "ok", "first_difference": null},
+  "working-control": {"verdict": "ok", "first_difference": null},
+  "truncated-tail": {"verdict": "mismatch", "first_difference": 2}
+}
