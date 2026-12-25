@@ -9,6 +9,7 @@
 | Thread organization and parallel work | pp. 16–22, 32, 83–84, 91–92, 96–98, 106, 112–114 |
 | Learn from the last 30 days and test cheaper settings | pp. 86, 88–90, 111, 115–117, 120 |
 | Design, UI and performance | pp. 85, 104–105, 108–109 |
+| Unblock an agent, compare runtimes, preview broad actions | pp. 122–125 |
 | Stop overgrown experiments and clear stale work safely | pp. 87, 91, 95–96, 99 |
 
 ### Run an offline GitHub-state replay

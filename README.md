@@ -1,10 +1,10 @@
 # How I work with AI agents
 
-**[Download the English PDF](https://github.com/Majkey25/agentic-software-engineering/releases/latest/download/Agentic-Software-Engineering-EN.pdf)** · **[Stáhnout české PDF](https://github.com/Majkey25/agentic-software-engineering/releases/latest/download/Agentic-Software-Engineering-CS.pdf)** · [All editions](https://github.com/Majkey25/agentic-software-engineering/releases)
+**Current guide (125 pages): [English PDF](output/pdf/Agentic-Software-Engineering-EN.pdf) · [České PDF](output/pdf/Agentic-Software-Engineering-CS.pdf)**
 
-Matěj Teplý · Revision 5 · 19 December 2026 · 81 pages
+Matěj Teplý · Updated 25 December 2026
 
-I use T3 Code to work on an issue while reviewing several pull requests. This guide walks through what I delegate, how I verify the result and when I step in. The download links above always point to the latest release.
+I use T3 Code to work on an issue while reviewing several pull requests. This guide walks through what I delegate, how I verify the result and when I step in. The [tagged release](https://github.com/Majkey25/agentic-software-engineering/releases) is revision 5, published 19 December 2026 (81 pages).
 
 | Start with a question | Pages | Try it |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ I use T3 Code to work on an issue while reviewing several pull requests. This gu
 
 ## Field notes · 25 December 2026
 
-The repository PDFs now include six additional pages: [English PDF](output/pdf/Agentic-Software-Engineering-EN.pdf) · [České PDF](output/pdf/Agentic-Software-Engineering-CS.pdf). The release links above still point to the published edition. Pages 1–81 keep their original numbering; open the **Field notes** / **Poznámky z praxe** PDF bookmark for the supplement.
+The first supplement adds pages 82–87: [English PDF](output/pdf/Agentic-Software-Engineering-EN.pdf) · [České PDF](output/pdf/Agentic-Software-Engineering-CS.pdf). The release links above still point to the published edition. Pages 1–81 keep their original numbering; open the **Field notes** / **Poznámky z praxe** PDF bookmark for the supplement.
 
 | Start with a question | Page | Try it |
 | --- | --- | --- |
@@ -86,6 +86,12 @@ Open **Everyday operations** / **Každodenní provoz s agenty** in the PDF bookm
 ## Workshop drills
 
 Pages 118–121 tie the guide together with short exercises. Use the [quick route and source map](zdroje/replay-lab/README.md) to start with a single task. The [offline replay](zdroje/replay-lab/replay.py) demonstrates why a passing result from an earlier commit cannot satisfy the current one.
+
+## Recovery and control
+
+Pages 122–125 cover a second agent's role when work stalls, runtime checks, batch previews and safe screen sharing. Open **Recovery and control** / **Oprava postupu a kontrola** in the PDF bookmarks.
+
+[English source](zdroje/recovery/EN.md) · [Český zdrojový text](zdroje/recovery/CS.md) · [Video passages and rebuild commands](zdroje/recovery/README.md).
 
 ## Run the examples
 
