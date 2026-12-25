@@ -29,6 +29,20 @@ The repository PDFs now include six additional pages: [English PDF](output/pdf/A
 
 Inspired by [Theo’s video](https://youtu.be/vndWIXZtD1A). Read or edit the new pages as text: [English](zdroje/field-notes/EN.md) · [Česky](zdroje/field-notes/CS.md).
 
+## Workshop · 25 December 2026
+
+The repository PDFs now run to page 95. Open the **Workshop** / **Dílna pro práci s agenty** bookmark for the new pages; pages 1–87 are unchanged.
+
+| Start with a question | Pages | Try it |
+| --- | --- | --- |
+| Where did my agents lose time? | 88 | Review 30 days of approved history and separate waiting from work. |
+| Can I replay an agent's mistake and use less reasoning? | 89–90 | [Score the same export cases with two settings.](zdroje/workshop/README.md#replay-a-missed-export-bug) |
+| How can a longer task run without consuming the whole machine? | 91–92 | Put a cap on each experiment, then move one verified run to an approved host. |
+| Does this revision need a second check or a person? | 93–94 | Compare a fresh review with GitHub's actual merge gates. |
+| What can I remove or rewrite without guessing? | 95 | Break a behavior locally and check what still catches it. |
+
+[Workshop source in English](zdroje/workshop/EN.md) · [Český zdrojový text](zdroje/workshop/CS.md) · [Rebuild the PDFs](zdroje/workshop/README.md#build-the-workshop) · [Video: from history to evals](https://youtu.be/vndWIXZtD1A?t=2060).
+
 ## Run the examples
 
 [Download the repository ZIP](https://github.com/Majkey25/agentic-software-engineering/archive/refs/heads/main.zip), extract it and run these commands from the folder containing this README. Both examples use only the Python 3 standard library.

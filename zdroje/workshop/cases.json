@@ -1,0 +1,5 @@
+[
+  {"id": "missing-cr", "expected_hex": "410d0a42", "download_hex": "410a42"},
+  {"id": "working-control", "expected_hex": "410d0a42", "download_hex": "410d0a42"},
+  {"id": "truncated-tail", "expected_hex": "616263", "download_hex": "6162"}
+]

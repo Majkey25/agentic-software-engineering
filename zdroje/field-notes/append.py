@@ -1,4 +1,4 @@
-"""Append the editable field notes to either original 81-page Revision 5 PDF.
+"""Append field notes to Revision 5, or the workshop to Revision 5 with field notes.
 
 Usage: python append.py REVISION_5.pdf EN.md OUTPUT.pdf  (or CS.md)
 Requires PyMuPDF. Reuse the base's embedded font subsets; no system fonts needed.
@@ -69,13 +69,13 @@ class Layout:
                          "[" + " ".join(f"{x} 0 R" for x in self.page.get_contents() + [obj]) + "]")
 
 
-def draw(page, fonts, chapter, lang, number, total):
+def draw(page, fonts, chapter, lang, number, total, section, workshop):
     en = lang == "EN"
     title, lead, *rest = chapter.split("\n\n")
     a = Layout(page, fonts)
     page.draw_rect((39, 17, 65, 37), color=None, fill=rgb(PALE))
-    a.line("09", 46, 31, "Consolas", 10.9, BLUE)
-    a.line("Field notes" if en else "Poznámky z praxe", 74, 31, "SegoeUI-Semibold", 11.3, MUTED)
+    a.line("10" if workshop else "09", 46, 31, "Consolas", 10.9, BLUE)
+    a.line(section, 74, 31, "SegoeUI-Semibold", 11.3, MUTED)
     a.line("Contents" if en else "Obsah", 429, 31, "SegoeUI-Semibold", 10.2, BLUE)
     page.insert_link({"kind": pdf.LINK_GOTO, "page": 1, "from": pdf.Rect(403, 15, 477, 39)})
     y = a.para(title, 38, 78, "SegoeUI-Bold", 27.5, INK, 440, 32) + 1
@@ -97,7 +97,7 @@ def draw(page, fonts, chapter, lang, number, total):
     page.draw_line((39, 685), (477, 685), color=rgb(RULE), width=.7)
     a.line("Source: Theo (video)" if en else "Zdroj: Theo (video)", 39, 710,
            "SegoeUI-Semibold", 10.1, BLUE)
-    page.insert_link({"kind": pdf.LINK_URI, "from": pdf.Rect(38, 692, 143, 720), "uri": VIDEO})
+    page.insert_link({"kind": pdf.LINK_URI, "from": pdf.Rect(38, 692, 143, 720), "uri": VIDEO + ("?t=2060" if workshop and number in (88, 89, 90) else "")})
     a.line(f"{number} / {total}", 404, 710, "Consolas", 11, INK)
     for x, dest, mark in ((373, number-2, "<"), (455, number, ">")):
         if dest < total:
@@ -107,14 +107,14 @@ def draw(page, fonts, chapter, lang, number, total):
     a.finish()
 
 
-def append_bookmarks(doc, section, titles):
+def append_bookmarks(doc, section, titles, start):
     """Extend the existing outline without rebuilding destinations or open states."""
     root = int(doc.xref_get_key(doc.pdf_catalog(), "Outlines")[1].split()[0])
     last = int(doc.xref_get_key(root, "Last")[1].split()[0])
     group, *children = [doc.get_new_xref() for _ in range(1 + len(titles))]
     ref = lambda obj: f"{obj} 0 R"
     dest = lambda i: f"[{ref(doc[i].xref)} /Fit]"
-    doc.update_object(group, f"<< /Title {pdf.get_pdf_str(section)} /Dest {dest(81)} "
+    doc.update_object(group, f"<< /Title {pdf.get_pdf_str(section)} /Dest {dest(start)} "
                       f"/Parent {ref(root)} /Prev {ref(last)} /First {ref(children[0])} "
                       f"/Last {ref(children[-1])} /Count {-len(titles)} >>")
     doc.xref_set_key(last, "Next", ref(group))
@@ -124,7 +124,7 @@ def append_bookmarks(doc, section, titles):
         links = (f"/Prev {ref(children[i-1])} " if i else "") + (
             f"/Next {ref(children[i+1])}" if i+1 < len(children) else "")
         doc.update_object(child, f"<< /Parent {ref(group)} /Title {pdf.get_pdf_str(title)} "
-                          f"/Dest {dest(81+i)} {links} >>")
+                          f"/Dest {dest(start+i)} {links} >>")
 
 
 def main(base, source, out):
@@ -133,18 +133,25 @@ def main(base, source, out):
     pages = source.read_text(encoding="utf-8").strip().split("\n\n## ")[1:]
     lang = source.stem
     with pdf.open(base) as doc:
-        if len(doc) != 81 or lang not in {"CS", "EN"} or len(pages) != 6:
-            raise ValueError("Expected Revision 5 and six field notes")
+        start = len(doc)
+        workshop = start == 87
+        layouts = {81: (6, "Field notes", "Poznámky z praxe"),
+                   87: (8, "Workshop", "Dílna pro práci s agenty")}
+        if start not in layouts or lang not in {"CS", "EN"}:
+            raise ValueError("Expected Revision 5 or Revision 5 with field notes")
+        count, section_en, section_cs = layouts[start]
+        if len(pages) != count:
+            raise ValueError(f"Expected {count} new pages for this base")
+        section = section_en if lang == "EN" else section_cs
         resources = doc.xref_get_key(doc[71].xref, "Resources")[1]
         fonts = {name.split("+", 1)[-1]: Type(doc, xref, ref)
                  for xref, _, _, name, ref, _ in doc[71].get_fonts() if "+" in name}
         for _ in pages:
             doc.new_page(width=W, height=H)
-        for i, chapter in enumerate(pages, 81):
+        for i, chapter in enumerate(pages, start):
             doc.xref_set_key(doc[i].xref, "Resources", resources)
-            draw(doc[i], fonts, chapter, lang, i+1, len(doc))
-        section = "Field notes" if lang == "EN" else "Poznámky z praxe"
-        append_bookmarks(doc, section, [part.splitlines()[0] for part in pages])
+            draw(doc[i], fonts, chapter, lang, i+1, len(doc), section, workshop)
+        append_bookmarks(doc, section, [part.splitlines()[0] for part in pages], start)
         doc.set_metadata(dict(doc.metadata, subject="Revision 5 + "+section+" (2026-12-25)"))
         doc.save(out, no_new_id=True)
 
