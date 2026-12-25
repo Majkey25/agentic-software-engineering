@@ -70,6 +70,19 @@ Open **From design to evidence** / **Od návrhu k důkazu** in the PDF bookmarks
 
 [English source](zdroje/design-evidence/EN.md) · [Český zdrojový text](zdroje/design-evidence/CS.md) · [Source map and coverage](zdroje/design-evidence/README.md).
 
+## Everyday operations
+
+Open **Everyday operations** / **Každodenní provoz s agenty** in the PDF bookmarks for pages 112–117. Check the effect of a thread action before using it, and track what happened to the work rather than what disappeared from the sidebar.
+
+| Start with a question | Pages | Try it |
+| --- | --- | --- |
+| Did the work stop, or did the thread just disappear? | 112–113 | Try a read-only delegation and find where answers and approvals go. |
+| Can a teammate reproduce my local setup? | 114 | Start two isolated instances, stop one and check the other. |
+| Will the agent use current state or an old note? | 115 | Give a fresh thread a case where remembered status and live evidence disagree. |
+| What did the accepted change cost, and can another person verify it? | 116–117 | Count the entire attempt and hand it back with the logs collapsed. |
+
+[English source](zdroje/agent-operations/EN.md) · [Český zdrojový text](zdroje/agent-operations/CS.md) · [Source and coverage notes](zdroje/agent-operations/README.md).
+
 ## Run the examples
 
 [Download the repository ZIP](https://github.com/Majkey25/agentic-software-engineering/archive/refs/heads/main.zip), extract it and run these commands from the folder containing this README. Both examples use only the Python 3 standard library.
