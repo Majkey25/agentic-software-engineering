@@ -14,6 +14,21 @@ I use T3 Code to work on an issue while reviewing several pull requests. This gu
 | What evidence belongs in a pull request? | 35–51 | Compare [the review template](output/rules/EN/cr.md) with a change you've shipped. |
 | How do I keep the same mistake out of the next PR? | 65–73 | Turn one review comment into a project rule and a regression test. |
 
+## Field notes · 25 December 2026
+
+The repository PDFs now include six additional pages: [English PDF](output/pdf/Agentic-Software-Engineering-EN.pdf) · [České PDF](output/pdf/Agentic-Software-Engineering-CS.pdf). The release links above still point to the published edition. Pages 1–81 keep their original numbering; open the **Field notes** / **Poznámky z praxe** PDF bookmark for the supplement.
+
+| Start with a question | Page | Try it |
+| --- | --- | --- |
+| Can someone else verify this PR? | 82 | Reproduce the defect on the base, then check the candidate and the merge panel separately. |
+| Are both agents testing their own app? | 83 | Rename a document on one server and check the other. |
+| Which thread actually needs me? | 84 | Resume from the last observed result and one open decision. |
+| Why is the build slow? | 85 | Separate queue time from execution before changing the runner. |
+| Could a cheaper setting catch this mistake? | 86 | Replay a broken export and a working control at two effort levels. |
+| Is the old issue really fixed? | 87 | Find the fixing commit or reproduce the original symptom. |
+
+Inspired by [Theo’s video](https://youtu.be/vndWIXZtD1A). Read or edit the new pages as text: [English](zdroje/field-notes/EN.md) · [Česky](zdroje/field-notes/CS.md).
+
 ## Run the examples
 
 [Download the repository ZIP](https://github.com/Majkey25/agentic-software-engineering/archive/refs/heads/main.zip), extract it and run these commands from the folder containing this README. Both examples use only the Python 3 standard library.
