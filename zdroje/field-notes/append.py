@@ -25,6 +25,10 @@ OPERATIONS_SOURCES = (
     "vndWIXZtD1A?t=400", "8m89zd891xo?t=500", "e1snsuY4lTI?t=2100",
     "Jf54k7tFeEc?t=930", "FHGfSjDGUIw?t=400", "-XWSJM-Ue-o?t=480",
 )
+LAB_SOURCES = (
+    "DkNUoPbqdQ4?t=300", "8m89zd891xo?t=2260",
+    "vndWIXZtD1A?t=2060", "TFCDWrEBaFM?t=920",
+)
 W, H = 516, 732
 
 
@@ -88,7 +92,7 @@ def draw(page, fonts, chapter, lang, number, total, section, start):
     title, lead, *rest = chapter.split("\n\n")
     a = Layout(page, fonts)
     page.draw_rect((39, 17, 65, 37), color=None, fill=rgb(PALE))
-    a.line({81: "09", 87: "10", 95: "11", 103: "12", 111: "13"}[start], 46, 31, "Consolas", 10.9, BLUE)
+    a.line({81: "09", 87: "10", 95: "11", 103: "12", 111: "13", 117: "14"}[start], 46, 31, "Consolas", 10.9, BLUE)
     a.line(section, 74, 31, "SegoeUI-Semibold", 11.3, MUTED)
     a.line("Contents" if en else "Obsah", 429, 31, "SegoeUI-Semibold", 10.2, BLUE)
     page.insert_link({"kind": pdf.LINK_GOTO, "page": 1, "from": pdf.Rect(403, 15, 477, 39)})
@@ -118,6 +122,8 @@ def draw(page, fonts, chapter, lang, number, total, section, start):
         video = "https://youtu.be/" + DESIGN_SOURCES[number - start - 1]
     if start == 111:
         video = "https://youtu.be/" + OPERATIONS_SOURCES[number - start - 1]
+    if start == 117:
+        video = "https://youtu.be/" + LAB_SOURCES[number - start - 1]
     page.insert_link({"kind": pdf.LINK_URI, "from": pdf.Rect(38, 692, 143, 720), "uri": video})
     a.line(f"{number} / {total}", 404, 710, "Consolas", 11, INK)
     for x, dest, mark in ((373, number-2, "<"), (455, number, ">")):
@@ -159,7 +165,8 @@ def main(base, source, out):
                    87: (8, "Workshop", "Dílna pro práci s agenty"),
                    95: (8, "From the brief to the result", "Od zadání k výsledku"),
                    103: (8, "From design to evidence", "Od návrhu k důkazu"),
-                   111: (6, "Everyday operations", "Každodenní provoz s agenty")}
+                   111: (6, "Everyday operations", "Každodenní provoz s agenty"),
+                   117: (4, "Workshop drills", "Dílenské zkoušky")}
         if start not in layouts or lang not in {"CS", "EN"}:
             raise ValueError("Unexpected base edition or language")
         count, section_en, section_cs = layouts[start]

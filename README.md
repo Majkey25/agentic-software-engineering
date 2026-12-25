@@ -83,6 +83,10 @@ Open **Everyday operations** / **Každodenní provoz s agenty** in the PDF bookm
 
 [English source](zdroje/agent-operations/EN.md) · [Český zdrojový text](zdroje/agent-operations/CS.md) · [Source and coverage notes](zdroje/agent-operations/README.md).
 
+## Workshop drills
+
+Pages 118–121 tie the guide together with short exercises. Use the [quick route and source map](zdroje/replay-lab/README.md) to start with a single task. The [offline replay](zdroje/replay-lab/replay.py) demonstrates why a passing result from an earlier commit cannot satisfy the current one.
+
 ## Run the examples
 
 [Download the repository ZIP](https://github.com/Majkey25/agentic-software-engineering/archive/refs/heads/main.zip), extract it and run these commands from the folder containing this README. Both examples use only the Python 3 standard library.
