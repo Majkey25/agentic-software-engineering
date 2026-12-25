@@ -1,4 +1,4 @@
-"""Append field notes to Revision 5, or the workshop to Revision 5 with field notes.
+"""Append the matching bilingual supplement to an earlier guide edition.
 
 Usage: python append.py REVISION_5.pdf EN.md OUTPUT.pdf  (or CS.md)
 Requires PyMuPDF. Reuse the base's embedded font subsets; no system fonts needed.
@@ -11,6 +11,11 @@ import pymupdf as pdf
 INK, MUTED, BLUE, TEAL = "122133", "48596d", "234fc2", "00665b"
 PALE, RULE = "ebf1ff", "d6dfe8"
 VIDEO = "https://youtu.be/vndWIXZtD1A"
+PLAYBOOK_SOURCES = (
+    "oOSVfJ3PUIs?t=504", "8m89zd891xo?t=653", "8m89zd891xo?t=2260",
+    "z2m8RI1upl4?t=175", "5Bmp9cz1JN8?t=220", "ezKv7ToxU60?t=1182",
+    "q1D90-uGvBg?t=1785", "m-B3jIMMmUE?t=780",
+)
 W, H = 516, 732
 
 
@@ -69,12 +74,12 @@ class Layout:
                          "[" + " ".join(f"{x} 0 R" for x in self.page.get_contents() + [obj]) + "]")
 
 
-def draw(page, fonts, chapter, lang, number, total, section, workshop):
+def draw(page, fonts, chapter, lang, number, total, section, start):
     en = lang == "EN"
     title, lead, *rest = chapter.split("\n\n")
     a = Layout(page, fonts)
     page.draw_rect((39, 17, 65, 37), color=None, fill=rgb(PALE))
-    a.line("10" if workshop else "09", 46, 31, "Consolas", 10.9, BLUE)
+    a.line({81: "09", 87: "10", 95: "11"}[start], 46, 31, "Consolas", 10.9, BLUE)
     a.line(section, 74, 31, "SegoeUI-Semibold", 11.3, MUTED)
     a.line("Contents" if en else "Obsah", 429, 31, "SegoeUI-Semibold", 10.2, BLUE)
     page.insert_link({"kind": pdf.LINK_GOTO, "page": 1, "from": pdf.Rect(403, 15, 477, 39)})
@@ -97,7 +102,10 @@ def draw(page, fonts, chapter, lang, number, total, section, workshop):
     page.draw_line((39, 685), (477, 685), color=rgb(RULE), width=.7)
     a.line("Source: Theo (video)" if en else "Zdroj: Theo (video)", 39, 710,
            "SegoeUI-Semibold", 10.1, BLUE)
-    page.insert_link({"kind": pdf.LINK_URI, "from": pdf.Rect(38, 692, 143, 720), "uri": VIDEO + ("?t=2060" if workshop and number in (88, 89, 90) else "")})
+    video = VIDEO + ("?t=2060" if start == 87 and number in (88, 89, 90) else "")
+    if start == 95:
+        video = "https://youtu.be/" + PLAYBOOK_SOURCES[number - start - 1]
+    page.insert_link({"kind": pdf.LINK_URI, "from": pdf.Rect(38, 692, 143, 720), "uri": video})
     a.line(f"{number} / {total}", 404, 710, "Consolas", 11, INK)
     for x, dest, mark in ((373, number-2, "<"), (455, number, ">")):
         if dest < total:
@@ -134,11 +142,11 @@ def main(base, source, out):
     lang = source.stem
     with pdf.open(base) as doc:
         start = len(doc)
-        workshop = start == 87
         layouts = {81: (6, "Field notes", "Poznámky z praxe"),
-                   87: (8, "Workshop", "Dílna pro práci s agenty")}
+                   87: (8, "Workshop", "Dílna pro práci s agenty"),
+                   95: (8, "From the brief to the result", "Od zadání k výsledku")}
         if start not in layouts or lang not in {"CS", "EN"}:
-            raise ValueError("Expected Revision 5 or Revision 5 with field notes")
+            raise ValueError("Unexpected base edition or language")
         count, section_en, section_cs = layouts[start]
         if len(pages) != count:
             raise ValueError(f"Expected {count} new pages for this base")
@@ -150,7 +158,7 @@ def main(base, source, out):
             doc.new_page(width=W, height=H)
         for i, chapter in enumerate(pages, start):
             doc.xref_set_key(doc[i].xref, "Resources", resources)
-            draw(doc[i], fonts, chapter, lang, i+1, len(doc), section, workshop)
+            draw(doc[i], fonts, chapter, lang, i+1, len(doc), section, start)
         append_bookmarks(doc, section, [part.splitlines()[0] for part in pages], start)
         doc.set_metadata(dict(doc.metadata, subject="Revision 5 + "+section+" (2026-12-25)"))
         doc.save(out, no_new_id=True)

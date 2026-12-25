@@ -31,7 +31,7 @@ Inspired by [Theo’s video](https://youtu.be/vndWIXZtD1A). Read or edit the new
 
 ## Workshop · 25 December 2026
 
-The repository PDFs now run to page 95. Open the **Workshop** / **Dílna pro práci s agenty** bookmark for the new pages; pages 1–87 are unchanged.
+The workshop runs through page 95. Open the **Workshop** / **Dílna pro práci s agenty** bookmark for the new pages; pages 1–87 are unchanged.
 
 | Start with a question | Pages | Try it |
 | --- | --- | --- |
@@ -42,6 +42,20 @@ The repository PDFs now run to page 95. Open the **Workshop** / **Dílna pro pr�
 | What can I remove or rewrite without guessing? | 95 | Break a behavior locally and check what still catches it. |
 
 [Workshop source in English](zdroje/workshop/EN.md) · [Český zdrojový text](zdroje/workshop/CS.md) · [Rebuild the PDFs](zdroje/workshop/README.md#build-the-workshop) · [Video: from history to evals](https://youtu.be/vndWIXZtD1A?t=2060).
+
+## From the brief to the result
+
+Open **From the brief to the result** / **Od zadání k výsledku** in the PDF bookmarks for pages 96–103. These pages are based on selected passages from Theo's videos, not a complete channel survey.
+
+| Start with a question | Pages | Try it |
+| --- | --- | --- |
+| Is the old thread still worth continuing? | 96 | Check the current symptom on main and the live PR before editing. |
+| How do I see progress without interrupting the coordinator? | 97–98 | Separate the status handoff from the coordinator and replay a throttled GitHub fetch. |
+| Is the review improving this PR or expanding it? | 99–100 | Classify findings and test whether a skill actually loads. |
+| What did the agent really test? | 101–102 | Check inputs, artifacts, and the head commit before accepting a result. |
+| When does a useful prompt become a tool? | 103 | Try the task once, then automate the part you can verify. |
+
+[English source](zdroje/research-notes/EN.md) · [Český zdrojový text](zdroje/research-notes/CS.md) · [Timestamped sources and rebuild commands](zdroje/research-notes/README.md).
 
 ## Run the examples
 
