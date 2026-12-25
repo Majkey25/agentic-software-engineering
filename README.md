@@ -57,6 +57,19 @@ Open **From the brief to the result** / **Od zadání k výsledku** in the PDF b
 
 [English source](zdroje/research-notes/EN.md) · [Český zdrojový text](zdroje/research-notes/CS.md) · [Timestamped sources and rebuild commands](zdroje/research-notes/README.md).
 
+## From design to evidence
+
+Open **From design to evidence** / **Od návrhu k důkazu** in the PDF bookmarks for pages 104–111. Use a design interview before opening new work, then turn the decision into evidence a reviewer can check.
+
+| Start with a question | Pages | Try it |
+| --- | --- | --- |
+| What must I decide before assigning the work? | 104–105 | Ask one costly question and write down the terms that caused confusion. |
+| Where does parallel work help and what should a review teach? | 106–107 | Give the change one owner and a reviewer a fresh, runnable scenario. |
+| What evidence shows that the UI actually improved? | 108–109 | Compare matching views and profile the layer where the symptom occurs. |
+| What should move across tools? | 110–111 | Pass a small handoff, then separate a model comparison from an environment comparison. |
+
+[English source](zdroje/design-evidence/EN.md) · [Český zdrojový text](zdroje/design-evidence/CS.md) · [Source map and coverage](zdroje/design-evidence/README.md).
+
 ## Run the examples
 
 [Download the repository ZIP](https://github.com/Majkey25/agentic-software-engineering/archive/refs/heads/main.zip), extract it and run these commands from the folder containing this README. Both examples use only the Python 3 standard library.

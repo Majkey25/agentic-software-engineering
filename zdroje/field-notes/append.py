@@ -16,6 +16,11 @@ PLAYBOOK_SOURCES = (
     "z2m8RI1upl4?t=175", "5Bmp9cz1JN8?t=220", "ezKv7ToxU60?t=1182",
     "q1D90-uGvBg?t=1785", "m-B3jIMMmUE?t=780",
 )
+DESIGN_SOURCES = (
+    "0oXOOlqVu5M?t=852", "e1snsuY4lTI?t=1500", "XR8DKGE-fMM?t=570",
+    "TFCDWrEBaFM?t=344", "xq0eB8vxeqk?t=663", "TKlOCjLMNtw?t=480",
+    "NvVbCqDgfCs?t=1860", "TWoS5Nmyoc8?t=419",
+)
 W, H = 516, 732
 
 
@@ -79,7 +84,7 @@ def draw(page, fonts, chapter, lang, number, total, section, start):
     title, lead, *rest = chapter.split("\n\n")
     a = Layout(page, fonts)
     page.draw_rect((39, 17, 65, 37), color=None, fill=rgb(PALE))
-    a.line({81: "09", 87: "10", 95: "11"}[start], 46, 31, "Consolas", 10.9, BLUE)
+    a.line({81: "09", 87: "10", 95: "11", 103: "12"}[start], 46, 31, "Consolas", 10.9, BLUE)
     a.line(section, 74, 31, "SegoeUI-Semibold", 11.3, MUTED)
     a.line("Contents" if en else "Obsah", 429, 31, "SegoeUI-Semibold", 10.2, BLUE)
     page.insert_link({"kind": pdf.LINK_GOTO, "page": 1, "from": pdf.Rect(403, 15, 477, 39)})
@@ -105,6 +110,8 @@ def draw(page, fonts, chapter, lang, number, total, section, start):
     video = VIDEO + ("?t=2060" if start == 87 and number in (88, 89, 90) else "")
     if start == 95:
         video = "https://youtu.be/" + PLAYBOOK_SOURCES[number - start - 1]
+    if start == 103:
+        video = "https://youtu.be/" + DESIGN_SOURCES[number - start - 1]
     page.insert_link({"kind": pdf.LINK_URI, "from": pdf.Rect(38, 692, 143, 720), "uri": video})
     a.line(f"{number} / {total}", 404, 710, "Consolas", 11, INK)
     for x, dest, mark in ((373, number-2, "<"), (455, number, ">")):
@@ -144,7 +151,8 @@ def main(base, source, out):
         start = len(doc)
         layouts = {81: (6, "Field notes", "Poznámky z praxe"),
                    87: (8, "Workshop", "Dílna pro práci s agenty"),
-                   95: (8, "From the brief to the result", "Od zadání k výsledku")}
+                   95: (8, "From the brief to the result", "Od zadání k výsledku"),
+                   103: (8, "From design to evidence", "Od návrhu k důkazu")}
         if start not in layouts or lang not in {"CS", "EN"}:
             raise ValueError("Unexpected base edition or language")
         count, section_en, section_cs = layouts[start]
