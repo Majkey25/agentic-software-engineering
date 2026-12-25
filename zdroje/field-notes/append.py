@@ -1,0 +1,153 @@
+"""Append the editable field notes to either original 81-page Revision 5 PDF.
+
+Usage: python append.py REVISION_5.pdf EN.md OUTPUT.pdf  (or CS.md)
+Requires PyMuPDF. Reuse the base's embedded font subsets; no system fonts needed.
+"""
+from pathlib import Path
+import re
+import sys
+import pymupdf as pdf
+
+INK, MUTED, BLUE, TEAL = "122133", "48596d", "234fc2", "00665b"
+PALE, RULE = "ebf1ff", "d6dfe8"
+VIDEO = "https://youtu.be/vndWIXZtD1A"
+W, H = 516, 732
+
+
+def rgb(code):
+    return tuple(int(code[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+class Type:
+    """One font already in the PDF: map Unicode to its subset codes and widths."""
+    def __init__(self, doc, xref, name):
+        self.name = name
+        unicode_ref = int(doc.xref_get_key(xref, "ToUnicode")[1].split()[0])
+        cmap = doc.xref_stream(unicode_ref).decode("ascii")
+        self.codes = {chr(int(u, 16)): int(c, 16)
+                      for c, u in re.findall(r"<(..)> <(....)>", cmap) if u != "0000"}
+        widths = doc.xref_get_key(xref, "Widths")[1].strip("[]").split()
+        self.widths = list(map(float, widths))
+
+    def width(self, text, size):
+        return sum(self.widths[self.codes[ch]] for ch in text) * size / 1000
+
+
+class Layout:
+    def __init__(self, page, fonts):
+        self.page, self.fonts, self.commands = page, fonts, []
+
+    def line(self, text, x, y, role, size, color):
+        font = self.fonts[role]
+        data = bytes(font.codes[ch] for ch in text).hex()
+        fill = " ".join(f"{n:.5f}" for n in rgb(color))
+        self.commands.append(f"BT /{font.name} {size} Tf {fill} rg "
+                             f"1 0 0 1 {x:.2f} {H-y:.2f} Tm <{data}> Tj ET")
+        return font.width(text, size)
+
+    def para(self, text, x, y, role, size, color, width, leading):
+        line = ""
+        for word in text.split():
+            candidate = (line + " " + word).strip()
+            if self.fonts[role].width(candidate, size) > width and line:
+                self.line(line, x, y, role, size, color)
+                y += leading
+                line = word
+            else:
+                line = candidate
+        if self.fonts[role].width(line, size) > width:
+            raise ValueError(f"Unbreakable line: {line}")
+        self.line(line, x, y, role, size, color)
+        return y + leading
+
+    def finish(self):
+        doc = self.page.parent
+        obj = doc.get_new_xref()
+        doc.update_object(obj, "<<>>")
+        doc.update_stream(obj, "\n".join(self.commands).encode("ascii"))
+        doc.xref_set_key(self.page.xref, "Contents",
+                         "[" + " ".join(f"{x} 0 R" for x in self.page.get_contents() + [obj]) + "]")
+
+
+def draw(page, fonts, chapter, lang, number, total):
+    en = lang == "EN"
+    title, lead, *rest = chapter.split("\n\n")
+    a = Layout(page, fonts)
+    page.draw_rect((39, 17, 65, 37), color=None, fill=rgb(PALE))
+    a.line("09", 46, 31, "Consolas", 10.9, BLUE)
+    a.line("Field notes" if en else "Poznámky z praxe", 74, 31, "SegoeUI-Semibold", 11.3, MUTED)
+    a.line("Contents" if en else "Obsah", 429, 31, "SegoeUI-Semibold", 10.2, BLUE)
+    page.insert_link({"kind": pdf.LINK_GOTO, "page": 1, "from": pdf.Rect(403, 15, 477, 39)})
+    y = a.para(title, 38, 78, "SegoeUI-Bold", 27.5, INK, 440, 32) + 1
+    y = a.para(lead, 39, y, "SegoeUI-Semibold", 15, INK, 438, 19.8) + 13
+    for block in rest:
+        if block.startswith("### "):
+            label, body = block.split("\n", 1)
+            y = a.para(label[4:], 39, y, "SegoeUI-Semibold", 14.1, TEAL, 438, 19) + 1
+            y = a.para(body, 39, y, "SegoeUI", 13.4, INK, 438, 17.95) + 11
+        elif block.startswith("> "):
+            page.draw_line((40, y-4), (52, y-4), color=rgb(TEAL), width=1.2)
+            for h in (-8, 0):
+                page.draw_line((48, y+h), (52, y-4), color=rgb(TEAL), width=1.2)
+            y = a.para(block[2:], 63, y, "SegoeUI-Semibold", 13.3, TEAL, 414, 17.82)
+        else:
+            raise ValueError(block)
+    if y > 681:
+        raise ValueError(f"Page {number} overflows ({y:.1f} pt): {title}")
+    page.draw_line((39, 685), (477, 685), color=rgb(RULE), width=.7)
+    a.line("Source: Theo (video)" if en else "Zdroj: Theo (video)", 39, 710,
+           "SegoeUI-Semibold", 10.1, BLUE)
+    page.insert_link({"kind": pdf.LINK_URI, "from": pdf.Rect(38, 692, 143, 720), "uri": VIDEO})
+    a.line(f"{number} / {total}", 404, 710, "Consolas", 11, INK)
+    for x, dest, mark in ((373, number-2, "<"), (455, number, ">")):
+        if dest < total:
+            page.draw_rect((x, 695, x+22, 717), color=None, fill=rgb(PALE))
+            a.line(mark, x+7, 710, "Consolas", 12, BLUE)
+            page.insert_link({"kind": pdf.LINK_GOTO, "from": pdf.Rect(x, 695, x+22, 717), "page": dest})
+    a.finish()
+
+
+def append_bookmarks(doc, section, titles):
+    """Extend the existing outline without rebuilding destinations or open states."""
+    root = int(doc.xref_get_key(doc.pdf_catalog(), "Outlines")[1].split()[0])
+    last = int(doc.xref_get_key(root, "Last")[1].split()[0])
+    group, *children = [doc.get_new_xref() for _ in range(1 + len(titles))]
+    ref = lambda obj: f"{obj} 0 R"
+    dest = lambda i: f"[{ref(doc[i].xref)} /Fit]"
+    doc.update_object(group, f"<< /Title {pdf.get_pdf_str(section)} /Dest {dest(81)} "
+                      f"/Parent {ref(root)} /Prev {ref(last)} /First {ref(children[0])} "
+                      f"/Last {ref(children[-1])} /Count {-len(titles)} >>")
+    doc.xref_set_key(last, "Next", ref(group))
+    doc.xref_set_key(root, "Last", ref(group))
+    doc.xref_set_key(root, "Count", str(int(doc.xref_get_key(root, "Count")[1]) + 1))
+    for i, (child, title) in enumerate(zip(children, titles)):
+        links = (f"/Prev {ref(children[i-1])} " if i else "") + (
+            f"/Next {ref(children[i+1])}" if i+1 < len(children) else "")
+        doc.update_object(child, f"<< /Parent {ref(group)} /Title {pdf.get_pdf_str(title)} "
+                          f"/Dest {dest(81+i)} {links} >>")
+
+
+def main(base, source, out):
+    if base.resolve() == out.resolve():
+        raise ValueError("Write to a different file from the original edition")
+    pages = source.read_text(encoding="utf-8").strip().split("\n\n## ")[1:]
+    lang = source.stem
+    with pdf.open(base) as doc:
+        if len(doc) != 81 or lang not in {"CS", "EN"} or len(pages) != 6:
+            raise ValueError("Expected Revision 5 and six field notes")
+        resources = doc.xref_get_key(doc[71].xref, "Resources")[1]
+        fonts = {name.split("+", 1)[-1]: Type(doc, xref, ref)
+                 for xref, _, _, name, ref, _ in doc[71].get_fonts() if "+" in name}
+        for _ in pages:
+            doc.new_page(width=W, height=H)
+        for i, chapter in enumerate(pages, 81):
+            doc.xref_set_key(doc[i].xref, "Resources", resources)
+            draw(doc[i], fonts, chapter, lang, i+1, len(doc))
+        section = "Field notes" if lang == "EN" else "Poznámky z praxe"
+        append_bookmarks(doc, section, [part.splitlines()[0] for part in pages])
+        doc.set_metadata(dict(doc.metadata, subject="Revision 5 + "+section+" (2026-12-25)"))
+        doc.save(out, no_new_id=True)
+
+
+if __name__ == "__main__":
+    main(*(Path(arg) for arg in sys.argv[1:]))
