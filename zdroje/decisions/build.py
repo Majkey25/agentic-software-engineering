@@ -1,4 +1,4 @@
-"""Extend the 125-page guide. Run with the previous PDF, EN.md or CS.md, and a new PDF path."""
+"""Build revision 6 from the 125-page base, decisions and the case studies."""
 import re
 import sys
 from pathlib import Path
@@ -18,7 +18,8 @@ SECTIONS = (
     (151, "Handoffs and recovery", "Předání a obnova"),
     (157, "Tools and delivery", "Nástroje a vydání"),
 )
-TOTAL = 162
+CASES = HERE.parent / "cases"
+CASE_INDEX = 163
 
 
 def jump(layout, rect, target, label, x, y):
@@ -28,13 +29,26 @@ def jump(layout, rect, target, label, x, y):
     layout.page.insert_link({"kind": pdf.LINK_GOTO, "page": target-1, "from": rect})
 
 
-def navigation(doc, fonts, en, sections):
+def cover(doc, en):
+    # This edition of the cover stores the date as a literal in the embedded font.
+    old, new = ((b"19 December 2026   /   Revision 5", b"26 December 2026   /   Revision 6")
+                if en else (b"19. prosince 2026   /   5. revize", b"26. prosince 2026   /   6. revize"))
+    stream, = doc[0].get_contents()
+    data = doc.xref_stream(stream)
+    if data.count(old) != 1:
+        raise ValueError("Unexpected cover in the base PDF")
+    doc.update_stream(stream, data.replace(old, new))
+
+
+def navigation(doc, fonts, en, sections, cases):
     old = [(n, title) for level, title, n in doc.get_toc() if level == 1 and 82 <= n < INDEX]
     if [n for n, _ in old] != [82, 88, 96, 104, 112, 118, 122]:
         raise ValueError("Unexpected chapter order in the base PDF")
     a = Layout(doc[1], fonts)
-    label = "More chapters   82–162" if en else "Další kapitoly   82–162"
-    jump(a, pdf.Rect(240, 654, 477, 685), INDEX, label, 261, 677)
+    label = "More chapters  82–162" if en else "Další kapitoly  82–162"
+    jump(a, pdf.Rect(201, 654, 339, 685), INDEX, label, 208, 677)
+    label = ("Cases" if en else "Příklady") + f"  163–{len(doc)}"
+    jump(a, pdf.Rect(341, 654, 477, 685), CASE_INDEX, label, 355, 677)
     a.finish()
     # Earlier editions end at these pages. Reuse the free space after each original footer.
     for n, _ in old + [(INDEX, "")]:
@@ -46,62 +60,99 @@ def navigation(doc, fonts, en, sections):
         page.insert_link({"kind": pdf.LINK_GOTO, "page": n-1, "from": box})
         a.finish()
 
-    a = Layout(doc[INDEX-1], fonts)
     title = "More chapters" if en else "Další kapitoly"
-    a.line(title, 39, 67, "SegoeUI-Bold", 27.5, INK)
-    jump(a, pdf.Rect(321, 42, 477, 78), 2, "Contents   1–81" if en else "Obsah   1–81", 358, 63)
     hint = ("Choose a chapter. Earlier page totals refer to the edition at the time."
             if en else "Vyber kapitolu. Starší zápatí uvádějí počet stran v tehdejším vydání.")
+    next_title = "Cases from practice" if en else "Příklady z praxe"
+    index_page(doc, fonts, en, INDEX, title, hint, old + sections + [(CASE_INDEX, next_title)])
+    hint = ("Choose a problem. The footer opens the source. The prompt links to a related page."
+            if en else "Vyber problém. V zápatí najdeš zdroj, vedle zadání odkaz na související stránku.")
+    index_page(doc, fonts, en, CASE_INDEX, next_title, hint, cases)
+    return title, next_title
+
+
+def index_page(doc, fonts, en, index, title, hint, rows):
+    a = Layout(doc[index-1], fonts)
+    a.line(title, 39, 67, "SegoeUI-Bold", 27.5, INK)
+    jump(a, pdf.Rect(337, 42, 477, 78), 2, "Contents   1–81" if en else "Obsah   1–81", 358, 63)
     a.para(hint, 39, 99, "SegoeUI", 12.5, MUTED, 438, 16)
-    rows = old + sections
+    step = min(53, 530 // len(rows))
     for i, (n, name) in enumerate(rows):
-        end = rows[i+1][0]-1 if i+1 < len(rows) else TOTAL
+        end = rows[i+1][0]-1 if i+1 < len(rows) else len(doc)
         if end == INDEX:
             end -= 1
-        y = 148 + 42*i
+        y = 148 + step*i
         a.line(f"{n}–{end}", 39, y, "Consolas", 11.6, INK)
-        jump(a, pdf.Rect(37, y-24, 477, y+15), n, name, 111, y)
+        jump(a, pdf.Rect(37, y-19, 477, y+14), n, name, 111, y)
         a.line(">", 460, y, "Consolas", 12, BLUE)
         a.page.draw_line((39, y+17), (477, y+17), color=rgb(RULE), width=.7)
-    jump(a, pdf.Rect(37, 683, 170, 723), 125, "<  125", 39, 710)
-    a.line(f"{INDEX} / {TOTAL}", 231, 710, "Consolas", 10.1, INK)
-    jump(a, pdf.Rect(360, 683, 477, 723), 127, "127  >", 433, 710)
+    jump(a, pdf.Rect(37, 683, 170, 723), index-1, f"<  {index-1}", 39, 710)
+    a.line(f"{index} / {len(doc)}", 231, 710, "Consolas", 10.1, INK)
+    jump(a, pdf.Rect(360, 683, 477, 723), index+1, f"{index+1}  >", 433, 710)
     a.finish()
-    return title
+
+
+def read_chapters(path, index, sections):
+    chapters = path.read_text(encoding="utf-8").strip().split("\n\n## ")[1:]
+    links = re.findall(r"^\| (\d+) \| \[([^\]]+)\]\((https://[^)]+)\)",
+                       path.with_name("README.md").read_text(encoding="utf-8"), re.M)
+    end = index + len(chapters)
+    if [int(n) for n, _, _ in links] != list(range(index+1, end+1)):
+        raise ValueError(f"Check chapter count and source table order for {path}")
+    starts = [n for n, _ in sections]
+    if not starts or starts[0] != index+1 or starts != sorted(set(starts)) or starts[-1] > end:
+        raise ValueError(f"Check section start pages for {path}")
+    return chapters, links
 
 
 def build(base, source, out):
     if base.resolve() == out.resolve() or source.stem not in ("CS", "EN"):
         raise ValueError("Use EN.md or CS.md and a separate output PDF")
     en = source.stem == "EN"
-    chapters = source.read_text(encoding="utf-8").strip().split("\n\n## ")[1:]
-    links = re.findall(r"^\| (\d+) \| \[([^\]]+)\]\((https://[^)]+)\)",
-                       (HERE / "README.md").read_text(encoding="utf-8"), re.M)
-    if len(chapters) != TOTAL-INDEX or [int(n) for n, _, _ in links] != list(range(INDEX+1, TOTAL+1)):
-        raise ValueError("Check chapter count and source table order")
     sections = [(n, english if en else czech) for n, english, czech in SECTIONS]
+    case_titles = re.findall(r"^\| (\d+)–(\d+) \| ([^|]+) \| ([^|]+) \|$",
+                             (CASES / "README.md").read_text(encoding="utf-8"), re.M)
+    cases = [(int(n), english if en else czech) for n, _, english, czech in case_titles]
+    chapters, links = read_chapters(source, INDEX, sections)
+    if INDEX + len(chapters) != CASE_INDEX-1:
+        raise ValueError("Expected 36 exercises before the case studies")
+    examples, sources = read_chapters(CASES / source.name, CASE_INDEX, cases)
+    ends = [int(last) for _, last, _, _ in case_titles]
+    if ends != [n-1 for n, _ in cases[1:]] + [CASE_INDEX+len(examples)]:
+        raise ValueError("Check chapter end pages in the case study index")
+    if len(cases) > 15:
+        raise ValueError("Too many rows for one case study index page")
     with pdf.open(base) as doc:
         if len(doc) != INDEX-1 or doc[1].get_text().splitlines()[2] != ("Where to start" if en else "Kde začít"):
             raise ValueError("Expected the matching 125-page edition")
         resources = doc.xref_get_key(doc[71].xref, "Resources")[1]
         fonts = {name.split("+")[1]: Type(doc, xref, ref)
                  for xref, _, _, name, ref, _ in doc[71].get_fonts() if "+" in name}
-        for _ in range(INDEX, TOTAL+1):
+        cover(doc, en)
+        for _ in range(INDEX, CASE_INDEX+len(examples)+1):
             page = doc.new_page(width=W, height=H)
             doc.xref_set_key(page.xref, "Resources", resources)
-        title = navigation(doc, fonts, en, sections)
-        append_bookmarks(doc, title, [], INDEX-1)
-        for i, (n, name) in enumerate(sections):
-            end = sections[i+1][0] if i+1 < len(sections) else TOTAL+1
-            titles = []
-            for number in range(n, end):
-                pos = number - INDEX - 1
-                chapter = chapters[pos]
-                titles.append(chapter.splitlines()[0])
-                draw(doc[number-1], fonts, chapter, source.stem, number, TOTAL, name,
-                     INDEX-1, str(16+i), links[pos][1:])
-            append_bookmarks(doc, name, titles, n-1)
-        doc.set_metadata(dict(doc.metadata, subject=title+" (2026-12-26)"))
+        first, second = navigation(doc, fonts, en, sections, cases)
+        section_id = 16
+        for title, index, groups, texts, refs in (
+                (first, INDEX, sections, chapters, links),
+                (second, CASE_INDEX, cases, examples, sources)):
+            append_bookmarks(doc, title, [], index-1)
+            for i, (n, name) in enumerate(groups):
+                end = groups[i+1][0] if i+1 < len(groups) else index+len(texts)+1
+                titles = []
+                for number in range(n, end):
+                    pos = number - index - 1
+                    chapter = texts[pos]
+                    titles.append(chapter.splitlines()[0])
+                    try:
+                        draw(doc[number-1], fonts, chapter, source.stem, number, len(doc),
+                             name, index-1, str(section_id), refs[pos][1:])
+                    except (KeyError, ValueError) as error:
+                        raise ValueError(f"Page {number} ({titles[-1]}): {error}") from error
+                append_bookmarks(doc, name, titles, n-1)
+                section_id += 1
+        doc.set_metadata(dict(doc.metadata, subject="Revision 6 (2026-12-26)"))
         doc.save(out, no_new_id=True)
 
 

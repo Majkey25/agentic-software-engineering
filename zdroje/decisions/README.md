@@ -2,6 +2,8 @@
 
 [English](EN.md) · [Česky](CS.md) · [Video inventory](coverage.md)
 
+[More cases and source links, pages 163–312](../cases/README.md)
+
 Page 126 connects the earlier supplements with 36 new exercises. On page 2 choose **More chapters** or **Další kapitoly**. The arrows now continue across editions. Earlier footers retain the page count of each edition.
 
 ## Try to fool a passing test
@@ -55,7 +57,7 @@ For page 150 compare [stopping before merge](https://youtu.be/TWoS5Nmyoc8?t=558)
 
 ## Rebuild
 
-Use Python 3.12 and PyMuPDF 1.26.6. Run from the repository root in a POSIX shell with the previous commit available. The script reuses the fonts in the previous edition. It reads the ordered links in the table above for the clickable footers.
+Use Python 3.12 and PyMuPDF 1.26.6. Run from the repository root in a POSIX shell with the base commit below available. The builder uses the 125-page base, the embedded fonts and both language files in this directory and in `../cases`. The two README source tables supply the footer links. The case study chapter ranges supply the bookmarks and the second index. Use a full clone or fetch the base revision if it is missing from a shallow checkout.
 
 ```sh
 base=$(mktemp -d)
@@ -66,4 +68,4 @@ for lang in EN CS; do
 done
 ```
 
-Check the new index, cross-edition arrows, section bookmarks and the links on pages 127–162 in both languages.
+Check the cover, the indexes on pages 2, 126 and 163, the arrows and bookmarks, and the links on pages 127–162 and 164–312 in both languages.
