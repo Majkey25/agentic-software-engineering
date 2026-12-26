@@ -1,10 +1,31 @@
 # How I work with AI agents
 
-**Current guide (125 pages): [English PDF](output/pdf/Agentic-Software-Engineering-EN.pdf) · [České PDF](output/pdf/Agentic-Software-Engineering-CS.pdf)**
+**[English PDF](output/pdf/Agentic-Software-Engineering-EN.pdf) · [České PDF](output/pdf/Agentic-Software-Engineering-CS.pdf) · 162 pages**
 
-Matěj Teplý · Updated 25 December 2026
+Matěj Teplý · Updated 26 December 2026
 
-I use T3 Code to work on an issue while reviewing several pull requests. This guide walks through what I delegate, how I verify the result and when I step in. The [tagged release](https://github.com/Majkey25/agentic-software-engineering/releases) is revision 5, published 19 December 2026 (81 pages).
+I use T3 Code to work on an issue while reviewing several pull requests. This guide walks through what I delegate, how I verify the result and when I step in. The [original release](https://github.com/Majkey25/agentic-software-engineering/releases/tag/v5) has 81 pages. The links above open the expanded guide.
+
+**Česky.** Na straně 2 klikni na **Další kapitoly**. Na straně 126 najdeš rozcestník všech dodatků. Každé nové cvičení obsahuje zadání pro agenta, odkaz na související stránku a zdroj v zápatí. [Číst cvičení přímo na GitHubu](zdroje/decisions/CS.md).
+
+## Find the next step
+
+On page 2, **More chapters** opens the index on page 126. Each new exercise ends with a prompt to adapt and a link to a related page. [Read the exercises on GitHub](zdroje/decisions/EN.md) or go straight to a case.
+
+| What are you trying to do? | Pages | English / Česky |
+| --- | --- | --- |
+| Turn a user's example into an acceptance test | 127–132 | [Two identical amounts](zdroje/decisions/EN.md#what-would-a-regular-user-catch) · [Stejné částky](zdroje/decisions/CS.md#co-pozná-člověk-z-oboru) |
+| Catch a repeated mistake in the code itself | 133–138 | [Fool a test](zdroje/decisions/EN.md#what-can-pass-and-still-be-wrong) · [Oklam test](zdroje/decisions/CS.md#co-projde-i-když-je-to-špatně) |
+| Trace a missing tool, a failed preview or a repeated write | 139–144 | [Resume a job](zdroje/decisions/EN.md#what-happens-after-a-restart) · [Obnov úlohu](zdroje/decisions/CS.md#co-se-stane-po-restartu) |
+| Prepare a large change for merge | 145–150 | [Split the PR](zdroje/decisions/EN.md#split-a-large-pr-by-behavior) · [Rozděl PR](zdroje/decisions/CS.md#rozděl-velký-pr-podle-chování) |
+| Resume a long task or rehearse a rollback | 151–156 | [Hand off a thread](zdroje/decisions/EN.md#what-must-survive-a-shorter-thread) · [Předej vlákno](zdroje/decisions/CS.md#co-musí-přežít-zkrácení-vlákna) |
+| Check the tool choice and the version that shipped | 157–162 | [Preview or save](zdroje/decisions/EN.md#two-similar-tools) · [Náhled nebo zápis](zdroje/decisions/CS.md#dva-podobné-nástroje) |
+
+**Try one exercise now.** Run `python zdroje/decisions/read_state.py` from the repository root. Two broken implementations pass the first check. Page 138 shows how to catch both. [Sources and rebuild instructions](zdroje/decisions/README.md) · [Video coverage](zdroje/decisions/coverage.md).
+
+**For a PR you need to ship**, start with the original failure on page 82. Check the [live merge requirements](zdroje/workshop/README.md#read-the-live-merge-gates) on page 94. Use pages 145 and 150 to split the work and agree who merges. Finish with the recovery and release checks on pages 156 and 162.
+
+## Original guide and earlier exercises
 
 | Start with a question | Pages | Try it |
 | --- | --- | --- |
@@ -16,7 +37,7 @@ I use T3 Code to work on an issue while reviewing several pull requests. This gu
 
 ## Field notes · 25 December 2026
 
-The first supplement adds pages 82–87: [English PDF](output/pdf/Agentic-Software-Engineering-EN.pdf) · [České PDF](output/pdf/Agentic-Software-Engineering-CS.pdf). The release links above still point to the published edition. Pages 1–81 keep their original numbering; open the **Field notes** / **Poznámky z praxe** PDF bookmark for the supplement.
+Open the **Field notes** / **Poznámky z praxe** PDF bookmark for pages 82–87. Pages 1–81 keep their original numbering.
 
 | Start with a question | Page | Try it |
 | --- | --- | --- |

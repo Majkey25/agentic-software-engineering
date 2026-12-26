@@ -91,19 +91,34 @@ class Layout:
                          "[" + " ".join(f"{x} 0 R" for x in self.page.get_contents() + [obj]) + "]")
 
 
-def draw(page, fonts, chapter, lang, number, total, section, start):
+def draw(page, fonts, chapter, lang, number, total, section, start,
+         section_number=None, source=None):
     en = lang == "EN"
     title, lead, *rest = chapter.split("\n\n")
     a = Layout(page, fonts)
     page.draw_rect((39, 17, 65, 37), color=None, fill=rgb(PALE))
-    a.line({81: "09", 87: "10", 95: "11", 103: "12", 111: "13", 117: "14", 121: "15"}[start], 46, 31, "Consolas", 10.9, BLUE)
+    if section_number is None:
+        section_number = {81: "09", 87: "10", 95: "11", 103: "12", 111: "13", 117: "14", 121: "15"}[start]
+    a.line(section_number, 46, 31, "Consolas", 10.9, BLUE)
     a.line(section, 74, 31, "SegoeUI-Semibold", 11.3, MUTED)
     a.line("Contents" if en else "Obsah", 429, 31, "SegoeUI-Semibold", 10.2, BLUE)
-    page.insert_link({"kind": pdf.LINK_GOTO, "page": 1, "from": pdf.Rect(403, 15, 477, 39)})
+    page.insert_link({"kind": pdf.LINK_GOTO, "page": start if source else 1, "from": pdf.Rect(403, 15, 477, 39)})
     y = a.para(title, 38, 78, "SegoeUI-Bold", 27.5, INK, 440, 32) + 1
     y = a.para(lead, 39, y, "SegoeUI-Semibold", 15, INK, 438, 19.8) + 13
     for block in rest:
-        if block.startswith("### "):
+        if source and block.startswith("#### "):
+            header, prompt = block.split("\n", 1)
+            label, related = header[5:].split(" / ", 1)
+            target = int(related.split()[-1])
+            if not 1 <= target <= total or target == number:
+                raise ValueError(f"Invalid related page {target} on page {number}")
+            y += 14
+            a.line(label, 39, y, "SegoeUI-Semibold", 13.4, INK)
+            a.line(related, 390, y, "SegoeUI-Semibold", 11.4, BLUE)
+            page.insert_link({"kind": pdf.LINK_GOTO, "page": target-1,
+                              "from": pdf.Rect(384, y-14, 477, y+5)})
+            y = a.para(prompt, 39, y+21, "SegoeUI", 13, MUTED, 438, 17.5)
+        elif block.startswith("### "):
             label, body = block.split("\n", 1)
             y = a.para(label[4:], 39, y, "SegoeUI-Semibold", 14.1, TEAL, 438, 19) + 1
             y = a.para(body, 39, y, "SegoeUI", 13.4, INK, 438, 17.95) + 11
@@ -117,6 +132,24 @@ def draw(page, fonts, chapter, lang, number, total, section, start):
     if y > 681:
         raise ValueError(f"Page {number} overflows ({y:.1f} pt): {title}")
     page.draw_line((39, 685), (477, 685), color=rgb(RULE), width=.7)
+    if source:
+        label, url = source
+        width = a.line(label, 39, 710, "SegoeUI-Semibold", 10.1, BLUE)
+        if width > 320:
+            raise ValueError(f"Source label too wide on page {number}")
+        page.insert_link({"kind": pdf.LINK_URI, "from": pdf.Rect(38, 692, 42+width, 720), "uri": url})
+        a.line(f"{number} / {total}", 400, 710, "Consolas", 10.1, INK)
+    else:
+        legacy_source(page, a, start, number, total, en)
+    for x, dest, mark in ((373, number-2, "<"), (455, number, ">")):
+        if dest < total:
+            page.draw_rect((x, 695, x+22, 717), color=None, fill=rgb(PALE))
+            a.line(mark, x+7, 710, "Consolas", 12, BLUE)
+            page.insert_link({"kind": pdf.LINK_GOTO, "from": pdf.Rect(x, 695, x+22, 717), "page": dest})
+    a.finish()
+
+
+def legacy_source(page, a, start, number, total, en):
     a.line("Source: Theo (video)" if en else "Zdroj: Theo (video)", 39, 710,
            "SegoeUI-Semibold", 10.1, BLUE)
     video = VIDEO + ("?t=2060" if start == 87 and number in (88, 89, 90) else "")
@@ -132,12 +165,6 @@ def draw(page, fonts, chapter, lang, number, total, section, start):
         video = "https://youtu.be/" + RECOVERY_SOURCES[number - start - 1]
     page.insert_link({"kind": pdf.LINK_URI, "from": pdf.Rect(38, 692, 143, 720), "uri": video})
     a.line(f"{number} / {total}", 404, 710, "Consolas", 11, INK)
-    for x, dest, mark in ((373, number-2, "<"), (455, number, ">")):
-        if dest < total:
-            page.draw_rect((x, 695, x+22, 717), color=None, fill=rgb(PALE))
-            a.line(mark, x+7, 710, "Consolas", 12, BLUE)
-            page.insert_link({"kind": pdf.LINK_GOTO, "from": pdf.Rect(x, 695, x+22, 717), "page": dest})
-    a.finish()
 
 
 def append_bookmarks(doc, section, titles, start):
@@ -147,9 +174,10 @@ def append_bookmarks(doc, section, titles, start):
     group, *children = [doc.get_new_xref() for _ in range(1 + len(titles))]
     ref = lambda obj: f"{obj} 0 R"
     dest = lambda i: f"[{ref(doc[i].xref)} /Fit]"
+    subtree = (f"/First {ref(children[0])} /Last {ref(children[-1])} "
+               f"/Count {-len(titles)}" if children else "")
     doc.update_object(group, f"<< /Title {pdf.get_pdf_str(section)} /Dest {dest(start)} "
-                      f"/Parent {ref(root)} /Prev {ref(last)} /First {ref(children[0])} "
-                      f"/Last {ref(children[-1])} /Count {-len(titles)} >>")
+                      f"/Parent {ref(root)} /Prev {ref(last)} {subtree} >>")
     doc.xref_set_key(last, "Next", ref(group))
     doc.xref_set_key(root, "Last", ref(group))
     doc.xref_set_key(root, "Count", str(int(doc.xref_get_key(root, "Count")[1]) + 1))
