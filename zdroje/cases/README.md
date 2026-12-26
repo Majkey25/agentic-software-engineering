@@ -34,7 +34,7 @@ V čase 11 neobnovuj nic, ve 12 jen B. U PR 41 platí oba záznamy. U PR 42 odpo
 
 </details>
 
-Run the three offline tests with `python -m unittest discover -s zdroje/cases -p pr_batches.py`. See [how to build both PDFs](../decisions/README.md#rebuild).
+Run the four offline tests with `python -m unittest discover -s zdroje/cases -p pr_batches.py`. See [how to build both PDFs](../decisions/README.md#rebuild).
 
 ## How to read the sources
 

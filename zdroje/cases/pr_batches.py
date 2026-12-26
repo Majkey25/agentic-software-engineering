@@ -11,6 +11,10 @@ class PullRequest:
     approved_at: str
 
 
+def valid_revision(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
 class Inventory:
     def __init__(self, expected):
         self.expected = expected
@@ -29,7 +33,7 @@ class Inventory:
             return
         if status != 200 or not isinstance(data, list):
             raise ValueError("Expected a successful batch response")
-        if not all(isinstance(item, PullRequest) for item in data):
+        if not all(isinstance(item, PullRequest) and valid_revision(item.head) for item in data):
             raise ValueError("Invalid PR record")
         numbers = [item.number for item in data]
         if len(set(numbers)) != len(numbers) or set(numbers) != self.expected[key]:
@@ -43,6 +47,8 @@ class Inventory:
         rows = [item for batch in self.saved.values() for item in batch]
         if len(rows) != len(live_heads) or {r.number for r in rows} != live_heads.keys():
             raise ValueError("The live PR list differs. Reconcile it before counting.")
+        if not all(valid_revision(head) for head in live_heads.values()):
+            raise ValueError("Unknown live revision")
         return {r.number: (r.passed_at == r.head == live_heads[r.number],
                            r.approved_at == r.head == live_heads[r.number]) for r in rows}
 
@@ -86,6 +92,16 @@ class TestInventory(unittest.TestCase):
         finish(inventory)
         with self.assertRaises(ValueError):
             inventory.recount({41: "a1", 42: "b2", 43: "c2", 44: "d1"})
+
+    def test_missing_revisions_cannot_match(self):
+        for missing in ("", "  ", None):
+            inventory = Inventory({"A": {41}})
+            with self.assertRaises(ValueError):
+                inventory.receive("A", 0, 200, [PullRequest(41, missing, missing, missing)])
+            inventory.receive("A", 1, 200, [PullRequest(41, "a1", "", "")])
+            with self.assertRaises(ValueError):
+                inventory.recount({41: missing})
+            self.assertEqual(inventory.recount({41: "a1"}), {41: (False, False)})
 
 
 if __name__ == "__main__":
