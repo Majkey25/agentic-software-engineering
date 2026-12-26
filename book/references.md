@@ -227,3 +227,11 @@ R110 · [T3 Code · 1a3f76e80a](https://github.com/pingdotgg/t3code/commit/1a3f7
 R111 · [T3 Code · 1e25ef9e57](https://github.com/pingdotgg/t3code/commit/1e25ef9e5747c321af91b81ab3492b22c65a91da)
 
 R112 · [T3 Code · t3-workflows](https://github.com/pingdotgg/t3code/blob/953b6a3a5c7dfa2d9c06e9247273490c28fbfaca/skills/t3-workflows/SKILL.md)
+
+R113 · [Theo’s coding agent prompts · ten collected examples](https://theo-prompts-3yjpl7.jartifacts.dev/)
+
+R114 · [Theo Browne · 24 December 2026 · original thread](https://x.com/theo/status/2136193752117252340)
+
+Lekce 13.11 až 13.16 používají vlastní příklady. Odkazy Prompt 01 až 10 míří na odpovídající zadání ve sbírce R113. Čísla videí mají vlastní řadu.
+
+Lessons 13.11 to 13.16 use original examples. Links labeled Prompt 01 to 10 open the corresponding entries in collection R113. Video numbers are separate.

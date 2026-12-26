@@ -6,7 +6,7 @@ The cover and three menus (1, 2, 126 and 163) lead to the new cover, contents an
 
 Titulní stranu a tři rozcestníky (1, 2, 126 a 163) nahrazují strany 1–3. Zdroje ze stran 74–81 najdeš v seznamu literatury, u lekcí a na poslední straně. Tabulka ukazuje hlavní místo, kam jsme každé téma přesunuli.
 
-| v6 | v7 | Česky | English |
+| v6 | v7.1 | Česky | English |
 | ---: | ---: | --- | --- |
 | 3 | 6 | [1.3 Kdo vlastně spustil příkaz?](CS/01.md#13-kdo-vlastně-spustil-příkaz) | [1.3 Who ran the command?](EN/01.md#13-who-ran-the-command) |
 | 4 | 9 | [1.6 Kam zmizely dva bajty?](CS/01.md#16-kam-zmizely-dva-bajty) | [1.6 Where did two bytes go?](EN/01.md#16-where-did-two-bytes-go) |
@@ -50,7 +50,7 @@ Titulní stranu a tři rozcestníky (1, 2, 126 a 163) nahrazují strany 1–3. Z
 | 42 | 101 | [8.6 Jak doložit změnu na telefonu](CS/08.md#86-jak-doložit-změnu-na-telefonu) | [8.6 How to document a phone fix](EN/08.md#86-how-to-document-a-phone-fix) |
 | 43 | 100 | [8.5 Kde má převzetí cizí práce skončit?](CS/08.md#85-kde-má-převzetí-cizí-práce-skončit) | [8.5 Where should a takeover stop?](EN/08.md#85-where-should-a-takeover-stop) |
 | 44 | 106 | [8.11 Jak potvrdit sloučení webu a serveru](CS/08.md#811-jak-potvrdit-sloučení-webu-a-serveru) | [8.11 How to verify web and server merges](EN/08.md#811-how-to-verify-web-and-server-merges) |
-| 45 | 156 | [14.1 Přežije poznámka návrat ke starší verzi?](CS/14.md#141-přežije-poznámka-návrat-ke-starší-verzi) | [14.1 Will a note survive a rollback?](EN/14.md#141-will-a-note-survive-a-rollback) |
+| 45 | 162 | [14.1 Přežije poznámka návrat ke starší verzi?](CS/14.md#141-přežije-poznámka-návrat-ke-starší-verzi) | [14.1 Will a note survive a rollback?](EN/14.md#141-will-a-note-survive-a-rollback) |
 | 46 | 53 | [4.8 Kdo spustí nové testy](CS/04.md#48-kdo-spustí-nové-testy) | [4.8 Who will run the new tests?](EN/04.md#48-who-will-run-the-new-tests) |
 | 47 | 9 | [1.6 Kam zmizely dva bajty?](CS/01.md#16-kam-zmizely-dva-bajty) | [1.6 Where did two bytes go?](EN/01.md#16-where-did-two-bytes-go) |
 | 48 | 12 | [1.9 Co se zapíše při dalším uložení?](CS/01.md#19-co-se-zapíše-při-dalším-uložení) | [1.9 What gets written on the next save?](EN/01.md#19-what-gets-written-on-the-next-save) |
@@ -152,13 +152,13 @@ Titulní stranu a tři rozcestníky (1, 2, 126 a 163) nahrazují strany 1–3. Z
 | 153 | 69 | [5.10 Co dělat, když část týmu neodpoví](CS/05.md#510-co-dělat-když-část-týmu-neodpoví) | [5.10 When some workers go silent](EN/05.md#510-when-some-workers-go-silent) |
 | 154 | 127 | [11.3 Kolikrát se práce opakuje?](CS/11.md#113-kolikrát-se-práce-opakuje) | [11.3 How often does the work repeat?](EN/11.md#113-how-often-does-the-work-repeat) |
 | 155 | 110 | [9.4 Zkrať cestu k chybnému zápisu](CS/09.md#94-zkrať-cestu-k-chybnému-zápisu) | [9.4 Shorten the path to a bad write](EN/09.md#94-shorten-the-path-to-a-bad-write) |
-| 156 | 156 | [14.1 Přežije poznámka návrat ke starší verzi?](CS/14.md#141-přežije-poznámka-návrat-ke-starší-verzi) | [14.1 Will a note survive a rollback?](EN/14.md#141-will-a-note-survive-a-rollback) |
+| 156 | 162 | [14.1 Přežije poznámka návrat ke starší verzi?](CS/14.md#141-přežije-poznámka-návrat-ke-starší-verzi) | [14.1 Will a note survive a rollback?](EN/14.md#141-will-a-note-survive-a-rollback) |
 | 157 | 33 | [3.8 Našel agent postup a použil ho?](CS/03.md#38-našel-agent-postup-a-použil-ho) | [3.8 Did the agent find and use the skill?](EN/03.md#38-did-the-agent-find-and-use-the-skill) |
 | 158 | 40 | [3.15 Co se po náhledu opravdu změní?](CS/03.md#315-co-se-po-náhledu-opravdu-změní) | [3.15 What will change after the preview?](EN/03.md#315-what-will-change-after-the-preview) |
 | 159 | 110 | [9.4 Zkrať cestu k chybnému zápisu](CS/09.md#94-zkrať-cestu-k-chybnému-zápisu) | [9.4 Shorten the path to a bad write](EN/09.md#94-shorten-the-path-to-a-bad-write) |
 | 160 | 119 | [10.4 Má smysl odeslat zprávu znovu?](CS/10.md#104-má-smysl-odeslat-zprávu-znovu) | [10.4 Should you send the message again?](EN/10.md#104-should-you-send-the-message-again) |
 | 161 | 145 | [12.9 Kdo napsal opravu a kdo našel chybu?](CS/12.md#129-kdo-napsal-opravu-a-kdo-našel-chybu) | [12.9 Who wrote the fix and who found the bug?](EN/12.md#129-who-wrote-the-fix-and-who-found-the-bug) |
-| 162 | 159 | [14.4 Ověř opravu přímo v běžící aplikaci](CS/14.md#144-ověř-opravu-přímo-v-běžící-aplikaci) | [14.4 Verify the fix in the running app](EN/14.md#144-verify-the-fix-in-the-running-app) |
+| 162 | 165 | [14.4 Ověř opravu přímo v běžící aplikaci](CS/14.md#144-ověř-opravu-přímo-v-běžící-aplikaci) | [14.4 Verify the fix in the running app](EN/14.md#144-verify-the-fix-in-the-running-app) |
 | 164 | 25 | [2.12 Kde se další člověk musí zeptat?](CS/02.md#212-kde-se-další-člověk-musí-zeptat) | [2.12 Where does the next person need help?](EN/02.md#212-where-does-the-next-person-need-help) |
 | 165 | 20 | [2.7 Co má tým řešit příští týden?](CS/02.md#27-co-má-tým-řešit-příští-týden) | [2.7 What should the team tackle next week?](EN/02.md#27-what-should-the-team-tackle-next-week) |
 | 166 | 16 | [2.3 Co čekáš po kliknutí?](CS/02.md#23-co-čekáš-po-kliknutí) | [2.3 What do you expect after clicking?](EN/02.md#23-what-do-you-expect-after-clicking) |
@@ -301,10 +301,10 @@ Titulní stranu a tři rozcestníky (1, 2, 126 a 163) nahrazují strany 1–3. Z
 | 303 | 122 | [10.7 Co skript udělá s vadným vstupem?](CS/10.md#107-co-skript-udělá-s-vadným-vstupem) | [10.7 How does the script handle bad input?](EN/10.md#107-how-does-the-script-handle-bad-input) |
 | 304 | 122 | [10.7 Co skript udělá s vadným vstupem?](CS/10.md#107-co-skript-udělá-s-vadným-vstupem) | [10.7 How does the script handle bad input?](EN/10.md#107-how-does-the-script-handle-bad-input) |
 | 305 | 122 | [10.7 Co skript udělá s vadným vstupem?](CS/10.md#107-co-skript-udělá-s-vadným-vstupem) | [10.7 How does the script handle bad input?](EN/10.md#107-how-does-the-script-handle-bad-input) |
-| 306 | 157 | [14.2 Proč se druhý počítač neaktualizoval?](CS/14.md#142-proč-se-druhý-počítač-neaktualizoval) | [14.2 Why did the second machine stay behind?](EN/14.md#142-why-did-the-second-machine-stay-behind) |
-| 307 | 158 | [14.3 Kdo už může opravu používat?](CS/14.md#143-kdo-už-může-opravu-používat) | [14.3 Who can use the fix today?](EN/14.md#143-who-can-use-the-fix-today) |
-| 308 | 157 | [14.2 Proč se druhý počítač neaktualizoval?](CS/14.md#142-proč-se-druhý-počítač-neaktualizoval) | [14.2 Why did the second machine stay behind?](EN/14.md#142-why-did-the-second-machine-stay-behind) |
-| 309 | 159 | [14.4 Ověř opravu přímo v běžící aplikaci](CS/14.md#144-ověř-opravu-přímo-v-běžící-aplikaci) | [14.4 Verify the fix in the running app](EN/14.md#144-verify-the-fix-in-the-running-app) |
-| 310 | 158 | [14.3 Kdo už může opravu používat?](CS/14.md#143-kdo-už-může-opravu-používat) | [14.3 Who can use the fix today?](EN/14.md#143-who-can-use-the-fix-today) |
+| 306 | 163 | [14.2 Proč se druhý počítač neaktualizoval?](CS/14.md#142-proč-se-druhý-počítač-neaktualizoval) | [14.2 Why did the second machine stay behind?](EN/14.md#142-why-did-the-second-machine-stay-behind) |
+| 307 | 164 | [14.3 Kdo už může opravu používat?](CS/14.md#143-kdo-už-může-opravu-používat) | [14.3 Who can use the fix today?](EN/14.md#143-who-can-use-the-fix-today) |
+| 308 | 163 | [14.2 Proč se druhý počítač neaktualizoval?](CS/14.md#142-proč-se-druhý-počítač-neaktualizoval) | [14.2 Why did the second machine stay behind?](EN/14.md#142-why-did-the-second-machine-stay-behind) |
+| 309 | 165 | [14.4 Ověř opravu přímo v běžící aplikaci](CS/14.md#144-ověř-opravu-přímo-v-běžící-aplikaci) | [14.4 Verify the fix in the running app](EN/14.md#144-verify-the-fix-in-the-running-app) |
+| 310 | 164 | [14.3 Kdo už může opravu používat?](CS/14.md#143-kdo-už-může-opravu-používat) | [14.3 Who can use the fix today?](EN/14.md#143-who-can-use-the-fix-today) |
 | 311 | 124 | [10.9 Kdy se web po výměně klíče obnovil?](CS/10.md#109-kdy-se-web-po-výměně-klíče-obnovil) | [10.9 When did the site recover after key rotation?](EN/10.md#109-when-did-the-site-recover-after-key-rotation) |
 | 312 | 123 | [10.8 Které zrychlení zachovat?](CS/10.md#108-které-zrychlení-zachovat) | [10.8 Which optimization should stay?](EN/10.md#108-which-optimization-should-stay) |
