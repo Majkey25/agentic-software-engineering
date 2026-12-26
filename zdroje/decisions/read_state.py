@@ -1,4 +1,4 @@
-"""Page 138. See which bad implementations a test for repeated calls misses."""
+"""See which bad implementations a test for repeated calls misses."""
 from itertools import product
 
 

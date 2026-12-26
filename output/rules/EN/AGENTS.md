@@ -2,6 +2,20 @@
 
 Read [who decides](humans.md), [code conventions](style.md) and [recent review lessons](cr.md). Check for instructions in the affected directory too.
 
+## Project settings
+
+Replace these examples with commands you have tested. Check which instruction files the current client actually loads, including `CLAUDE.md` if present. Keep the shared rule in one place.
+
+| Setting | Example for this guide |
+| --- | --- |
+| Start in | Repository root containing `zdroje` |
+| Setup | Check `python --version` for Python 3.12 |
+| First check | `python zdroje/decisions/read_state.py` |
+| Expected result | Only `mark_one` has `correct effect=True` |
+| Test data | Synthetic A and B in the script |
+| Ports and writes | No service, port or persistent write required |
+| Stop at | Report the result and any missing evidence |
+
 ## Before editing
 
 1. State who should be able to do what after the change. Find the code that controls the outcome and trace its callers.

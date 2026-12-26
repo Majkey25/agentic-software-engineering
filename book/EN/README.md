@@ -1,0 +1,162 @@
+# How I work with AI agents
+
+[Find a task](tasks.md) · [Sources](credits.md) · [Handbook](../../README.md)
+
+| Page | Lesson |
+| ---: | --- |
+| 4 | [1.1 Which message is read?](01.md#11-which-message-is-read) |
+| 5 | [1.2 Ask T3 Code to repeat the test](01.md#12-ask-t3-code-to-repeat-the-test) |
+| 6 | [1.3 Who ran the command?](01.md#13-who-ran-the-command) |
+| 7 | [1.4 Take one fix through to release](01.md#14-take-one-fix-through-to-release) |
+| 8 | [1.5 When should a test stay red?](01.md#15-when-should-a-test-stay-red) |
+| 9 | [1.6 Where did two bytes go?](01.md#16-where-did-two-bytes-go) |
+| 10 | [1.7 Why check the eighth wheel input?](01.md#17-why-check-the-eighth-wheel-input) |
+| 11 | [1.8 Leave the page open past midnight](01.md#18-leave-the-page-open-past-midnight) |
+| 12 | [1.9 What gets written on the next save?](01.md#19-what-gets-written-on-the-next-save) |
+| 13 | [1.10 Your first five days with agents](01.md#110-your-first-five-days-with-agents) |
+| 14 | [2.1 How much did I actually spend?](02.md#21-how-much-did-i-actually-spend) |
+| 15 | [2.2 What should I send the maintainer?](02.md#22-what-should-i-send-the-maintainer) |
+| 16 | [2.3 What do you expect after clicking?](02.md#23-what-do-you-expect-after-clicking) |
+| 17 | [2.4 What can I read on the train?](02.md#24-what-can-i-read-on-the-train) |
+| 18 | [2.5 Where did the first thread go?](02.md#25-where-did-the-first-thread-go) |
+| 19 | [2.6 Which project should I open?](02.md#26-which-project-should-i-open) |
+| 20 | [2.7 What should the team tackle next week?](02.md#27-what-should-the-team-tackle-next-week) |
+| 21 | [2.8 Which old reports can I close?](02.md#28-which-old-reports-can-i-close) |
+| 22 | [2.9 I chose items 7, 9 and 11](02.md#29-i-chose-items-7-9-and-11) |
+| 23 | [2.10 Where did the 9 MB file stop?](02.md#210-where-did-the-9-mb-file-stop) |
+| 24 | [2.11 Do you need another button?](02.md#211-do-you-need-another-button) |
+| 25 | [2.12 Where does the next person need help?](02.md#212-where-does-the-next-person-need-help) |
+| 26 | [3.1 Where does the agent look for the file?](03.md#31-where-does-the-agent-look-for-the-file) |
+| 27 | [3.2 Keep accounts and histories separate](03.md#32-keep-accounts-and-histories-separate) |
+| 28 | [3.3 Who pays for each run?](03.md#33-who-pays-for-each-run) |
+| 29 | [3.4 Open and run both parts of the project](03.md#34-open-and-run-both-parts-of-the-project) |
+| 30 | [3.5 What reached the agent at startup?](03.md#35-what-reached-the-agent-at-startup) |
+| 31 | [3.6 What gets through the browser?](03.md#36-what-gets-through-the-browser) |
+| 32 | [3.7 When dictation changes the meaning](03.md#37-when-dictation-changes-the-meaning) |
+| 33 | [3.8 Did the agent find and use the skill?](03.md#38-did-the-agent-find-and-use-the-skill) |
+| 34 | [3.9 When should you retry a tool?](03.md#39-when-should-you-retry-a-tool) |
+| 35 | [3.10 Which command actually ran?](03.md#310-which-command-actually-ran) |
+| 36 | [3.11 When does reading less pay off?](03.md#311-when-does-reading-less-pay-off) |
+| 37 | [3.12 When should you watch a preview?](03.md#312-when-should-you-watch-a-preview) |
+| 38 | [3.13 What will the recording show?](03.md#313-what-will-the-recording-show) |
+| 39 | [3.14 What access does a guest retain?](03.md#314-what-access-does-a-guest-retain) |
+| 40 | [3.15 What will change after the preview?](03.md#315-what-will-change-after-the-preview) |
+| 41 | [3.16 What data may the app receive?](03.md#316-what-data-may-the-app-receive) |
+| 42 | [3.17 Who sees a form error?](03.md#317-who-sees-a-form-error) |
+| 43 | [3.18 Who is speaking from my account?](03.md#318-who-is-speaking-from-my-account) |
+| 44 | [3.19 What if a file gives orders?](03.md#319-what-if-a-file-gives-orders) |
+| 45 | [3.20 Do you need another library?](03.md#320-do-you-need-another-library) |
+| 46 | [4.1 Where to split a long task](04.md#41-where-to-split-a-long-task) |
+| 47 | [4.2 When to use /goal](04.md#42-when-to-use-goal) |
+| 48 | [4.3 When to stop experimenting](04.md#43-when-to-stop-experimenting) |
+| 49 | [4.4 Where to record a decision](04.md#44-where-to-record-a-decision) |
+| 50 | [4.5 Adding a requirement during a run](04.md#45-adding-a-requirement-during-a-run) |
+| 51 | [4.6 When a change goes beyond the brief](04.md#46-when-a-change-goes-beyond-the-brief) |
+| 52 | [4.7 A side question during measurement](04.md#47-a-side-question-during-measurement) |
+| 53 | [4.8 Who will run the new tests?](04.md#48-who-will-run-the-new-tests) |
+| 54 | [4.9 What a shorter thread must retain](04.md#49-what-a-shorter-thread-must-retain) |
+| 55 | [4.10 Keeping track of open PRs](04.md#410-keeping-track-of-open-prs) |
+| 56 | [4.11 Which thread needs an answer?](04.md#411-which-thread-needs-an-answer) |
+| 57 | [4.12 Will a deferred thread return?](04.md#412-will-a-deferred-thread-return) |
+| 58 | [4.13 Do you still need your fix?](04.md#413-do-you-still-need-your-fix) |
+| 59 | [4.14 What happens when a run ends?](04.md#414-what-happens-when-a-run-ends) |
+| 60 | [5.1 When to split work among agents](05.md#51-when-to-split-work-among-agents) |
+| 61 | [5.2 Which finding is genuinely new?](05.md#52-which-finding-is-genuinely-new) |
+| 62 | [5.3 When to bring in another model family](05.md#53-when-to-bring-in-another-model-family) |
+| 63 | [5.4 Who writes and where to reply](05.md#54-who-writes-and-where-to-reply) |
+| 64 | [5.5 Are two different builds really running?](05.md#55-are-two-different-builds-really-running) |
+| 65 | [5.6 How many tests can run together?](05.md#56-how-many-tests-can-run-together) |
+| 66 | [5.7 When parallel work increases waiting](05.md#57-when-parallel-work-increases-waiting) |
+| 67 | [5.8 When only the test needs another machine](05.md#58-when-only-the-test-needs-another-machine) |
+| 68 | [5.9 Where did the assignment go?](05.md#59-where-did-the-assignment-go) |
+| 69 | [5.10 When some workers go silent](05.md#510-when-some-workers-go-silent) |
+| 70 | [5.11 When two working changes fail together](05.md#511-when-two-working-changes-fail-together) |
+| 71 | [6.1 Which check can I hand over?](06.md#61-which-check-can-i-hand-over) |
+| 72 | [6.2 Where did my setting go?](06.md#62-where-did-my-setting-go) |
+| 73 | [6.3 Which instructions loaded?](06.md#63-which-instructions-loaded) |
+| 74 | [6.4 What goes in a skill or a command?](06.md#64-what-goes-in-a-skill-or-a-command) |
+| 75 | [6.5 Turn feedback into an access test](06.md#65-turn-feedback-into-an-access-test) |
+| 76 | [6.6 Why did three PRs repeat a mistake?](06.md#66-why-did-three-prs-repeat-a-mistake) |
+| 77 | [6.7 What will the next agent copy?](06.md#67-what-will-the-next-agent-copy) |
+| 78 | [6.8 When is the result really saved?](06.md#68-when-is-the-result-really-saved) |
+| 79 | [6.9 How do you enforce a module boundary?](06.md#69-how-do-you-enforce-a-module-boundary) |
+| 80 | [6.10 When can you reuse existing code?](06.md#610-when-can-you-reuse-existing-code) |
+| 81 | [6.11 How do you change hundreds of calls?](06.md#611-how-do-you-change-hundreds-of-calls) |
+| 82 | [6.12 When is it safe to repeat an action?](06.md#612-when-is-it-safe-to-repeat-an-action) |
+| 83 | [6.13 How much code can we safely remove?](06.md#613-how-much-code-can-we-safely-remove) |
+| 84 | [7.1 What should stop when access ends?](07.md#71-what-should-stop-when-access-ends) |
+| 85 | [7.2 How to get two independent reviews](07.md#72-how-to-get-two-independent-reviews) |
+| 86 | [7.3 Why does it work for the author?](07.md#73-why-does-it-work-for-the-author) |
+| 87 | [7.4 Which finding should block a merge?](07.md#74-which-finding-should-block-a-merge) |
+| 88 | [7.5 Which fix introduced the bug?](07.md#75-which-fix-introduced-the-bug) |
+| 89 | [7.6 When to close a finding](07.md#76-when-to-close-a-finding) |
+| 90 | [7.7 When to ask for a score](07.md#77-when-to-ask-for-a-score) |
+| 91 | [7.8 When an average of 9.8 falls short](07.md#78-when-an-average-of-98-falls-short) |
+| 92 | [7.9 When is another round worthwhile?](07.md#79-when-is-another-round-worthwhile) |
+| 93 | [7.10 Will a reviewer catch a known defect?](07.md#710-will-a-reviewer-catch-a-known-defect) |
+| 94 | [7.11 What did only the second reviewer catch?](07.md#711-what-did-only-the-second-reviewer-catch) |
+| 95 | [7.12 How to compare two reviews](07.md#712-how-to-compare-two-reviews) |
+| 96 | [8.1 From one issue to two draft PRs](08.md#81-from-one-issue-to-two-draft-prs) |
+| 97 | [8.2 Which PR deserves attention first?](08.md#82-which-pr-deserves-attention-first) |
+| 98 | [8.3 Which verdicts still apply?](08.md#83-which-verdicts-still-apply) |
+| 99 | [8.4 How to extract a useful change](08.md#84-how-to-extract-a-useful-change) |
+| 100 | [8.5 Where should a takeover stop?](08.md#85-where-should-a-takeover-stop) |
+| 101 | [8.6 How to document a phone fix](08.md#86-how-to-document-a-phone-fix) |
+| 102 | [8.7 Who handles a late comment?](08.md#87-who-handles-a-late-comment) |
+| 103 | [8.8 Who decided and which version passed?](08.md#88-who-decided-and-which-version-passed) |
+| 104 | [8.9 Which batch should you fetch again?](08.md#89-which-batch-should-you-fetch-again) |
+| 105 | [8.10 What still blocks the merge?](08.md#810-what-still-blocks-the-merge) |
+| 106 | [8.11 How to verify web and server merges](08.md#811-how-to-verify-web-and-server-merges) |
+| 107 | [9.1 Where did the field error go?](09.md#91-where-did-the-field-error-go) |
+| 108 | [9.2 Which branch will the reader pick?](09.md#92-which-branch-will-the-reader-pick) |
+| 109 | [9.3 Why does a swipe fail on the same phone?](09.md#93-why-does-a-swipe-fail-on-the-same-phone) |
+| 110 | [9.4 Shorten the path to a bad write](09.md#94-shorten-the-path-to-a-bad-write) |
+| 111 | [9.5 When can you still cancel?](09.md#95-when-can-you-still-cancel) |
+| 112 | [9.6 What changes on returning to a thread?](09.md#96-what-changes-on-returning-to-a-thread) |
+| 113 | [9.7 Where does the change go?](09.md#97-where-does-the-change-go) |
+| 114 | [9.8 Which app opens after sign-in?](09.md#98-which-app-opens-after-sign-in) |
+| 115 | [9.9 What survived the preview change?](09.md#99-what-survived-the-preview-change) |
+| 116 | [10.1 What can the test establish?](10.md#101-what-can-the-test-establish) |
+| 117 | [10.2 Late reply or late write?](10.md#102-late-reply-or-late-write) |
+| 118 | [10.3 Who is affected by a failed write?](10.md#103-who-is-affected-by-a-failed-write) |
+| 119 | [10.4 Should you send the message again?](10.md#104-should-you-send-the-message-again) |
+| 120 | [10.5 When can you trust a cached result?](10.md#105-when-can-you-trust-a-cached-result) |
+| 121 | [10.6 Where does the trace end?](10.md#106-where-does-the-trace-end) |
+| 122 | [10.7 How does the script handle bad input?](10.md#107-how-does-the-script-handle-bad-input) |
+| 123 | [10.8 Which optimization should stay?](10.md#108-which-optimization-should-stay) |
+| 124 | [10.9 When did the site recover after key rotation?](10.md#109-when-did-the-site-recover-after-key-rotation) |
+| 125 | [11.1 From launch to the first letter](11.md#111-from-launch-to-the-first-letter) |
+| 126 | [11.2 What runs when you stop typing?](11.md#112-what-runs-when-you-stop-typing) |
+| 127 | [11.3 How often does the work repeat?](11.md#113-how-often-does-the-work-repeat) |
+| 128 | [11.4 What blocks the main thread?](11.md#114-what-blocks-the-main-thread) |
+| 129 | [11.5 Why did the phone fetch the whole thread?](11.md#115-why-did-the-phone-fetch-the-whole-thread) |
+| 130 | [11.6 Can one build meet both goals?](11.md#116-can-one-build-meet-both-goals) |
+| 131 | [11.7 Which limit should CI enforce?](11.md#117-which-limit-should-ci-enforce) |
+| 132 | [11.8 What must history keep for recovery?](11.md#118-what-must-history-keep-for-recovery) |
+| 133 | [11.9 How much space did you save?](11.md#119-how-much-space-did-you-save) |
+| 134 | [11.10 What held up the build?](11.md#1110-what-held-up-the-build) |
+| 135 | [11.11 Why did the review take twice as long?](11.md#1111-why-did-the-review-take-twice-as-long) |
+| 136 | [11.12 Is a Rust rewrite worth it?](11.md#1112-is-a-rust-rewrite-worth-it) |
+| 137 | [12.1 What do the tests leave out?](12.md#121-what-do-the-tests-leave-out) |
+| 138 | [12.2 Replay a missed defect](12.md#122-replay-a-missed-defect) |
+| 139 | [12.3 Two rows in both files](12.md#123-two-rows-in-both-files) |
+| 140 | [12.4 When to raise reasoning effort](12.md#124-when-to-raise-reasoning-effort) |
+| 141 | [12.5 What changed between runs?](12.md#125-what-changed-between-runs) |
+| 142 | [12.6 Which sentence can you cut?](12.md#126-which-sentence-can-you-cut) |
+| 143 | [12.7 Where did the agent misread the tool?](12.md#127-where-did-the-agent-misread-the-tool) |
+| 144 | [12.8 Did my hint help?](12.md#128-did-my-hint-help) |
+| 145 | [12.9 Who wrote the fix and who found the bug?](12.md#129-who-wrote-the-fix-and-who-found-the-bug) |
+| 146 | [13.1 What does the chart count?](13.md#131-what-does-the-chart-count) |
+| 147 | [13.2 How long did my colleague wait?](13.md#132-how-long-did-my-colleague-wait) |
+| 148 | [13.3 How much repair work preceded the merge?](13.md#133-how-much-repair-work-preceded-the-merge) |
+| 149 | [13.4 What explains the change on the chart?](13.md#134-what-explains-the-change-on-the-chart) |
+| 150 | [13.5 What does an accepted result cost?](13.md#135-what-does-an-accepted-result-cost) |
+| 151 | [13.6 How much did one PR review cost?](13.md#136-how-much-did-one-pr-review-cost) |
+| 152 | [13.7 Cheaper calls, a costlier fix](13.md#137-cheaper-calls-a-costlier-fix) |
+| 153 | [13.8 Did the same work get more expensive?](13.md#138-did-the-same-work-get-more-expensive) |
+| 154 | [13.9 Why does one client hit a limit sooner?](13.md#139-why-does-one-client-hit-a-limit-sooner) |
+| 155 | [13.10 Which review will fit?](13.md#1310-which-review-will-fit) |
+| 156 | [14.1 Will a note survive a rollback?](14.md#141-will-a-note-survive-a-rollback) |
+| 157 | [14.2 Why did the second machine stay behind?](14.md#142-why-did-the-second-machine-stay-behind) |
+| 158 | [14.3 Who can use the fix today?](14.md#143-who-can-use-the-fix-today) |
+| 159 | [14.4 Verify the fix in the running app](14.md#144-verify-the-fix-in-the-running-app) |
