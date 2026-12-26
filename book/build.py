@@ -229,6 +229,7 @@ class Book:
     def compose(self, lesson, s, floor, draw):
         y = 125
         box = 0
+        paired = any(line.startswith("> ") for line in lesson.blocks[:-1])
         for i, raw in enumerate(lesson.blocks):
             if raw.startswith("| "):
                 if raw.startswith("| ---"):
@@ -259,8 +260,8 @@ class Book:
             lines = wrap(text, size, face, R-x-(16 if prompt else 0))
             if prompt:
                 height = len(lines)*s*1.35+40
-                top = floor-height if i == len(lesson.blocks)-1 else y+5
-                if y+5 > top or top+height > floor+.01:
+                top = y+5 if paired else floor-height
+                if y+5+height > floor:
                     return False
                 if draw:
                     self.rect(L, top, R, top+height, PALE)
@@ -284,7 +285,7 @@ class Book:
                     self.put(x, y, line, size, face, TEAL if heading or command else INK)
                 y += size*1.35
             if prompt:
-                y = top+height+.6*s
+                y = top+height+1.9*s
             elif not heading:
                 y += .38*s
         return True

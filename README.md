@@ -29,7 +29,7 @@ Pokud příkaz `python` chybí, zkus `python3` nebo ve Windows `py -3.12`. If `p
 
 Na stranách 156 až 161 si vybereš úlohu podle času a limitu. Deset upravených zadání podle [Theových příspěvků](https://theo-prompts-3yjpl7.jartifacts.dev/) pokrývá měření výkonu, chyby agentů, údržbu kódu, náklady, třídění hlášení i testy.
 
-On pages 156 to 161, choose a task that fits the remaining time and allowance. Ten adapted prompts cover performance, agent failures, code maintenance, costs, issue triage and tests.
+On pages 156 to 161, choose a task that fits the remaining time and allowance. Ten prompts adapted from [Theo’s posts](https://theo-prompts-3yjpl7.jartifacts.dev/) cover performance, agent failures, code maintenance, costs, issue triage and tests.
 
 ## Obsah / Contents
 
