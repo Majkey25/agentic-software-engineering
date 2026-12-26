@@ -156,7 +156,13 @@
 | 153 | [13.8 Did the same work get more expensive?](13.md#138-did-the-same-work-get-more-expensive) |
 | 154 | [13.9 Why does one client hit a limit sooner?](13.md#139-why-does-one-client-hit-a-limit-sooner) |
 | 155 | [13.10 Which review will fit?](13.md#1310-which-review-will-fit) |
-| 156 | [14.1 Will a note survive a rollback?](14.md#141-will-a-note-survive-a-rollback) |
-| 157 | [14.2 Why did the second machine stay behind?](14.md#142-why-did-the-second-machine-stay-behind) |
-| 158 | [14.3 Who can use the fix today?](14.md#143-who-can-use-the-fix-today) |
-| 159 | [14.4 Verify the fix in the running app](14.md#144-verify-the-fix-in-the-running-app) |
+| 156 | [13.11 How to use spare tokens before a reset](13.md#1311-how-to-use-spare-tokens-before-a-reset) |
+| 157 | [13.12 Where does the agent lose time on this machine?](13.md#1312-where-does-the-agent-lose-time-on-this-machine) |
+| 158 | [13.13 Which speedup will a user notice?](13.md#1313-which-speedup-will-a-user-notice) |
+| 159 | [13.14 How do we keep a mistake from recurring?](13.md#1314-how-do-we-keep-a-mistake-from-recurring) |
+| 160 | [13.15 Where should we intervene first?](13.md#1315-where-should-we-intervene-first) |
+| 161 | [13.16 How can we speed up tests without missing bugs?](13.md#1316-how-can-we-speed-up-tests-without-missing-bugs) |
+| 162 | [14.1 Will a note survive a rollback?](14.md#141-will-a-note-survive-a-rollback) |
+| 163 | [14.2 Why did the second machine stay behind?](14.md#142-why-did-the-second-machine-stay-behind) |
+| 164 | [14.3 Who can use the fix today?](14.md#143-who-can-use-the-fix-today) |
+| 165 | [14.4 Verify the fix in the running app](14.md#144-verify-the-fix-in-the-running-app) |

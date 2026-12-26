@@ -7,6 +7,7 @@ import pymupdf as pdf
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/Majkey25/agentic-software-engineering"
+EDITION = "7.1"
 INK, TEAL, DIM, RULE, PALE, WHITE = [
     pdf.sRGB_to_pdf(c) for c in (0x152643, 0x006960, 0x42546B, 0xCCDAD9, 0xEBF6F3, 0xFFFFFF)
 ]
@@ -128,7 +129,7 @@ class Book:
         self.rect(0, 0, W, H, INK)
         mint = pdf.sRGB_to_pdf(0x71E5C5)
         self.put(L, 61, "AGENTIC SOFTWARE ENGINEERING", 12, 1, mint)
-        self.put(R, 61, "07    /    "+self.lang, 12, 1, WHITE, right=True)
+        self.put(R, 61, f"{EDITION}    /    {self.lang}", 12, 1, WHITE, right=True)
         for i, line in enumerate(self.tr(("Jak pracuji", "s AI agenty"), ("How I work", "with AI agents"))):
             self.put(L-2, 222+i*66, line, 55, 1, WHITE)
         self.put(L, 350, self.tr("Od prvního testu po vydání opravy", "From a first test to a verified release"),
@@ -173,14 +174,14 @@ class Book:
         tasks = (ROOT / self.lang / "tasks.md").read_text(encoding="utf-8")
         for i, s in enumerate(line for line in tasks.splitlines() if line.startswith("- ")):
             label, route = s[2:].split(" · ", 1)
-            y = 143 + i*54
+            y = 143 + i*50
             self.put(L, y, label, 14, 1)
             x = L
             for key, name in re.findall(r"\[(\d+\.\d+) ([^\]]+)\]", route):
                 x = self.put(x, y+21, name+"  "+str(self.pages[key]), 11.4, 0, TEAL, self.pages[key])+21
             assert x < R+22, label
             self.rect(L, y+33, R, y+33.6, RULE)
-        assert i == 11
+        assert i == 12 and y+34 < 790
         self.footer()
 
     def lesson(self, lesson):
@@ -228,6 +229,7 @@ class Book:
     def compose(self, lesson, s, floor, draw):
         y = 125
         box = 0
+        paired = any(line.startswith("> ") for line in lesson.blocks[:-1])
         for i, raw in enumerate(lesson.blocks):
             if raw.startswith("| "):
                 if raw.startswith("| ---"):
@@ -257,12 +259,13 @@ class Book:
             size = s * (1.13 if heading else 1.075 if not i else .89 if command else 1)
             lines = wrap(text, size, face, R-x-(16 if prompt else 0))
             if prompt:
-                top = floor-(len(lines)*s*1.35+40)
-                if y+5 > top:
+                height = len(lines)*s*1.35+40
+                top = y+5 if paired else floor-height
+                if y+5+height > floor:
                     return False
                 if draw:
-                    self.rect(L, top, R, floor, PALE)
-                    self.rect(L, top, L+3, floor, TEAL)
+                    self.rect(L, top, R, top+height, PALE)
+                    self.rect(L, top, L+3, top+height, TEAL)
                     self.put(x, top+18, self.tr("Zadání pro agenta", "Prompt for the agent"), 10, 1, TEAL)
                 y = top+25+s
             elif heading or checklist:
@@ -281,13 +284,15 @@ class Book:
                 if draw:
                     self.put(x, y, line, size, face, TEAL if heading or command else INK)
                 y += size*1.35
-            if not heading:
+            if prompt:
+                y = top+height+1.9*s
+            elif not heading:
                 y += .38*s
         return True
 
     def credits(self):
         self.open(self.n)
-        self.frame("MATĚJ TEPLÝ    /    07")
+        self.frame(f"MATĚJ TEPLÝ    /    {EDITION}")
         self.put(L, 106, self.tr("O zdrojích a příkladech", "Sources and examples"), 28, 1)
         y = 133
         notes = (ROOT / self.lang / "credits.md").read_text(encoding="utf-8")
@@ -311,7 +316,7 @@ class Book:
 
     def save(self):
         name = self.tr("Jak pracuji s AI agenty", "How I work with AI agents")
-        self.doc.set_metadata(dict(title=name, author="Matěj Teplý", subject="Agentic Software Engineering 7"))
+        self.doc.set_metadata(dict(title=name, author="Matěj Teplý", subject=f"Agentic Software Engineering {EDITION}"))
         self.doc.set_language(self.tr("cs-CZ", "en"))
         self.cover()
         self.contents()

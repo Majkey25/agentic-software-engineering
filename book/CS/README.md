@@ -156,7 +156,13 @@
 | 153 | [13.8 Zdražila stejná práce?](13.md#138-zdražila-stejná-práce) |
 | 154 | [13.9 Proč jeden klient vyčerpá limit dřív?](13.md#139-proč-jeden-klient-vyčerpá-limit-dřív) |
 | 155 | [13.10 Která kontrola se ještě vejde?](13.md#1310-která-kontrola-se-ještě-vejde) |
-| 156 | [14.1 Přežije poznámka návrat ke starší verzi?](14.md#141-přežije-poznámka-návrat-ke-starší-verzi) |
-| 157 | [14.2 Proč se druhý počítač neaktualizoval?](14.md#142-proč-se-druhý-počítač-neaktualizoval) |
-| 158 | [14.3 Kdo už může opravu používat?](14.md#143-kdo-už-může-opravu-používat) |
-| 159 | [14.4 Ověř opravu přímo v běžící aplikaci](14.md#144-ověř-opravu-přímo-v-běžící-aplikaci) |
+| 156 | [13.11 Jak využít zbývající tokeny před obnovou limitu?](13.md#1311-jak-využít-zbývající-tokeny-před-obnovou-limitu) |
+| 157 | [13.12 Kde agent ztrácí čas na počítači?](13.md#1312-kde-agent-ztrácí-čas-na-počítači) |
+| 158 | [13.13 Které zrychlení pozná uživatel?](13.md#1313-které-zrychlení-pozná-uživatel) |
+| 159 | [13.14 Jak zabránit opakování chyby?](13.md#1314-jak-zabránit-opakování-chyby) |
+| 160 | [13.15 Kde má smysl zasáhnout jako první?](13.md#1315-kde-má-smysl-zasáhnout-jako-první) |
+| 161 | [13.16 Jak zkrátit testy bez ztráty kontroly?](13.md#1316-jak-zkrátit-testy-bez-ztráty-kontroly) |
+| 162 | [14.1 Přežije poznámka návrat ke starší verzi?](14.md#141-přežije-poznámka-návrat-ke-starší-verzi) |
+| 163 | [14.2 Proč se druhý počítač neaktualizoval?](14.md#142-proč-se-druhý-počítač-neaktualizoval) |
+| 164 | [14.3 Kdo už může opravu používat?](14.md#143-kdo-už-může-opravu-používat) |
+| 165 | [14.4 Ověř opravu přímo v běžící aplikaci](14.md#144-ověř-opravu-přímo-v-běžící-aplikaci) |

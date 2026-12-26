@@ -1,6 +1,6 @@
 # How I work with AI agents
 
-**Matěj Teplý · Jak pracuji s AI agenty · 7. vydání / Edition 7 · 160 stran / pages**
+**Matěj Teplý · Jak pracuji s AI agenty · Vydání 7.1 / Edition 7.1 · 166 stran / pages**
 
 | | PDF | GitHub | |
 | --- | --- | --- | --- |
@@ -23,6 +23,14 @@ Pokud příkaz `python` chybí, zkus `python3` nebo ve Windows `py -3.12`. If `p
 
 [Spuštění a výsledky všech ukázek / Run all examples](book/lab.md)
 
+## Zbývající tokeny / Spare tokens
+
+[Jak využít čas před obnovou limitu](book/CS/13.md#1311-jak-využít-zbývající-tokeny-před-obnovou-limitu) · [How to use spare capacity before a reset](book/EN/13.md#1311-how-to-use-spare-tokens-before-a-reset)
+
+Na stranách 156 až 161 si vybereš úlohu podle času a limitu. Deset upravených zadání podle [Theových příspěvků](https://theo-prompts-3yjpl7.jartifacts.dev/) pokrývá měření výkonu, chyby agentů, údržbu kódu, náklady, třídění hlášení i testy.
+
+On pages 156 to 161, choose a task that fits the remaining time and allowance. Ten prompts adapted from [Theo’s posts](https://theo-prompts-3yjpl7.jartifacts.dev/) cover performance, agent failures, code maintenance, costs, issue triage and tests.
+
 ## Obsah / Contents
 
 | PDF | Česky | English |
@@ -39,15 +47,15 @@ Pokud příkaz `python` chybí, zkus `python3` nebo ve Windows `py -3.12`. If `p
 | 116–124 | [Data a obnova po chybě](book/CS/10.md) | [Data and recovery](book/EN/10.md) |
 | 125–136 | [Měření výkonu](book/CS/11.md) | [Measuring performance](book/EN/11.md) |
 | 137–145 | [Jak porovnat dva postupy](book/CS/12.md) | [Comparing approaches](book/EN/12.md) |
-| 146–155 | [Čas, cena a výsledky](book/CS/13.md) | [Time, cost and results](book/EN/13.md) |
-| 156–159 | [Od vydání k uživateli](book/CS/14.md) | [From release to user](book/EN/14.md) |
-| 160 | [O zdrojích a příkladech](book/CS/credits.md) | [Sources and examples](book/EN/credits.md) |
+| 146–161 | [Čas, cena a výsledky](book/CS/13.md) | [Time, cost and results](book/EN/13.md) |
+| 162–165 | [Od vydání k uživateli](book/CS/14.md) | [From release to user](book/EN/14.md) |
+| 166 | [O zdrojích a příkladech](book/CS/credits.md) | [Sources and examples](book/EN/credits.md) |
 
 ## Jak dokončit PR / Finish a pull request
 
-Na straně 96 převádíš hlášení na návrh změny. Vyřeš připomínky na stranách 87–89. Pak si na stranách 103–105 vyzkoušej, co zůstává v platnosti po dalším commitu. Na straně 156 otestuj návrat ke starší verzi a na straně 159 ověř, co uživatel skutečně dostal.
+Na straně 96 převádíš hlášení na návrh změny. Vyřeš připomínky na stranách 87–89. Pak si na stranách 103–105 vyzkoušej, co zůstává v platnosti po dalším commitu. Na straně 162 otestuj návrat ke starší verzi a na straně 165 ověř, co uživatel skutečně dostal.
 
-Turn an issue into a proposed change on page 96. Resolve review findings on pages 87–89. On pages 103–105, test what still holds after another commit. Rehearse a rollback on page 156 and check the version the user actually received on page 159.
+Turn an issue into a proposed change on page 96. Resolve review findings on pages 87–89. On pages 103–105, test what still holds after another commit. Rehearse a rollback on page 162 and check the version the user actually received on page 165.
 
 ## Šablony pro projekt / Project templates
 
