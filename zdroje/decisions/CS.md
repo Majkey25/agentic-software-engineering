@@ -419,10 +419,10 @@ Zkrať pouze jeden odstavec a přehraj původní případy. Před další úprav
 Věta „dotáhni PR“ může pro každého znamenat něco jiného. Předem určím poslední povolený krok a důkaz, který po něm očekávám.
 
 ### Připravit ke sloučení
-Zopakuj původní chybu, ověř opravu, otevři PR a vyřeš oprávněné připomínky v rozsahu úkolu. Uveď aktuální revizi, stav povinných kontrol a otevřené rozhodnutí. Pokud má slučovat člověk, tady skonči.
+Zopakuj původní chybu, ověř opravu, otevři PR a vyřeš oprávněné připomínky v rozsahu úkolu. Uveď aktuální revizi, stav povinných kontrol a co ještě zbývá rozhodnout.
 
 ### Počkat na konkrétní událost
-Pokud běží kontrola, uveď její jméno a kdo se k výsledku vrátí. Když je třeba volba člověka, pošli odkaz, následek obou možností a doporučení tam, kde si otázky všimne. Po novém commitu znovu prověř podmínky ze strany 94.
+U každé běžící kontroly uveď název a kdo se k výsledku vrátí. Když potřebuješ rozhodnutí, pošli odkaz, důsledky obou možností a doporučení. Po novém commitu znovu prověř podmínky ze strany 94. Pokud má slučovat člověk, předej mu výsledek a tady skonči.
 
 ### Sloučit a ověřit výsledek
 Jen s oprávněním ke sloučení a po splnění pravidel projektu ověř cílovou větev a sluč. Najdi výslednou revizi na cílové větvi. Pokud úkol zahrnuje vydání, ověř zvlášť nasazenou verzi a původní scénář.

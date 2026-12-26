@@ -419,10 +419,10 @@ Shorten one paragraph only and replay the original cases. Compare user questions
 People mean different things by “finish the PR”. I specify the last authorized step and what I expect to see when it is done.
 
 ### Prepare for merge
-Reproduce the original failure, verify the fix, open the PR and address valid feedback in scope. Report the current revision, required checks and any open decision. Stop here if a person will merge.
+Reproduce the original failure, verify the fix, open the PR and address valid feedback in scope. Report the current revision, required checks and any open decision.
 
 ### Wait for a specific event
-For a pending check, name it and say who will resume. If a person must choose, send the link, consequences of both options and a recommendation where they will see the question. Revisit page 94 after a new commit.
+Name each pending check and say who will resume. If you need a decision, send the link, consequences of both options and a recommendation. Revisit page 94 after a new commit. If a person will merge, hand over the result and stop here.
 
 ### Merge and verify the outcome
 With merge authority and project requirements met, confirm the target branch and merge. Locate the resulting revision on that branch. If the task includes release, check the deployed version and original scenario separately.
