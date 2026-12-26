@@ -2,6 +2,20 @@
 
 Přečti [kdo rozhoduje](humans.md), [pravidla pro kód](style.md) a [poslední poučení z review](cr.md). Zkontroluj také pokyny v dotčené složce.
 
+## Nastavení projektu
+
+Příklady nahraď ověřenými příkazy svého projektu. Zjisti, které soubory s pokyny klient skutečně čte, včetně případného `CLAUDE.md`. Společné pravidlo udržuj na jednom místě.
+
+| Nastavení | Příklad pro tuto příručku |
+| --- | --- |
+| Pracovní složka | Kořen repozitáře s adresářem `zdroje` |
+| Příprava | Příkazem `python --version` ověř Python 3.12 |
+| První zkouška | `python zdroje/decisions/read_state.py` |
+| Očekávaný výsledek | Jen `mark_one` má `correct effect=True` |
+| Testovací data | Smyšlené zprávy A a B ve skriptu |
+| Porty a zápisy | Bez služby, portu a trvalého zápisu |
+| Kde skončit | Předej výsledek a uveď, co chybí |
+
 ## Jak začít
 
 1. Uveď, kdo má po změně dokázat co udělat. Najdi místo, které o tom rozhoduje, i ostatní místa, která ho volají.

@@ -4,7 +4,7 @@
 | --- | --- |
 | Co má změna vyřešit a podle čeho ji přijmeme | Zadavatel |
 | Jaká data smí opustit prostředí a přes které služby | Vlastník dat |
-| Jaký rozpočet lze použít na další běhy | Člověk, který hradí provoz |
+| Jaký rozpočet lze použít na další běhy | Člověk odpovědný za rozpočet |
 | Co odejde autorovi PR a kdy si vyžádáme review | Pověřený člen týmu |
 | Kdy změnu sloučit, nasadit nebo vrátit | Odpovědná osoba pro daný krok podle pravidel projektu |
 
