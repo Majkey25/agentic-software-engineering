@@ -173,14 +173,14 @@ class Book:
         tasks = (ROOT / self.lang / "tasks.md").read_text(encoding="utf-8")
         for i, s in enumerate(line for line in tasks.splitlines() if line.startswith("- ")):
             label, route = s[2:].split(" · ", 1)
-            y = 151 + i*63
+            y = 143 + i*54
             self.put(L, y, label, 14, 1)
             x = L
             for key, name in re.findall(r"\[(\d+\.\d+) ([^\]]+)\]", route):
                 x = self.put(x, y+21, name+"  "+str(self.pages[key]), 11.4, 0, TEAL, self.pages[key])+21
             assert x < R+22, label
             self.rect(L, y+33, R, y+33.6, RULE)
-        assert i == 9
+        assert i == 11
         self.footer()
 
     def lesson(self, lesson):
@@ -229,6 +229,24 @@ class Book:
         y = 125
         box = 0
         for i, raw in enumerate(lesson.blocks):
+            if raw.startswith("| "):
+                if raw.startswith("| ---"):
+                    continue
+                header = lesson.blocks[i+1].startswith("| ---")
+                cells = [cell.strip() for cell in raw.strip("|").split("|")]
+                face, size = int(header), s*.94
+                # Give the first column room for the name of the trial.
+                ends = (L+7, R-200, R-101, R-7)
+                limits = (R-L-310, 94, 94, 89)
+                for j, (cell, x) in enumerate(zip(cells, ends, strict=True)):
+                    if width(cell, size, face) > limits[j]:
+                        return False
+                    if draw:
+                        self.put(x, y, cell, size, face, TEAL if header else INK, right=j>0)
+                if draw:
+                    self.rect(L, y+5, R, y+5.6, RULE)
+                y += s*1.52
+                continue
             heading = raw.startswith("### ")
             prompt = raw.startswith("> ")
             command = raw.startswith(chr(96))

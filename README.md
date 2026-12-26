@@ -60,6 +60,6 @@ Vyber jeden jazyk. Ponech pravidla projektu a uprav příkazy, data i odpovědno
 
 ## Zdroje / Sources
 
-[75 videí a časy / Video index](zdroje/decisions/coverage.md) · [Další zdroje / Reading list](book/references.md) · [Převod stran / Find a v6 page](book/migration.md) · [Sestavení a starší vydání / Build and history](book/BUILD.md)
+[80 videí a časy / Video index](zdroje/decisions/coverage.md) · [Další zdroje / Reading list](book/references.md) · [Převod stran / Find a v6 page](book/migration.md) · [Sestavení a starší vydání / Build and history](book/BUILD.md)
 
 [České PDF v této revizi](output/pdf/Agentic-Software-Engineering-CS.pdf) · [English PDF at this revision](output/pdf/Agentic-Software-Engineering-EN.pdf)
