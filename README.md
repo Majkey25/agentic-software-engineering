@@ -1,14 +1,39 @@
 # How I work with AI agents
 
-**[English PDF](output/pdf/Agentic-Software-Engineering-EN.pdf) · [České PDF](output/pdf/Agentic-Software-Engineering-CS.pdf) · 162 pages**
+**[České PDF](output/pdf/Agentic-Software-Engineering-CS.pdf) · [English PDF](output/pdf/Agentic-Software-Engineering-EN.pdf) · 312 pages**
 
-Matěj Teplý · Updated 26 December 2026
+Matěj Teplý · Revision 6 · 26 December 2026
 
-I use T3 Code to work on an issue while reviewing several pull requests. This guide walks through what I delegate, how I verify the result and when I step in. The [original release](https://github.com/Majkey25/agentic-software-engineering/releases/tag/v5) has 81 pages. The links above open the expanded guide.
+**Česky** · Na straně 2 klikni na **Příklady**. Rozcestník na straně 163 vede ke 149 novým situacím. Vyber problém, zkus postup a uprav si zadání pod ním. Odkaz v zápatí otevře konkrétní místo ve videu. [Číst přímo na GitHubu](zdroje/cases/CS.md) · [Najít příklad podle videa](zdroje/decisions/coverage.md)
 
-**Česky.** Na straně 2 klikni na **Další kapitoly**. Na straně 126 najdeš rozcestník všech dodatků. Každé nové cvičení obsahuje zadání pro agenta, odkaz na související stránku a zdroj v zápatí. [Číst cvičení přímo na GitHubu](zdroje/decisions/CS.md).
+I use T3 Code to work on an issue while reviewing several pull requests. This guide shows what I delegate, how I verify the result and when I step in. On page 2 choose **Cases** to jump to the ten topics on page 163. [Read the cases here](zdroje/cases/EN.md) or [browse all 149 by page and source](zdroje/cases/README.md#how-to-read-the-sources).
 
-## Find the next step
+## Start with one decision
+
+| Pages | Topic | Try one case · Česky / English |
+| --- | --- | --- |
+| 164–174 | From a request to a test | [Proč se úkol povedl napoprvé?](zdroje/cases/CS.md#proč-se-úkol-povedl-napoprvé) · [Why did the first brief work?](zdroje/cases/EN.md#why-did-the-first-brief-work) |
+| 175–191 | When several agents work together | [Kde se ztratilo zadání?](zdroje/cases/CS.md#kde-se-ztratilo-zadání) · [Where did the assignment go?](zdroje/cases/EN.md#where-did-the-assignment-go) |
+| 192–210 | Which changes can we merge? | [Která chyba přibyla po opravě?](zdroje/cases/CS.md#která-chyba-přibyla-po-opravě) · [Which bug did the fix introduce?](zdroje/cases/EN.md#which-bug-did-the-fix-introduce) |
+| 211–222 | How to keep a fix in place | [Jak zavést pravidlo do starého kódu?](zdroje/cases/CS.md#jak-zavést-pravidlo-do-starého-kódu) · [How do I phase in a new lint rule?](zdroje/cases/EN.md#how-do-i-phase-in-a-new-lint-rule) |
+| 223–241 | Can we trust the comparison? | [Co v sadě zkoušek chybí?](zdroje/cases/CS.md#co-v-sadě-zkoušek-chybí) · [What tests are missing?](zdroje/cases/EN.md#what-tests-are-missing) |
+| 242–255 | Tools, skills and access | [Když diktování změní pokyn](zdroje/cases/CS.md#když-diktování-změní-pokyn) · [When dictation changes the task](zdroje/cases/EN.md#when-dictation-changes-the-task) |
+| 256–272 | Find the cause of a slowdown | [Ušetří menší cache i čas?](zdroje/cases/CS.md#ušetří-menší-cache-i-čas) · [Will a smaller cache save time?](zdroje/cases/EN.md#will-a-smaller-cache-save-time) |
+| 273–284 | Costs, limits and capacity | [Kolik stálo deset milionů tokenů?](zdroje/cases/CS.md#kolik-stálo-deset-milionů-tokenů) · [What did ten million tokens cost?](zdroje/cases/EN.md#what-did-ten-million-tokens-cost) |
+| 285–296 | What the user can see and do | [Co mezi dvěma snímky chybí?](zdroje/cases/CS.md#co-mezi-dvěma-snímky-chybí) · [What happened between the screenshots?](zdroje/cases/EN.md#what-happened-between-the-screenshots) |
+| 297–312 | After an interruption or a release | [Která dávka PR chybí?](zdroje/cases/CS.md#která-dávka-pr-chybí) · [Which batch of PRs is missing?](zdroje/cases/EN.md#which-batch-of-prs-is-missing) |
+
+**Jak dostat PR ke sloučení.** Ověř původní chybu na straně 82 a podmínky repozitáře na straně 94. Na straně 194 vyber z velkého pokusu jednu změnu. Na stranách 196–204 zkontroluj nové revize, námitky a čekající komentáře. Na straně 150 domluv předání. Po sloučení ověř skutečně vydanou verzi na stranách 309–310.
+
+**Follow one PR.** Reproduce the original failure on page 82. Read the [live merge requirements](zdroje/workshop/README.md#read-the-live-merge-gates) on page 94. Isolate a change on page 194, work through review on pages 196–204 and agree who merges on page 150. Verify delivery on pages 309–310.
+
+**Try it offline.** Run `python zdroje/cases/pr_batches.py`. A rate limit interrupts a PR review and one branch moves. Predict which results still apply, then [check your answer](zdroje/cases/README.md#recover-a-partial-list-of-prs).
+
+**Lauren Tan (@poteto).** Start with pages 52–64. Then try linking user reports to work in progress (188), sampling merged PRs (210), introducing a rule into existing code (215), migrating repeated calls (218), checking allocations (269) and pairing a state diagram with a recording (287). The [source map](zdroje/cases/README.md#how-to-read-the-sources) separates the talk and interviews from commentary.
+
+[Video inventory and limitations](zdroje/decisions/coverage.md) · [Build both editions](zdroje/decisions/README.md#rebuild) · [81-page edition](https://github.com/Majkey25/agentic-software-engineering/releases/tag/v5) · [162-page edition](https://github.com/Majkey25/agentic-software-engineering/releases/tag/v5.1)
+
+## Exercises on pages 127–162
 
 On page 2, **More chapters** opens the index on page 126. Each new exercise ends with a prompt to adapt and a link to a related page. [Read the exercises on GitHub](zdroje/decisions/EN.md) or go straight to a case.
 
@@ -23,7 +48,6 @@ On page 2, **More chapters** opens the index on page 126. Each new exercise ends
 
 **Try one exercise now.** Run `python zdroje/decisions/read_state.py` from the repository root. Two broken implementations pass the first check. Page 138 shows how to catch both. [Sources and rebuild instructions](zdroje/decisions/README.md) · [Video coverage](zdroje/decisions/coverage.md).
 
-**For a PR you need to ship**, start with the original failure on page 82. Check the [live merge requirements](zdroje/workshop/README.md#read-the-live-merge-gates) on page 94. Use pages 145 and 150 to split the work and agree who merges. Finish with the recovery and release checks on pages 156 and 162.
 
 ## Original guide and earlier exercises
 

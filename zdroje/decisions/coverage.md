@@ -1,87 +1,91 @@
 # Video inventory · 26 December 2026
 
-[Sources for the exercises](README.md) · [English text](EN.md) · [Český text](CS.md)
+[Case studies by page and timestamp](../cases/README.md#how-to-read-the-sources) · [Earlier exercises](README.md) · [České příklady](../cases/CS.md) · [English cases](../cases/EN.md)
+
+**Česky** · Při přípravě šestého vydání si agenti rozdělili všech 75 přepisů. U každého postupně přečetli všechny dostupné řádky včetně odboček. Celkem šlo o 21 299 úseků. V posledním sloupci najdeš odkazy na české příklady. Čas posledního titulku označuje jeho začátek. U prosincového streamu začíná přepis až ve 12:16. Ze samotných titulků nelze ověřit dění na obrazovce.
 
 The Videos tab on [Theo's channel](https://www.youtube.com/@theo/videos) yielded 34 regular uploads from 26 October through 26 December and 36 more from 26 August through 25 October. Dates use Central European local time. A separate livestream and four videos about or with Lauren Tan (@poteto) follow the channel list. This is a snapshot of public regular uploads. It excludes Shorts, private videos and a survey of other livestreams.
 
-I collected the available rows in each YouTube transcript panel, checked cue order and compared the first and last times with the video durations. The December stream's first available cue starts at 12:16. I searched the text for workflow topics and read selected surrounding passages. I did not watch every minute. Automatic captions can miss speech or mishear names. No raw captions are included.
+The initial pass for edition 5.1 searched for topics and read selected excerpts. For revision 6, 17 Codex readers divided the same 75 transcripts into disjoint assignments. Each reader processed every available cue of each assigned transcript in order, compared the material with the 162-page edition and proposed missing lessons. I grouped and edited the exercises by the problem the reader faces. The goal was to preserve transferable techniques, including small asides. Repeated advice, promotions, product rankings and changing plan terms are not tutorials.
 
-The four counts show **caption rows with a keyword**, in order, for parallel work, verification, PRs and instructions. Examples include worktree, eval, mergeable and skill. A row can match several groups. These counts help find material and can include ads. They do not measure quality or establish that a workflow works. The last column names pages that link directly to the video in this supplement. A blank entry says nothing about earlier editions.
+The second collection matched all 75 row counts and the first and last cue times from the initial pass. The 21,299 rows were numbered consecutively and checked for missing text, ordering and complete reading ranges. This covers the text available in YouTube's transcript panels, not the full audiovisual recordings. Automatic captions can mishear names, omit speech or end mid-sentence. The stream starts at 12:16 in the panel. The last timestamp in each row is the start of the final cue. All times are elapsed media times. No transcript text is distributed.
 
-| Date | Video | Rows | First–last cue | Topic counts | New pages |
-| --- | --- | ---: | --- | --- | --- |
-| 2026-12-24 | [If you have a Claude sub, watch this](https://youtu.be/vndWIXZtD1A) | 293 | 0:00–38:33 | 5 / 19 / 5 / 8 | 129, 130, 131, 149 |
-| 2026-12-22 | [Opus is back on top?](https://youtu.be/ezKv7ToxU60) | 305 | 0:00–41:40 | 2 / 6 / 3 / 4 | — |
-| 2026-12-21 | [It finally happened...](https://youtu.be/4I3xRJ5xwtA) | 190 | 0:00–24:41 | 0 / 0 / 0 / 5 | 127 |
-| 2026-12-20 | [Everything I Hate About T3 Code](https://youtu.be/8m89zd891xo) | 397 | 0:00–51:27 | 5 / 1 / 4 / 4 | — |
-| 2026-12-19 | [/swarm is amazing (kinda)](https://youtu.be/XR8DKGE-fMM) | 206 | 0:00–26:20 | 11 / 0 / 2 / 10 | 151 |
-| 2026-12-17 | [My New Favorite Skill Is Effortless](https://youtu.be/oOSVfJ3PUIs) | 171 | 0:00–22:06 | 1 / 4 / 4 / 33 | — |
-| 2026-12-16 | [The Last Model Tier List of 2026 (I hope)](https://youtu.be/B8VvqTBBnYE) | 226 | 0:00–29:37 | 2 / 2 / 1 / 4 | — |
-| 2026-12-15 | [This Might Change Computers Forever](https://youtu.be/UJMrCTgJi0I) | 185 | 0:00–25:03 | 0 / 1 / 0 / 4 | — |
-| 2026-12-11 | [holy sh*t, they're back](https://youtu.be/yvVo3eq0UKE) | 177 | 0:00–22:48 | 0 / 5 / 0 / 1 | — |
-| 2026-12-10 | [Google Fixed Your Antigravity Sub (Kinda)](https://youtu.be/2cVnzx6ztJo) | 148 | 0:00–19:12 | 0 / 5 / 0 / 0 | — |
-| 2026-12-09 | [I think I'm addicted to Neon](https://youtu.be/fpjDwg-1ATA) | 105 | 0:00–13:22 | 1 / 0 / 3 / 0 | 146 |
-| 2026-12-08 | [GPT-6.2 Is Destroying Your Codebase](https://youtu.be/z2m8RI1upl4) | 83 | 0:00–10:39 | 0 / 3 / 1 / 1 | — |
-| 2026-12-05 | [Your prompts should feel delusional](https://youtu.be/DkNUoPbqdQ4) | 181 | 0:00–23:31 | 0 / 7 / 1 / 3 | — |
-| 2026-12-01 | [So about Antigravity...](https://youtu.be/jI25v3pp5aY) | 126 | 0:00–16:29 | 1 / 2 / 0 / 0 | — |
-| 2026-11-22 | [If you like Open Models, I'm sorry](https://youtu.be/B2rFx4Fy1us) | 313 | 0:00–40:10 | 4 / 6 / 0 / 1 | — |
-| 2026-11-20 | [Where was Google hiding this?](https://youtu.be/HQlk9RGx2dk) | 249 | 0:00–32:27 | 1 / 7 / 1 / 8 | — |
-| 2026-11-19 | [I'm gonna miss coding](https://youtu.be/TDoXk7o3rxs) | 221 | 0:00–28:12 | 0 / 0 / 0 / 2 | — |
-| 2026-11-18 | [Astra 6.2 Is Unusable](https://youtu.be/9KvI-zg4mfo) | 351 | 0:00–45:37 | 3 / 6 / 2 / 7 | — |
-| 2026-11-16 | [Stop Searching For the Perfect Model](https://youtu.be/TWoS5Nmyoc8) | 215 | 0:00–27:47 | 2 / 5 / 3 / 22 | — |
-| 2026-11-14 | [It’s so much worse than I thought…](https://youtu.be/5BrgFY5jIn4) | 150 | 0:00–19:31 | 0 / 0 / 0 / 6 | — |
-| 2026-11-13 | [I think I figured it out](https://youtu.be/XtykeVoSmP8) | 327 | 0:00–42:11 | 3 / 7 / 0 / 2 | — |
-| 2026-11-11 | [Progress?](https://youtu.be/OBNVzWYMKbE) | 231 | 0:00–29:27 | 0 / 3 / 2 / 2 | — |
-| 2026-11-10 | [Nobody Is Competing With Anthropic](https://youtu.be/yh5IAUow4Hc) | 376 | 0:00–48:05 | 1 / 13 / 1 / 4 | — |
-| 2026-11-09 | [Coding Isn't About Code Anymore](https://youtu.be/GtJKFhztgdM) | 344 | 0:00–45:17 | 0 / 3 / 1 / 1 | 132 |
-| 2026-11-07 | [How Claude Fixes It's Own Code](https://youtu.be/TFCDWrEBaFM) | 327 | 0:00–42:05 | 3 / 18 / 36 / 11 | 148 |
-| 2026-11-05 | [I can't believe Pewdiepie made this](https://youtu.be/tc8GNdrhozA) | 324 | 0:00–40:54 | 5 / 3 / 0 / 4 | — |
-| 2026-11-04 | [Agents Sucked At UI (Until Today)](https://youtu.be/xq0eB8vxeqk) | 247 | 0:00–31:39 | 8 / 9 / 2 / 9 | 158 |
-| 2026-11-03 | [OpenAI is getting desperate](https://youtu.be/Hq2c7pww1Ds) | 123 | 0:00–15:42 | 0 / 1 / 0 / 1 | — |
-| 2026-11-02 | [Anthropic can't stop winning](https://youtu.be/y5TEATUDDfc) | 130 | 0:00–16:38 | 0 / 10 / 1 / 0 | — |
-| 2026-10-30 | [My last video about ai harnesses](https://youtu.be/ebILGCoN4UU) | 385 | 0:00–49:21 | 3 / 1 / 0 / 11 | 139 |
-| 2026-10-29 | [T3 Code broke me](https://youtu.be/uLGxb4F3SyI) | 323 | 0:00–41:43 | 6 / 0 / 1 / 3 | — |
-| 2026-10-28 | [How To Give Claude Unlimited Usage](https://youtu.be/NBCM_ZoWZo8) | 299 | 0:00–38:37 | 1 / 10 / 0 / 1 | — |
-| 2026-10-27 | [the hard truth about token spend](https://youtu.be/FHGfSjDGUIw) | 276 | 0:00–36:02 | 0 / 11 / 0 / 1 | — |
-| 2026-10-26 | [These 3 skills changed my life](https://youtu.be/5Bmp9cz1JN8) | 242 | 0:00–30:34 | 8 / 12 / 7 / 65 | 150, 162 |
-| 2026-10-22 | [Even The NSA Got Involved](https://youtu.be/USeyDcWyVCc) | 227 | 0:00–29:16 | 0 / 1 / 1 / 0 | — |
-| 2026-10-21 | [Opus 5.5 is proof that we do need smarter models](https://youtu.be/3OshsLm3_OQ) | 237 | 0:00–31:00 | 0 / 1 / 0 / 0 | — |
-| 2026-10-19 | [Your prompts kinda suck](https://youtu.be/m-B3jIMMmUE) | 244 | 0:00–31:35 | 5 / 1 / 2 / 8 | — |
-| 2026-10-16 | [Anthropic Rebuilt Git (yes really)](https://youtu.be/hiI0Vk4NgeY) | 370 | 0:00–47:54 | 0 / 1 / 7 / 1 | 156 |
-| 2026-10-14 | [So I've been testing Gemini 4...](https://youtu.be/NE006pkiAnk) | 298 | 0:00–38:22 | 1 / 12 / 0 / 5 | — |
-| 2026-10-13 | [Meta just caught up with Anthropic](https://youtu.be/DbWL6Zs2j_g) | 293 | 0:00–37:57 | 7 / 5 / 1 / 2 | — |
-| 2026-10-12 | [I thought AI was gonna get cheaper?](https://youtu.be/vRS2leJLAI0) | 143 | 0:00–18:10 | 0 / 5 / 0 / 3 | — |
-| 2026-10-10 | [You can rewrite typescript in rust for $420k](https://youtu.be/ND_kRgU_WlY) | 363 | 0:00–47:30 | 1 / 2 / 0 / 0 | — |
-| 2026-10-09 | [finally a good small model](https://youtu.be/38_6C0dkKmU) | 314 | 0:00–41:05 | 6 / 6 / 0 / 7 | — |
-| 2026-10-07 | [Does the $200 Codex plan suck now?](https://youtu.be/nYA0yASgaZI) | 256 | 0:00–33:29 | 1 / 1 / 0 / 1 | — |
-| 2026-10-06 | [I love Ultrafast (it's unusable)](https://youtu.be/pJljViiUEPw) | 212 | 0:00–28:08 | 0 / 1 / 1 / 3 | — |
-| 2026-10-05 | [Anthropic Made Claude Even Better](https://youtu.be/FsDUOUV9Vs8) | 550 | 0:00–1:10:24 | 2 / 31 / 0 / 6 | 160 |
-| 2026-10-02 | [If you have a Claude sub, watch this](https://youtu.be/D8PikZ1KhUo) | 522 | 0:00–1:06:31 | 2 / 2 / 5 / 5 | — |
-| 2026-09-29 | [OpenAI fights back](https://youtu.be/vu8X3YroB-w) | 236 | 0:04–30:51 | 1 / 4 / 2 / 1 | 161 |
-| 2026-09-29 | [OpenAI should be scared of this one](https://youtu.be/8WbW_n95wc4) | 249 | 0:00–31:42 | 6 / 5 / 0 / 0 | 145 |
-| 2026-09-27 | [So much for "Pacing" the Frontier](https://youtu.be/IBcBKgYUghU) | 208 | 0:00–27:20 | 0 / 12 / 0 / 2 | — |
-| 2026-09-25 | [Getting the most out of Opus 5.5](https://youtu.be/ejjBbaq9RmY) | 219 | 0:00–28:34 | 2 / 9 / 0 / 0 | — |
-| 2026-09-23 | [My new favorite model.](https://youtu.be/jgGyX7MPPVg) | 313 | 0:00–40:10 | 0 / 9 / 1 / 8 | — |
-| 2026-09-22 | [Elon promised this one would be good...](https://youtu.be/jLgpzgpsWPc) | 219 | 0:00–27:50 | 0 / 20 / 0 / 2 | — |
-| 2026-09-22 | [So I was using Fable wrong...](https://youtu.be/-XWSJM-Ue-o) | 321 | 0:00–41:23 | 2 / 10 / 2 / 23 | — |
-| 2026-09-21 | [Jev is incredible](https://youtu.be/F3YXg7AaKWE) | 238 | 0:00–30:22 | 1 / 1 / 0 / 10 | — |
-| 2026-09-18 | [Please stop using stupid models](https://youtu.be/iBrAWpjXNxs) | 211 | 0:00–27:00 | 2 / 4 / 2 / 2 | — |
-| 2026-09-16 | [How I Code Without Typing](https://youtu.be/NvVbCqDgfCs) | 292 | 0:00–38:17 | 7 / 7 / 3 / 0 | — |
-| 2026-09-14 | [Did AI Kill React Native?](https://youtu.be/oPZLPUtmROo) | 483 | 0:00–1:02:43 | 0 / 6 / 6 / 3 | 159 |
-| 2026-09-13 | [I think they mean it this time](https://youtu.be/DlNTmbARUTA) | 268 | 0:00–34:43 | 0 / 27 / 1 / 0 | — |
-| 2026-09-11 | [Fable Vs Astra Debate Is Over](https://youtu.be/P7bxbDSnZRM) | 589 | 0:00–1:16:43 | 8 / 11 / 21 / 17 | — |
-| 2026-09-09 | [This is really bad…](https://youtu.be/4B4R2T4w7Kg) | 203 | 0:00–26:30 | 2 / 2 / 0 / 1 | — |
-| 2026-09-09 | [You're using AI agents wrong](https://youtu.be/q1D90-uGvBg) | 377 | 0:00–49:11 | 1 / 8 / 5 / 28 | 157 |
-| 2026-09-07 | [Stop Pretending You Understand Your Codebase](https://youtu.be/5KvY8CnBB3w) | 217 | 0:00–28:28 | 0 / 1 / 0 / 0 | 128 |
-| 2026-09-04 | [It's Here.](https://youtu.be/XFWpf0wLbh0) | 345 | 0:00–44:10 | 1 / 10 / 2 / 7 | — |
-| 2026-09-03 | [My New Favorite Model](https://youtu.be/r_dw-1109Ag) | 424 | 0:00–54:59 | 3 / 14 / 3 / 26 | 152 |
-| 2026-09-01 | [This Model Shouldn't Exist...](https://youtu.be/SU7T8FztjKQ) | 266 | 0:00–34:18 | 0 / 20 / 0 / 5 | — |
-| 2026-08-31 | [Anthropic Is "Increasing" Your Limits](https://youtu.be/Q7n0PGbMW_U) | 119 | 0:00–15:12 | 0 / 0 / 0 / 0 | — |
-| 2026-08-30 | [Well This Was Unexpected...](https://youtu.be/jKCjLzjmiaA) | 207 | 0:00–26:52 | 1 / 3 / 0 / 0 | — |
-| 2026-08-29 | [NVIDIA Just Lost Their Lead](https://youtu.be/VgLwsakPgo4) | 196 | 0:00–25:19 | 0 / 1 / 0 / 0 | — |
-| 2026-08-27 | [Ox Alpha is INSANE](https://youtu.be/Xdxp3lbQKyQ) | 334 | 0:00–43:03 | 3 / 6 / 8 / 7 | 153 |
-| 2026-12-24 | [Anthropic drama, OpenAI joins in, 2x Claude limits, and an update on some T3 Code work 👀](https://youtu.be/YYw-xiP1His) | 1448 | 12:16–4:04:03 | 9 / 32 / 4 / 30 | 147 |
-| 2026-11-14 | [All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI](https://youtu.be/O_zcc6Xl12g) | 135 | 0:01–17:14 | 1 / 14 / 12 / 5 | 134, 155 |
-| 2026-12-16 | [Poteto's secret to quality AI Code](https://youtu.be/oUxt3qG3QvE) | 239 | 0:00–28:34 | 0 / 19 / 0 / 5 | 133, 136, 154 |
-| 2026-10-03 | [LIVE: Poteto (creator of pstack) on shipping 1,000's of PR's a month at SpaceX](https://youtu.be/MN9dGgmLyso) | 511 | 0:00–1:05:28 | 8 / 23 / 8 / 54 | 135, 137 |
-| 2026-12-21 | [Lauren Tan (poteto): Your Programming Language Is an Agent Harness](https://youtu.be/MZBOhIZ14TU) | 157 | 0:00–20:24 | 0 / 16 / 1 / 0 | 138 |
+The table preserves the original inventory order. Numbers in the final column open the corresponding Czech cases. The [bilingual index](../cases/README.md#how-to-read-the-sources) gives both languages and links into each recording. Page numbers include secondary sources cited alongside a primary example. The earlier page column refers to the first set of exercises only.
+
+| No. | Date | Video | Cues read | First–last cue | Pages 127–162 | Cases 164–312 |
+| --- | --- | --- | ---: | --- | --- | --- |
+| 01 | 2026-12-24 | [If you have a Claude sub, watch this](https://youtu.be/vndWIXZtD1A) | 1–293 | 0:00–38:33 | 129, 130, 131, 149 | [164](../cases/CS.md#proč-se-úkol-povedl-napoprvé), [175](../cases/CS.md#jak-projít-vlákna-bez-čekání), [195](../cases/CS.md#proč-to-autorovi-funguje), [214](../cases/CS.md#co-by-se-rozbilo-po-smazání), [268](../cases/CS.md#ušetří-menší-cache-i-čas) |
+| 02 | 2026-12-22 | [Opus is back on top?](https://youtu.be/ezKv7ToxU60) | 1–305 | 0:00–41:40 | — | [195](../cases/CS.md#proč-to-autorovi-funguje), [223](../cases/CS.md#co-v-sadě-zkoušek-chybí), [243](../cases/CS.md#zdržuje-start-jediný-nástroj), [262](../cases/CS.md#co-přepis-opravdu-zrychlilo) |
+| 03 | 2026-12-21 | [It finally happened...](https://youtu.be/4I3xRJ5xwtA) | 1–190 | 0:00–24:41 | 127 | [174](../cases/CS.md#plete-si-někdo-dva-produkty), [243](../cases/CS.md#zdržuje-start-jediný-nástroj) |
+| 04 | 2026-12-20 | [Everything I Hate About T3 Code](https://youtu.be/8m89zd891xo) | 1–397 | 0:00–51:27 | — | [167](../cases/CS.md#kdy-stačí-snímek-a-tři-věty), [181](../cases/CS.md#kdo-může-odeslat-návrh-hosta), [182](../cases/CS.md#kde-se-ztratilo-zadání), [185](../cases/CS.md#co-zbude-po-vypnutí-stroje), [306](../cases/CS.md#kam-zmizelo-poslední-nightly), [307](../cases/CS.md#která-oprava-může-do-telefonu-dnes) |
+| 05 | 2026-12-19 | [/swarm is amazing (kinda)](https://youtu.be/XR8DKGE-fMM) | 1–206 | 0:00–26:20 | 151 | [186](../cases/CS.md#kolik-testů-může-běžet-najednou), [196](../cases/CS.md#které-pr-přibyly-během-kontroly) |
+| 06 | 2026-12-17 | [My New Favorite Skill Is Effortless](https://youtu.be/oOSVfJ3PUIs) | 1–171 | 0:00–22:06 | — | [189](../cases/CS.md#kdo-opravu-opravdu-dokončí), [302](../cases/CS.md#proč-s-další-úsporou-počkat) |
+| 07 | 2026-12-16 | [The Last Model Tier List of 2026 (I hope)](https://youtu.be/B8VvqTBBnYE) | 1–226 | 0:00–29:37 | — | [235](../cases/CS.md#kdy-se-oprava-po-kontrole-zhorší), [273](../cases/CS.md#jak-rychle-potřebuji-název-vlákna) |
+| 08 | 2026-12-15 | [This Might Change Computers Forever](https://youtu.be/UJMrCTgJi0I) | 1–185 | 0:00–25:03 | — | [176](../cases/CS.md#co-stihnu-rozhodnout-za-dvacet-minut) |
+| 09 | 2026-12-11 | [holy sh*t, they're back](https://youtu.be/yvVo3eq0UKE) | 1–177 | 0:00–22:48 | — | [168](../cases/CS.md#co-můžeme-slíbit-uživateli), [235](../cases/CS.md#kdy-se-oprava-po-kontrole-zhorší) |
+| 10 | 2026-12-10 | [Google Fixed Your Antigravity Sub (Kinda)](https://youtu.be/2cVnzx6ztJo) | 1–148 | 0:00–19:12 | — | [253](../cases/CS.md#kdo-spouští-požadavek-a-kudy-jde) |
+| 11 | 2026-12-09 | [I think I'm addicted to Neon](https://youtu.be/fpjDwg-1ATA) | 1–105 | 0:00–13:22 | 146 | [177](../cases/CS.md#kam-s-dotazem-uprostřed-dlouhé-práce) |
+| 12 | 2026-12-08 | [GPT-6.2 Is Destroying Your Codebase](https://youtu.be/z2m8RI1upl4) | 1–83 | 0:00–10:39 | — | [198](../cases/CS.md#je-chyba-důvodem-zastavit-tento-pr) |
+| 13 | 2026-12-05 | [Your prompts should feel delusional](https://youtu.be/DkNUoPbqdQ4) | 1–181 | 0:00–23:31 | — | [194](../cases/CS.md#co-převzít-z-obrovského-pokusu), [213](../cases/CS.md#jaké-pravidlo-spojuje-staré-opravy), [260](../cases/CS.md#splnila-oba-cíle-stejná-verze) |
+| 14 | 2026-12-01 | [So about Antigravity...](https://youtu.be/jI25v3pp5aY) | 1–126 | 0:00–16:29 | — | [253](../cases/CS.md#kdo-spouští-požadavek-a-kudy-jde) |
+| 15 | 2026-11-22 | [If you like Open Models, I'm sorry](https://youtu.be/B2rFx4Fy1us) | 1–313 | 0:00–40:10 | — | [225](../cases/CS.md#stačí-změnit-jedno-slovo), [246](../cases/CS.md#kolik-volání-nástroje-můžu-ušetřit) |
+| 16 | 2026-11-20 | [Where was Google hiding this?](https://youtu.be/HQlk9RGx2dk) | 1–249 | 0:00–32:27 | — | [169](../cases/CS.md#kterou-verzi-získáš-zpátky), [183](../cases/CS.md#které-vlákno-čeká-na-nový-nástroj), [252](../cases/CS.md#kam-zmizel-hotový-graf) |
+| 17 | 2026-11-19 | [I'm gonna miss coding](https://youtu.be/TDoXk7o3rxs) | 1–221 | 0:00–28:12 | — | [211](../cases/CS.md#co-pořád-opravuji-ručně) |
+| 18 | 2026-11-18 | [Astra 6.2 Is Unusable](https://youtu.be/9KvI-zg4mfo) | 1–351 | 0:00–45:37 | — | [261](../cases/CS.md#menší-balíček-pomalejší-aplikace) |
+| 19 | 2026-11-16 | [Stop Searching For the Perfect Model](https://youtu.be/TWoS5Nmyoc8) | 1–215 | 0:00–27:47 | — | [192](../cases/CS.md#vyřešil-pr-správný-problém), [242](../cases/CS.md#když-diktování-změní-pokyn), [296](../cases/CS.md#co-zůstane-po-ukončení-sdílení) |
+| 20 | 2026-11-14 | [It’s so much worse than I thought…](https://youtu.be/5BrgFY5jIn4) | 1–150 | 0:00–19:31 | — | [256](../cases/CS.md#na-co-čeká-agent-při-každém-kroku) |
+| 21 | 2026-11-13 | [I think I figured it out](https://youtu.be/XtykeVoSmP8) | 1–327 | 0:00–42:11 | — | [199](../cases/CS.md#co-ještě-brání-sloučení-pr), [263](../cases/CS.md#proč-kvůli-úkolu-stahuji-celé-vlákno) |
+| 22 | 2026-11-11 | [Progress?](https://youtu.be/OBNVzWYMKbE) | 1–231 | 0:00–29:27 | — | [234](../cases/CS.md#odkud-se-vzalo-číslo-řádku) |
+| 23 | 2026-11-10 | [Nobody Is Competing With Anthropic](https://youtu.be/yh5IAUow4Hc) | 1–376 | 0:00–48:05 | — | [240](../cases/CS.md#co-se-změnilo-ve-stejný-den), [295](../cases/CS.md#prozradí-upozornění-skrytý-údaj) |
+| 24 | 2026-11-09 | [Coding Isn't About Code Anymore](https://youtu.be/GtJKFhztgdM) | 1–344 | 0:00–45:17 | 132 | [212](../cases/CS.md#proč-se-zbytečný-test-vrací), [266](../cases/CS.md#kolik-dat-přidal-tento-pr) |
+| 25 | 2026-11-07 | [How Claude Fixes It's Own Code](https://youtu.be/TFCDWrEBaFM) | 1–327 | 0:00–42:05 | 148 | [197](../cases/CS.md#která-chyba-přibyla-po-opravě), [207](../cases/CS.md#kde-pr-čeká-na-člověka), [236](../cases/CS.md#kdy-by-rada-recenzenta-uškodila) |
+| 26 | 2026-11-05 | [I can't believe Pewdiepie made this](https://youtu.be/tc8GNdrhozA) | 1–324 | 0:00–40:54 | — | [227](../cases/CS.md#proč-agent-někdy-zvolí-špatný-nástroj) |
+| 27 | 2026-11-04 | [Agents Sucked At UI (Until Today)](https://youtu.be/xq0eB8vxeqk) | 1–247 | 0:00–31:39 | 158 | [245](../cases/CS.md#kolik-stojí-popisy-nástrojů-v-t3), [286](../cases/CS.md#proč-se-změnila-známka-stejného-obrázku) |
+| 28 | 2026-11-03 | [OpenAI is getting desperate](https://youtu.be/Hq2c7pww1Ds) | 1–123 | 0:00–15:42 | — | [237](../cases/CS.md#shodnou-se-posuzovatelé-recenzí) |
+| 29 | 2026-11-02 | [Anthropic can't stop winning](https://youtu.be/y5TEATUDDfc) | 1–130 | 0:00–16:38 | — | [279](../cases/CS.md#proč-v-jednom-klientu-dojde-limit-dřív) |
+| 30 | 2026-10-30 | [My last video about ai harnesses](https://youtu.be/ebILGCoN4UU) | 1–385 | 0:00–49:21 | 139 | [244](../cases/CS.md#kam-po-přepnutí-zmizel-postup), [298](../cases/CS.md#proč-se-chyba-objevuje-jen-někdy) |
+| 31 | 2026-10-29 | [T3 Code broke me](https://youtu.be/uLGxb4F3SyI) | 1–323 | 0:00–41:43 | — | [178](../cases/CS.md#jak-ukázat-druhému-vláknu-přesný-krok), [191](../cases/CS.md#vrátí-se-naplánované-vlákno) |
+| 32 | 2026-10-28 | [How To Give Claude Unlimited Usage](https://youtu.be/NBCM_ZoWZo8) | 1–299 | 0:00–38:37 | — | [257](../cases/CS.md#na-co-teď-čekají-ostatní-agenti), [303](../cases/CS.md#co-má-nový-převodník-odmítnout) |
+| 33 | 2026-10-27 | [the hard truth about token spend](https://youtu.be/FHGfSjDGUIw) | 1–276 | 0:00–36:02 | — | [277](../cases/CS.md#kolik-stálo-deset-milionů-tokenů) |
+| 34 | 2026-10-26 | [These 3 skills changed my life](https://youtu.be/5Bmp9cz1JN8) | 1–242 | 0:00–30:34 | 150, 162 | [200](../cases/CS.md#co-zůstalo-po-druhé-kontrole), [205](../cases/CS.md#kde-skončit-při-převzetí-cizího-pr) |
+| 35 | 2026-10-22 | [Even The NSA Got Involved](https://youtu.be/USeyDcWyVCc) | 1–227 | 0:00–29:16 | — | [310](../cases/CS.md#dostala-se-oprava-ke-všem), [311](../cases/CS.md#výměna-klíče-při-výpadku-nasazení) |
+| 36 | 2026-10-21 | [Opus 5.5 is proof that we do need smarter models](https://youtu.be/3OshsLm3_OQ) | 1–237 | 0:00–31:00 | — | [172](../cases/CS.md#kdy-prototyp-splnil-účel) |
+| 37 | 2026-10-19 | [Your prompts kinda suck](https://youtu.be/m-B3jIMMmUE) | 1–244 | 0:00–31:35 | — | [216](../cases/CS.md#který-pr-potřebuje-kontrolu-komponent), [247](../cases/CS.md#proč-stejné-hledání-jinde-selže), [297](../cases/CS.md#jak-hlásit-pád-při-spuštění) |
+| 38 | 2026-10-16 | [Anthropic Rebuilt Git (yes really)](https://youtu.be/hiI0Vk4NgeY) | 1–370 | 0:00–47:54 | 156 | [249](../cases/CS.md#potřebuje-tato-úloha-celý-repozitář) |
+| 39 | 2026-10-14 | [So I've been testing Gemini 4...](https://youtu.be/NE006pkiAnk) | 1–298 | 0:00–38:22 | — | [238](../cases/CS.md#co-přehlédl-přesný-recenzent), [258](../cases/CS.md#zastavuje-čtení-pořád-celou-aplikaci), [288](../cases/CS.md#dá-se-nová-funkce-vůbec-použít) |
+| 40 | 2026-10-13 | [Meta just caught up with Anthropic](https://youtu.be/DbWL6Zs2j_g) | 1–293 | 0:00–37:57 | — | [165](../cases/CS.md#co-má-tým-řešit-příští-týden), [201](../cases/CS.md#co-odhalil-až-druhý-recenzent), [308](../cases/CS.md#kdo-aktualizoval-vzdálený-počítač) |
+| 41 | 2026-10-12 | [I thought AI was gonna get cheaper?](https://youtu.be/vRS2leJLAI0) | 1–143 | 0:00–18:10 | — | [276](../cases/CS.md#zdražila-stejná-práce) |
+| 42 | 2026-10-10 | [You can rewrite typescript in rust for $420k](https://youtu.be/ND_kRgU_WlY) | 1–363 | 0:00–47:30 | — | [282](../cases/CS.md#kolik-sestavení-se-vejde-do-paměti), [305](../cases/CS.md#zdědil-přepis-chybu) |
+| 43 | 2026-10-09 | [finally a good small model](https://youtu.be/38_6C0dkKmU) | 1–314 | 0:00–41:05 | — | [187](../cases/CS.md#kdy-se-vyplatí-zkusit-víc-možností), [299](../cases/CS.md#která-dávka-pr-chybí) |
+| 44 | 2026-10-07 | [Does the $200 Codex plan suck now?](https://youtu.be/nYA0yASgaZI) | 1–256 | 0:00–33:29 | — | [280](../cases/CS.md#kolik-stojí-rychlejší-review) |
+| 45 | 2026-10-06 | [I love Ultrafast (it's unusable)](https://youtu.be/pJljViiUEPw) | 1–212 | 0:00–28:08 | — | [285](../cases/CS.md#kdy-se-vyplatí-sledovat-agenta) |
+| 46 | 2026-10-05 | [Anthropic Made Claude Even Better](https://youtu.be/FsDUOUV9Vs8) | 1–550 | 0:00–1:10:24 | 160 | [203](../cases/CS.md#co-chci-mít-při-návratu-k-pr), [267](../cases/CS.md#kdy-zpřísnit-limit-v-ci), [270](../cases/CS.md#kam-se-ztratilo-první-písmeno), [271](../cases/CS.md#co-se-přepočítá-s-každým-slovem), [290](../cases/CS.md#co-když-se-seznam-má-posunout) |
+| 47 | 2026-10-02 | [If you have a Claude sub, watch this](https://youtu.be/D8PikZ1KhUo) | 1–522 | 0:00–1:06:31 | — | [170](../cases/CS.md#odpojit-nebo-odebrat), [203](../cases/CS.md#co-chci-mít-při-návratu-k-pr) |
+| 48 | 2026-09-29 | [OpenAI fights back](https://youtu.be/vu8X3YroB-w) | 1–236 | 0:04–30:51 | 161 | [226](../cases/CS.md#které-běhy-můžu-porovnat), [248](../cases/CS.md#který-překladač-opravdu-běží), [289](../cases/CS.md#návrat-do-vlákna-v-t3-code) |
+| 49 | 2026-09-29 | [OpenAI should be scared of this one](https://youtu.be/8WbW_n95wc4) | 1–249 | 0:00–31:42 | 145 | [226](../cases/CS.md#které-běhy-můžu-porovnat) |
+| 50 | 2026-09-27 | [So much for "Pacing" the Frontier](https://youtu.be/IBcBKgYUghU) | 1–208 | 0:00–27:20 | — | [233](../cases/CS.md#kdy-se-agent-spletl) |
+| 51 | 2026-09-25 | [Getting the most out of Opus 5.5](https://youtu.be/ejjBbaq9RmY) | 1–219 | 0:00–28:34 | — | [179](../cases/CS.md#jak-doplnit-rozběhnutý-úkol), [184](../cases/CS.md#co-dostal-vzdálený-agent-za-úkol) |
+| 52 | 2026-09-23 | [My new favorite model.](https://youtu.be/jgGyX7MPPVg) | 1–313 | 0:00–40:10 | — | [241](../cases/CS.md#proč-součet-nesedí) |
+| 53 | 2026-09-22 | [Elon promised this one would be good...](https://youtu.be/jLgpzgpsWPc) | 1–219 | 0:00–27:50 | — | [239](../cases/CS.md#kdo-našel-něco-nového), [274](../cases/CS.md#kolik-volání-vyžaduje-jeden-úkol) |
+| 54 | 2026-09-22 | [So I was using Fable wrong...](https://youtu.be/-XWSJM-Ue-o) | 1–321 | 0:00–41:23 | — | [259](../cases/CS.md#jak-odhalit-chybný-výsledek-dotazu), [274](../cases/CS.md#kolik-volání-vyžaduje-jeden-úkol), [291](../cases/CS.md#kterou-opravu-náhledu-zachovat) |
+| 55 | 2026-09-21 | [Jev is incredible](https://youtu.be/F3YXg7AaKWE) | 1–238 | 0:00–30:22 | — | [231](../cases/CS.md#kdy-se-úkol-rozrostl), [274](../cases/CS.md#kolik-volání-vyžaduje-jeden-úkol) |
+| 56 | 2026-09-18 | [Please stop using stupid models](https://youtu.be/iBrAWpjXNxs) | 1–211 | 0:00–27:00 | — | [228](../cases/CS.md#co-agent-zvládne-bez-nápovědy) |
+| 57 | 2026-09-16 | [How I Code Without Typing](https://youtu.be/NvVbCqDgfCs) | 1–292 | 0:00–38:17 | — | [228](../cases/CS.md#co-agent-zvládne-bez-nápovědy), [250](../cases/CS.md#dvě-verze-t3-code-na-jednom-počítači) |
+| 58 | 2026-09-14 | [Did AI Kill React Native?](https://youtu.be/oPZLPUtmROo) | 1–483 | 0:00–1:02:43 | 159 | [173](../cases/CS.md#co-chybí-v-nové-mobilní-verzi), [293](../cases/CS.md#kde-začíná-gesto-zpět) |
+| 59 | 2026-09-13 | [I think they mean it this time](https://youtu.be/DlNTmbARUTA) | 1–268 | 0:00–34:43 | — | [300](../cases/CS.md#co-se-stane-po-zastavení-agenta) |
+| 60 | 2026-09-11 | [Fable Vs Astra Debate Is Over](https://youtu.be/P7bxbDSnZRM) | 1–589 | 0:00–1:16:43 | — | [180](../cases/CS.md#co-když-odpovím-až-po-skončení-běhu), [208](../cases/CS.md#které-kolo-oprav-v-průměru-chybí), [294](../cases/CS.md#zůstal-původní-výběr-kamery), [312](../cases/CS.md#kterou-změnu-má-agent-vrátit) |
+| 61 | 2026-09-09 | [This is really bad…](https://youtu.be/4B4R2T4w7Kg) | 1–203 | 0:00–26:30 | — | [232](../cases/CS.md#co-v-hlášení-chybí) |
+| 62 | 2026-09-09 | [You're using AI agents wrong](https://youtu.be/q1D90-uGvBg) | 1–377 | 0:00–49:11 | 157 | [166](../cases/CS.md#kterou-část-zadání-smíš-zpochybnit), [222](../cases/CS.md#kdy-měřič-ukáže-neomezené-použití), [251](../cases/CS.md#dokáže-agent-otevřít-soubor-s-obrázkem), [255](../cases/CS.md#přihlášení-funguje-jen-v-prohlížeči) |
+| 63 | 2026-09-07 | [Stop Pretending You Understand Your Codebase](https://youtu.be/5KvY8CnBB3w) | 1–217 | 0:00–28:28 | 128 | [171](../cases/CS.md#kam-patří-nové-vlákno) |
+| 64 | 2026-09-04 | [It's Here.](https://youtu.be/XFWpf0wLbh0) | 1–345 | 0:00–44:10 | — | [204](../cases/CS.md#další-komentář-po-úspěšném-ci) |
+| 65 | 2026-09-03 | [My New Favorite Model](https://youtu.be/r_dw-1109Ag) | 1–424 | 0:00–54:59 | 152 | [209](../cases/CS.md#jak-srovnat-týmy-s-různým-počtem-pr), [278](../cases/CS.md#kolik-ušetří-levnější-čtení-z-cache) |
+| 66 | 2026-09-01 | [This Model Shouldn't Exist...](https://youtu.be/SU7T8FztjKQ) | 1–266 | 0:00–34:18 | — | [219](../cases/CS.md#kdy-má-agent-nechat-test-červený) |
+| 67 | 2026-08-31 | [Anthropic Is "Increasing" Your Limits](https://youtu.be/Q7n0PGbMW_U) | 1–119 | 0:00–15:12 | — | [281](../cases/CS.md#který-limit-zastaví-další-kontrolu) |
+| 68 | 2026-08-30 | [Well This Was Unexpected...](https://youtu.be/jKCjLzjmiaA) | 1–207 | 0:00–26:52 | — | [254](../cases/CS.md#co-přestane-fungovat-při-změně-přístupu) |
+| 69 | 2026-08-29 | [NVIDIA Just Lost Their Lead](https://youtu.be/VgLwsakPgo4) | 1–196 | 0:00–25:19 | — | [283](../cases/CS.md#vyplatí-se-spustit-dvě-kontroly-najednou) |
+| 70 | 2026-08-27 | [Ox Alpha is INSANE](https://youtu.be/Xdxp3lbQKyQ) | 1–334 | 0:00–43:03 | 153 | [206](../cases/CS.md#co-zbylo-po-první-várce-pr), [230](../cases/CS.md#udrží-agent-zadání-po-doplnění-pokynu), [275](../cases/CS.md#kolik-stála-jediná-kontrola-pr) |
+| 71 | 2026-12-24 | [Anthropic drama, OpenAI joins in, 2x Claude limits, and an update on some T3 Code work 👀](https://youtu.be/YYw-xiP1His) | 1–1448 | 12:16–4:04:03 | 147 | [190](../cases/CS.md#jak-předat-rozběhnutá-vlákna), [202](../cases/CS.md#jedna-námitka-zůstala-otevřená), [224](../cases/CS.md#kdo-mohl-vidět-řešení), [229](../cases/CS.md#co-by-agent-udělal-bez-mé-rady), [264](../cases/CS.md#kdo-čte-staré-výstupy-nástrojů), [265](../cases/CS.md#kam-se-podělo-volné-místo), [272](../cases/CS.md#proč-se-písmena-objevují-pozdě), [292](../cases/CS.md#kam-zmizel-přepínač) |
+| 72 | 2026-11-14 | [All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI](https://youtu.be/O_zcc6Xl12g) | 1–135 | 0:01–17:14 | 134, 155 | [215](../cases/CS.md#jak-zavést-pravidlo-do-starého-kódu), [287](../cases/CS.md#co-mezi-dvěma-snímky-chybí), [309](../cases/CS.md#co-má-spustit-nové-sestavení) |
+| 73 | 2026-12-16 | [Poteto's secret to quality AI Code](https://youtu.be/oUxt3qG3QvE) | 1–239 | 0:00–28:34 | 133, 136, 154 | [193](../cases/CS.md#kdy-malá-oprava-nestačí), [269](../cases/CS.md#kdo-vytváří-objekty-v-každém-snímku), [284](../cases/CS.md#kolikrát-platíme-za-stejný-test) |
+| 74 | 2026-10-03 | [LIVE: Poteto (creator of pstack) on shipping 1,000's of PR's a month at SpaceX](https://youtu.be/MN9dGgmLyso) | 1–511 | 0:00–1:05:28 | 135, 137 | [188](../cases/CS.md#když-se-při-práci-změní-zadání), [210](../cases/CS.md#co-zjistím-ze-vzorku-sloučených-pr), [217](../cases/CS.md#kde-se-nová-funkce-zapíná), [218](../cases/CS.md#jak-změnit-stovky-volání-funkce), [220](../cases/CS.md#kdo-spočítal-očekávaný-výsledek) |
+| 75 | 2026-12-21 | [Lauren Tan (poteto): Your Programming Language Is an Agent Harness](https://youtu.be/MZBOhIZ14TU) | 1–157 | 0:00–20:24 | 138 | [221](../cases/CS.md#co-musí-zůstat-při-opravě-zachováno), [301](../cases/CS.md#jak-přehrát-poruchu-dvou-klientů), [304](../cases/CS.md#co-spustí-skript-po-chybě) |
