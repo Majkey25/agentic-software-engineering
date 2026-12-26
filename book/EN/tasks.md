@@ -2,7 +2,7 @@
 
 [Contents](README.md)
 
-- I want to try this for the first time · [1.1 First test](01.md#11-which-message-is-read) · [1.2 In T3 Code](01.md#12-ask-t3-code-to-repeat-the-test) · [1.10 First week](01.md#110-your-first-five-days-with-agents)
+- I want to try this for the first time · [1.1 First test](01.md#11-which-message-is-read) · [1.2 In T3 Code](01.md#12-ask-t3-code-to-repeat-the-test) · [1.10 First week](01.md#110-your-first-five-days-with-agents) · [9.7 Connect a phone](09.md#97-where-does-the-change-go)
 - I need to write a useful brief · [2.1 Domain example](02.md#21-how-much-did-i-actually-spend) · [2.3 Button behavior](02.md#23-what-do-you-expect-after-clicking) · [2.12 Handoff](02.md#212-where-does-the-next-person-need-help)
 - I need to control data access · [3.2 Accounts](03.md#32-keep-accounts-and-histories-separate) · [3.6 Browser](03.md#36-what-gets-through-the-browser) · [3.7 Voice](03.md#37-when-dictation-changes-the-meaning) · [3.14 Guest](03.md#314-what-access-does-a-guest-retain) · [3.19 Untrusted input](03.md#319-what-if-a-file-gives-orders)
 - My agent is stuck · [3.1 Folder](03.md#31-where-does-the-agent-look-for-the-file) · [3.8 Skill](03.md#38-did-the-agent-find-and-use-the-skill) · [3.9 Retry a call](03.md#39-when-should-you-retry-a-tool) · [4.3 Stop rule](04.md#43-when-to-stop-experimenting)

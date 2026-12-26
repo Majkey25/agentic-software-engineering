@@ -4,6 +4,10 @@ From the repository root, use Python 3.12. All six Python exercises run offline 
 
 Příkazy spouštěj z kořene repozitáře v Pythonu 3.12. Šest příkladů v Pythonu nepotřebuje síť ani další balíčky. Příprava ukázky v prohlížeči níže vyžaduje stažení kódu.
 
+If the terminal cannot find `python`, check `python3 --version` or `py -3.12 --version` on Windows. Use the launcher that reports Python 3.12 in each command below.
+
+Pokud terminál nenajde `python`, zkus `python3 --version`, ve Windows také `py -3.12 --version`. V příkazech níže používej variantu, která vypíše verzi 3.12.
+
 | PDF | Command | Expected result / Co máš vidět |
 | ---: | --- | --- |
 | 4 | `python zdroje/decisions/read_state.py` | All three repeat. Only `mark_one` has the right effect. Všechny tři projdou opakováním. Jen `mark_one` změní správnou zprávu. |

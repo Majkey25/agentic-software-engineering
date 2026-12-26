@@ -11,7 +11,7 @@ Titulní stranu a tři rozcestníky (1, 2, 126 a 163) nahrazují strany 1–3. Z
 | 3 | 6 | [1.3 Kdo vlastně spustil příkaz?](CS/01.md#13-kdo-vlastně-spustil-příkaz) | [1.3 Who ran the command?](EN/01.md#13-who-ran-the-command) |
 | 4 | 9 | [1.6 Kam zmizely dva bajty?](CS/01.md#16-kam-zmizely-dva-bajty) | [1.6 Where did two bytes go?](EN/01.md#16-where-did-two-bytes-go) |
 | 5 | 6 | [1.3 Kdo vlastně spustil příkaz?](CS/01.md#13-kdo-vlastně-spustil-příkaz) | [1.3 Who ran the command?](EN/01.md#13-who-ran-the-command) |
-| 6 | 5 | [1.2 Zadej stejný pokus v T3 Code](CS/01.md#12-zadej-stejný-pokus-v-t3-code) | [1.2 Ask T3 Code to repeat the test](EN/01.md#12-ask-t3-code-to-repeat-the-test) |
+| 6 | 5 | [1.2 Zadej stejný pokus v T3 Code](CS/01.md#12-zadej-stejný-pokus-v-t3-code) · [9.7 Připojení telefonu](CS/09.md#97-kam-se-změna-propíše) | [1.2 Ask T3 Code to repeat the test](EN/01.md#12-ask-t3-code-to-repeat-the-test) · [9.7 Connect a phone](EN/09.md#97-where-does-the-change-go) |
 | 7 | 27 | [3.2 Odděl účty a pracovní historii](CS/03.md#32-odděl-účty-a-pracovní-historii) | [3.2 Keep accounts and histories separate](EN/03.md#32-keep-accounts-and-histories-separate) |
 | 8 | 140 | [12.4 Kdy přidat modelu čas na uvažování](CS/12.md#124-kdy-přidat-modelu-čas-na-uvažování) | [12.4 When to raise reasoning effort](EN/12.md#124-when-to-raise-reasoning-effort) |
 | 9 | 63 | [5.4 Kdo píše a komu odpovědět](CS/05.md#54-kdo-píše-a-komu-odpovědět) | [5.4 Who writes and where to reply](EN/05.md#54-who-writes-and-where-to-reply) |

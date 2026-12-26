@@ -2,7 +2,7 @@
 
 [Obsah](README.md)
 
-- Chci si to zkusit poprvé · [1.1 První test](01.md#11-která-zpráva-je-přečtená) · [1.2 V T3 Code](01.md#12-zadej-stejný-pokus-v-t3-code) · [1.10 První týden](01.md#110-prvních-pět-dní-s-agenty)
+- Chci si to zkusit poprvé · [1.1 První test](01.md#11-která-zpráva-je-přečtená) · [1.2 V T3 Code](01.md#12-zadej-stejný-pokus-v-t3-code) · [1.10 První týden](01.md#110-prvních-pět-dní-s-agenty) · [9.7 Připojit telefon](09.md#97-kam-se-změna-propíše)
 - Potřebuji zadat smysluplnou práci · [2.1 Příklad z oboru](02.md#21-kolik-jsem-opravdu-utratil) · [2.3 Chování tlačítka](02.md#23-co-čekáš-po-kliknutí) · [2.12 Předání](02.md#212-kde-se-další-člověk-musí-zeptat)
 - Chci ohlídat přístup k datům · [3.2 Účty](03.md#32-odděl-účty-a-pracovní-historii) · [3.6 Prohlížeč](03.md#36-co-projde-přes-prohlížeč) · [3.7 Hlas](03.md#37-když-diktování-změní-smysl) · [3.14 Host](03.md#314-jaký-přístup-zůstane-hostovi) · [3.19 Cizí pokyn](03.md#319-co-když-soubor-zadává-příkazy)
 - Agent nemůže pokračovat · [3.1 Složka](03.md#31-kde-agent-hledá-soubor) · [3.8 Postup](03.md#38-našel-agent-postup-a-použil-ho) · [3.9 Opakování volání](03.md#39-kdy-zkusit-nástroj-znovu) · [4.3 Kdy skončit](04.md#43-kdy-ukončit-pokusy)

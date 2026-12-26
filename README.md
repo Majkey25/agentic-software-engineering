@@ -19,6 +19,8 @@ From the repository root with Python 3.12 / Z kořene repozitáře s Pythonem 3.
 python zdroje/decisions/read_state.py
 ```
 
+Pokud příkaz `python` chybí, zkus `python3` nebo ve Windows `py -3.12`. If `python` is missing, try `python3` or `py -3.12` on Windows.
+
 [Spuštění a výsledky všech ukázek / Run all examples](book/lab.md)
 
 ## Obsah / Contents
