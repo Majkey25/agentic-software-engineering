@@ -1,4 +1,4 @@
-# Build revision 7.1
+# Build revision 7.2
 
 The two sets of fourteen Markdown chapters are the source. Editing any lesson, including the first one, requires no earlier PDF. The layout uses FiraGO and Fira Mono from PyMuPDF Fonts. Use a disposable Python 3.12 environment from the repository root.
 
@@ -15,4 +15,4 @@ Each chapter has one heading. Each second-level heading starts a page. Keep one 
 
 The previous [building instructions](https://github.com/Majkey25/agentic-software-engineering/tree/578c6913eff9e028f2e4eb4a36facf647b89c81a/zdroje) and the [125-page base](https://github.com/Majkey25/agentic-software-engineering/tree/6bc9b28734d6101ad1bcaf17cec77ed6f132898a) remain in Git history. Revision 7 replaces all earlier supplements. It has no dependency on the old build scripts or screenshots.
 
-[v5 · 81 pages](https://github.com/Majkey25/agentic-software-engineering/releases/tag/v5) · [v5.1 · 162 pages](https://github.com/Majkey25/agentic-software-engineering/releases/tag/v5.1) · [v6 · 312 pages](https://github.com/Majkey25/agentic-software-engineering/releases/tag/v6) · [v7 · 160 pages](https://github.com/Majkey25/agentic-software-engineering/releases/tag/v7)
+[v5 · 81 pages](https://github.com/Majkey25/agentic-software-engineering/releases/tag/v5) · [v5.1 · 162 pages](https://github.com/Majkey25/agentic-software-engineering/releases/tag/v5.1) · [v6 · 312 pages](https://github.com/Majkey25/agentic-software-engineering/releases/tag/v6) · [v7 · 160 pages](https://github.com/Majkey25/agentic-software-engineering/releases/tag/v7) · [v7.1 · 166 pages](https://github.com/Majkey25/agentic-software-engineering/releases/tag/v7.1)

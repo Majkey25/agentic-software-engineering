@@ -7,7 +7,7 @@ import pymupdf as pdf
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/Majkey25/agentic-software-engineering"
-EDITION = "7.1"
+EDITION = "7.2"
 INK, TEAL, DIM, RULE, PALE, WHITE = [
     pdf.sRGB_to_pdf(c) for c in (0x152643, 0x006960, 0x42546B, 0xCCDAD9, 0xEBF6F3, 0xFFFFFF)
 ]
@@ -56,16 +56,21 @@ def width(t, size, face=0):
 
 
 def wrap(t, size, face, room):
-    lines, line = [], ""
+    lines, line = [], []
+    space = advance(" ", face)
+    length = 0.0
     for word in t.split():
-        trial = f"{line} {word}".strip()
-        if width(trial, size, face) > room:
-            assert line and width(word, size, face) <= room, word
-            lines.append(line)
-            line = word
+        word_length = advance(word, face)
+        trial = length + (space if line else 0) + word_length
+        if trial * size > room:
+            assert line and word_length * size <= room, word
+            lines.append(" ".join(line))
+            line = [word]
+            length = word_length
         else:
-            line = trial
-    return lines + [line]
+            line.append(word)
+            length = trial
+    return lines + [" ".join(line)]
 
 
 class Book:
@@ -111,7 +116,6 @@ class Book:
         return x+w
 
     def frame(self, name):
-        p = self.page.number+1
         self.put(L, 42, name, 11, 1, TEAL)
         self.put(R, 42, self.tr("Obsah", "Contents"), 11, 1, TEAL, 2, True)
         self.rect(L, 53, R, 54, RULE)
