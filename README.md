@@ -1,6 +1,6 @@
 # How I work with AI agents
 
-**Matěj Teplý · Jak pracuji s AI agenty · Vydání 7.1 / Edition 7.1 · 166 stran / pages**
+**Matěj Teplý · Jak pracuji s AI agenty · Vydání 7.2 / Edition 7.2 · 166 stran / pages**
 
 | | PDF | GitHub | |
 | --- | --- | --- | --- |
