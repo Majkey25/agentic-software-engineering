@@ -27,9 +27,9 @@ Pokud příkaz `python` chybí, zkus `python3` nebo ve Windows `py -3.12`. If `p
 
 [Jak využít čas před obnovou limitu](book/CS/13.md#1311-jak-využít-zbývající-tokeny-před-obnovou-limitu) · [How to use spare capacity before a reset](book/EN/13.md#1311-how-to-use-spare-tokens-before-a-reset)
 
-Vyber si jedno z **26 zadání** na stranách 157 až 169. Připiš rozsah, povolené podklady, limit a čas ukončení. Zadání v knize jsou upravená. Původní znění najdeš ve sbírkách [Thea Browna](https://theo-prompts-3yjpl7.jartifacts.dev/) a [Marka Marinovice](https://theo-prompts-3yjpl7.jartifacts.dev/marko).
+Vyber si jedno z **26 zadání** na stranách 157 až 169. Připiš rozsah, povolené podklady, limit a čas ukončení. Zadání v knize jsou upravená. Vycházejí z obou sbírek ([Theo](https://theo-prompts-3yjpl7.jartifacts.dev/) a [Marko](https://theo-prompts-3yjpl7.jartifacts.dev/marko)) a deseti námětů dalších autorů. U každé dvojice najdeš zdroje.
 
-Pick one of **26 prompts** on pages 157 to 169. Add scope, permitted inputs, budget and deadline. These are adaptations. Each pair links to its sources.
+Pick one of **26 prompts** on pages 157 to 169. Add scope, permitted inputs, budget and deadline. The exercises adapt all prompts from [Theo](https://theo-prompts-3yjpl7.jartifacts.dev/) and [Marko](https://theo-prompts-3yjpl7.jartifacts.dev/marko), plus ten ideas from other authors. Each pair links to its sources.
 
 | PDF | Autor / Author | Česky | English |
 | ---: | --- | --- | --- |
