@@ -10,6 +10,8 @@ U každé lekce najdeš odkazy přímo na podklady. Číslo za jménem označuje
 
 Theo Browne (t3.gg) mi ukázal, jak rozdělit pátrání do více vláken a posuzovat přínos a riziko změn zvlášť. Od Lauren Tan (@poteto) jsem převzal nápad dát agentovi běžící aplikaci a přesunout opakované připomínky do kontrol v kódu.
 
+Marko Marinovic ukazuje, jak hledat chyby mezi dvěma zápisy. Matt Pocock se vrací k průběhu práce a Simon Willison nechává čtenáře zkoušet, jak kód funguje.
+
 Lauren mluví na konferenci AI Engineer, v pořadu Syntax a v rozhovoru s Mattem Pocockem. V pořadu Lightcone vystupuje společně s Romanem Ugartem. Turing Post nabízí komentář. Ad označuje reklamu. U mých cvičení slouží další odkazy k širšímu tématu. Z přepisu samotného nelze poznat, co přesně se dělo na obrazovce. U streamu 71 chybí začátek před 12:16.
 
 ## Kde pokračovat

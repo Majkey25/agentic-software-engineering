@@ -162,7 +162,15 @@
 | 159 | [13.14 Jak zabránit opakování chyby?](13.md#1314-jak-zabránit-opakování-chyby) |
 | 160 | [13.15 Kde má smysl zasáhnout jako první?](13.md#1315-kde-má-smysl-zasáhnout-jako-první) |
 | 161 | [13.16 Jak zkrátit testy bez ztráty kontroly?](13.md#1316-jak-zkrátit-testy-bez-ztráty-kontroly) |
-| 162 | [14.1 Přežije poznámka návrat ke starší verzi?](14.md#141-přežije-poznámka-návrat-ke-starší-verzi) |
-| 163 | [14.2 Proč se druhý počítač neaktualizoval?](14.md#142-proč-se-druhý-počítač-neaktualizoval) |
-| 164 | [14.3 Kdo už může opravu používat?](14.md#143-kdo-už-může-opravu-používat) |
-| 165 | [14.4 Ověř opravu přímo v běžící aplikaci](14.md#144-ověř-opravu-přímo-v-běžící-aplikaci) |
+| 162 | [13.17 Jak může vzniknout druhá rezervace?](13.md#1317-jak-může-vzniknout-druhá-rezervace) |
+| 163 | [13.18 Co po přerušení dokončí práci?](13.md#1318-co-po-přerušení-dokončí-práci) |
+| 164 | [13.19 Jak odhalit chybu bez hlášení?](13.md#1319-jak-odhalit-chybu-bez-hlášení) |
+| 165 | [13.20 Které pokyny si zaslouží místo?](13.md#1320-které-pokyny-si-zaslouží-místo) |
+| 166 | [13.21 Kdy má agent vyrušit člověka?](13.md#1321-kdy-má-agent-vyrušit-člověka) |
+| 167 | [13.22 Je chyba tam, kde ji hledáš?](13.md#1322-je-chyba-tam-kde-ji-hledáš) |
+| 168 | [13.23 Kde další změna ušetří práci?](13.md#1323-kde-další-změna-ušetří-práci) |
+| 169 | [13.24 Jak si ověřit, že rozumíš kódu?](13.md#1324-jak-si-ověřit-že-rozumíš-kódu) |
+| 170 | [14.1 Přežije poznámka návrat ke starší verzi?](14.md#141-přežije-poznámka-návrat-ke-starší-verzi) |
+| 171 | [14.2 Proč se druhý počítač neaktualizoval?](14.md#142-proč-se-druhý-počítač-neaktualizoval) |
+| 172 | [14.3 Kdo už může opravu používat?](14.md#143-kdo-už-může-opravu-používat) |
+| 173 | [14.4 Ověř opravu přímo v běžící aplikaci](14.md#144-ověř-opravu-přímo-v-běžící-aplikaci) |

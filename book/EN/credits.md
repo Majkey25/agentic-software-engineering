@@ -10,6 +10,8 @@ Exercise figures are illustrative unless I give their origin. I adapted the prom
 
 Theo Browne (t3.gg) showed me how to divide an investigation across threads and weigh the benefits and risks of changes separately. From Lauren Tan (@poteto) I took the idea of giving an agent a running app and turning repeated review comments into checks in code.
 
+Marko Marinovic looks for failures between writes. Matt Pocock revisits the steps of a task and Simon Willison lets readers explore how code works.
+
 Lauren speaks at AI Engineer, on Syntax and in an interview with Matt Pocock. Lightcone features Tan and Roman Ugarte. Turing Post offers commentary. Ad marks sponsorship. References on practice pages provide background. A transcript alone cannot tell you exactly what happened on screen. The start of stream 71 before 12:16 is missing.
 
 ## Where to go next

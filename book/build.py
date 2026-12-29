@@ -7,7 +7,7 @@ import pymupdf as pdf
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/Majkey25/agentic-software-engineering"
-EDITION = "7.2"
+EDITION = "7.3"
 INK, TEAL, DIM, RULE, PALE, WHITE = [
     pdf.sRGB_to_pdf(c) for c in (0x152643, 0x006960, 0x42546B, 0xCCDAD9, 0xEBF6F3, 0xFFFFFF)
 ]
@@ -35,6 +35,9 @@ def read(lang):
     for path in sorted((ROOT / lang).glob("[0-9][0-9].md")):
         name, *sections = path.read_text(encoding="utf-8").split("\n## ")
         for n, section in enumerate(sections, 1):
+            # GitHub offers a copy button for fenced prompts. Reflow them like quoted prompts.
+            section = re.sub(r"(?ms)^```text\n(.+?)\n```$",
+                             lambda m: "> " + " ".join(m[1].splitlines()), section)
             title, *blocks, related, links = [s for s in section.splitlines() if s]
             assert title.startswith(f"{int(path.stem)}.{n} ")
             assert blocks[-1].startswith("> "), title

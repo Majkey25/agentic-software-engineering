@@ -1,6 +1,6 @@
 # How I work with AI agents
 
-**Matěj Teplý · Jak pracuji s AI agenty · Vydání 7.2 / Edition 7.2 · 166 stran / pages**
+**Matěj Teplý · Jak pracuji s AI agenty · Vydání 7.3 / Edition 7.3 · 174 stran / pages**
 
 | | PDF | GitHub | |
 | --- | --- | --- | --- |
@@ -27,9 +27,25 @@ Pokud příkaz `python` chybí, zkus `python3` nebo ve Windows `py -3.12`. If `p
 
 [Jak využít čas před obnovou limitu](book/CS/13.md#1311-jak-využít-zbývající-tokeny-před-obnovou-limitu) · [How to use spare capacity before a reset](book/EN/13.md#1311-how-to-use-spare-tokens-before-a-reset)
 
-Na stranách 156 až 161 si vybereš úlohu podle času a limitu. Deset upravených zadání podle [Theových příspěvků](https://theo-prompts-3yjpl7.jartifacts.dev/) pokrývá měření výkonu, chyby agentů, údržbu kódu, náklady, třídění hlášení i testy.
+Vyber si jedno z **26 zadání** na stranách 157 až 169. Připiš rozsah, povolené podklady, limit a čas ukončení. Zadání v knize jsou upravená. Původní znění najdeš ve sbírkách [Thea Browna](https://theo-prompts-3yjpl7.jartifacts.dev/) a [Marka Marinovice](https://theo-prompts-3yjpl7.jartifacts.dev/marko).
 
-On pages 156 to 161, choose a task that fits the remaining time and allowance. Ten prompts adapted from [Theo’s posts](https://theo-prompts-3yjpl7.jartifacts.dev/) cover performance, agent failures, code maintenance, costs, issue triage and tests.
+Pick one of **26 prompts** on pages 157 to 169. Add scope, permitted inputs, budget and deadline. These are adaptations. Each pair links to its sources.
+
+| PDF | Autor / Author | Česky | English |
+| ---: | --- | --- | --- |
+| 157 | Theo Browne | [Historie](book/CS/13.md#01-co-se-dá-zjistit-z-historie) · [Vytížení](book/CS/13.md#02-pomůže-přidat-dalšího-agenta) | [History](book/EN/13.md#01-what-history-can-tell-you) · [Resource use](book/EN/13.md#02-would-another-agent-help) |
+| 158 | Theo Browne | [Volání nástrojů](book/CS/13.md#03-na-které-volání-čekáš-nejdéle) · [Zrychlení aplikace](book/CS/13.md#04-co-by-přineslo-desetinásobné-zrychlení) | [Tool calls](book/EN/13.md#03-which-call-costs-the-most-waiting-time) · [App speed](book/EN/13.md#04-what-would-a-tenfold-speedup-buy) |
+| 159 | Theo Browne | [Selhání agenta](book/CS/13.md#05-proměň-selhání-ve-zkoušku-agenta) · [Zbytečný kód](book/CS/13.md#06-kdo-tu-funkci-potřebuje) | [Agent failures](book/EN/13.md#05-turn-a-failure-into-an-agent-evaluation) · [Redundant code](book/EN/13.md#06-who-still-needs-this-function) |
+| 160 | Theo Browne | [Náklady](book/CS/13.md#07-který-dotaz-prodražuje-běžný-úkon) · [Hlášení a PR](book/CS/13.md#08-která-hlášení-a-pr-ještě-potřebují-zásah) | [Costs](book/EN/13.md#07-which-query-drives-up-the-cost-of-a-routine-action) · [Issues and PRs](book/EN/13.md#08-which-issues-and-prs-still-need-attention) |
+| 161 | Theo Browne | [Hodnota testů](book/CS/13.md#09-který-test-se-vyplatí-ponechat) · [Čekání na CI](book/CS/13.md#10-kolik-čekání-ušetří-rychlejší-ci) | [Test value](book/EN/13.md#09-which-test-earns-its-place) · [CI waits](book/EN/13.md#10-how-much-waiting-would-faster-ci-save) |
+| 162 | Marko Marinovic | [Skryté stavy](book/CS/13.md#m1-které-kombinace-dat-systém-připouští) · [Souběžné zápisy](book/CS/13.md#m2-co-když-dva-lidé-vyberou-totéž-místo) | [Implicit states](book/EN/13.md#m1-which-combinations-does-the-system-allow) · [Concurrent writes](book/EN/13.md#m2-what-if-two-people-choose-the-same-seat) |
+| 163 | Marko Marinovic | [Výpadky](book/CS/13.md#m3-kdo-si-všimne-rozdělané-operace) · [Návrat verze](book/CS/13.md#m4-přečte-starý-program-novou-zprávu) | [Interruptions](book/EN/13.md#m3-who-notices-a-partial-operation) · [Rollback](book/EN/13.md#m4-can-the-old-program-read-a-new-message) |
+| 164 | Marko Marinovic | [Tiché chyby](book/CS/13.md#m5-kdy-systém-mlčí) · [Rozpory v datech](book/CS/13.md#m6-kde-vzniká-platná-hodnota) | [Silent failures](book/EN/13.md#m5-when-does-the-system-stay-silent) · [Conflicting data](book/EN/13.md#m6-which-value-wins) |
+| 165 | Lauren Tan | [Pokyny](book/CS/13.md#l1-co-se-zhorší-po-zkrácení-pokynů) · [Mapa funkcí](book/CS/13.md#l2-najde-nový-agent-funkci-podle-návodu) | [Instructions](book/EN/13.md#l1-what-gets-worse-with-shorter-instructions) · [Feature map](book/EN/13.md#l2-can-a-fresh-agent-find-the-feature) |
+| 166 | Lauren Tan | [Návrat k práci](book/CS/13.md#l3-co-se-změnilo-od-poslední-zprávy) · [Události](book/CS/13.md#l4-kolik-kontrol-by-mohlo-odpadnout) | [Catch up](book/EN/13.md#l3-what-changed-since-my-last-message) · [Event triggers](book/EN/13.md#l4-how-many-checks-could-we-skip) |
+| 167 | Lauren Tan | [Ověření domněnky](book/CS/13.md#l5-který-pokus-vyvrátí-zadání) · [Diagramy stavů](book/CS/13.md#l6-kde-na-sebe-dvě-části-čekají) | [Test a premise](book/EN/13.md#l5-which-experiment-could-disprove-the-brief) · [State diagrams](book/EN/13.md#l6-where-do-two-parts-wait-on-each-other) |
+| 168 | Matt Pocock | [Návrh rozhraní](book/CS/13.md#p1-co-by-se-přesunulo-po-zrušení-vrstvy) · [Rozbor práce](book/CS/13.md#p2-kde-se-agent-zbytečně-vrátil-na-začátek) | [Interfaces](book/EN/13.md#p1-what-would-move-if-we-removed-a-layer) · [Retrospective](book/EN/13.md#p2-why-did-the-agent-start-over) |
+| 169 | Simon Willison | [Průchod kódem](book/CS/13.md#s1-kudy-projde-jedna-zpráva) · [Interaktivní příklad](book/CS/13.md#s2-co-uvidíš-při-změně-jednoho-čísla) | [Code walkthrough](book/EN/13.md#s1-which-path-does-one-message-take) · [Interactive example](book/EN/13.md#s2-what-happens-when-you-change-one-number) |
 
 ## Obsah / Contents
 
@@ -47,15 +63,15 @@ On pages 156 to 161, choose a task that fits the remaining time and allowance. T
 | 116–124 | [Data a obnova po chybě](book/CS/10.md) | [Data and recovery](book/EN/10.md) |
 | 125–136 | [Měření výkonu](book/CS/11.md) | [Measuring performance](book/EN/11.md) |
 | 137–145 | [Jak porovnat dva postupy](book/CS/12.md) | [Comparing approaches](book/EN/12.md) |
-| 146–161 | [Čas, cena a výsledky](book/CS/13.md) | [Time, cost and results](book/EN/13.md) |
-| 162–165 | [Od vydání k uživateli](book/CS/14.md) | [From release to user](book/EN/14.md) |
-| 166 | [O zdrojích a příkladech](book/CS/credits.md) | [Sources and examples](book/EN/credits.md) |
+| 146–169 | [Čas, cena a výsledky](book/CS/13.md) | [Time, cost and results](book/EN/13.md) |
+| 170–173 | [Od vydání k uživateli](book/CS/14.md) | [From release to user](book/EN/14.md) |
+| 174 | [O zdrojích a příkladech](book/CS/credits.md) | [Sources and examples](book/EN/credits.md) |
 
 ## Jak dokončit PR / Finish a pull request
 
-Na straně 96 převádíš hlášení na návrh změny. Vyřeš připomínky na stranách 87–89. Pak si na stranách 103–105 vyzkoušej, co zůstává v platnosti po dalším commitu. Na straně 162 otestuj návrat ke starší verzi a na straně 165 ověř, co uživatel skutečně dostal.
+Na straně 96 převádíš hlášení na návrh změny. Vyřeš připomínky na stranách 87–89. Pak si na stranách 103–105 vyzkoušej, co zůstává v platnosti po dalším commitu. Na straně 170 otestuj návrat ke starší verzi a na straně 173 ověř, co uživatel skutečně dostal.
 
-Turn an issue into a proposed change on page 96. Resolve review findings on pages 87–89. On pages 103–105, test what still holds after another commit. Rehearse a rollback on page 162 and check the version the user actually received on page 165.
+Turn an issue into a proposed change on page 96. Resolve review findings on pages 87–89. On pages 103–105, test what still holds after another commit. Rehearse a rollback on page 170 and check the version the user actually received on page 173.
 
 ## Šablony pro projekt / Project templates
 

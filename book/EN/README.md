@@ -162,7 +162,15 @@
 | 159 | [13.14 How do we keep a mistake from recurring?](13.md#1314-how-do-we-keep-a-mistake-from-recurring) |
 | 160 | [13.15 Where should we intervene first?](13.md#1315-where-should-we-intervene-first) |
 | 161 | [13.16 How can we speed up tests without missing bugs?](13.md#1316-how-can-we-speed-up-tests-without-missing-bugs) |
-| 162 | [14.1 Will a note survive a rollback?](14.md#141-will-a-note-survive-a-rollback) |
-| 163 | [14.2 Why did the second machine stay behind?](14.md#142-why-did-the-second-machine-stay-behind) |
-| 164 | [14.3 Who can use the fix today?](14.md#143-who-can-use-the-fix-today) |
-| 165 | [14.4 Verify the fix in the running app](14.md#144-verify-the-fix-in-the-running-app) |
+| 162 | [13.17 How can a second booking slip through?](13.md#1317-how-can-a-second-booking-slip-through) |
+| 163 | [13.18 What completes interrupted work?](13.md#1318-what-completes-interrupted-work) |
+| 164 | [13.19 How can a failure go unnoticed?](13.md#1319-how-can-a-failure-go-unnoticed) |
+| 165 | [13.20 Which instructions earn their space?](13.md#1320-which-instructions-earn-their-space) |
+| 166 | [13.21 When should an agent interrupt you?](13.md#1321-when-should-an-agent-interrupt-you) |
+| 167 | [13.22 Are you looking in the right place?](13.md#1322-are-you-looking-in-the-right-place) |
+| 168 | [13.23 Where will a change save work next time?](13.md#1323-where-will-a-change-save-work-next-time) |
+| 169 | [13.24 How can you check your understanding?](13.md#1324-how-can-you-check-your-understanding) |
+| 170 | [14.1 Will a note survive a rollback?](14.md#141-will-a-note-survive-a-rollback) |
+| 171 | [14.2 Why did the second machine stay behind?](14.md#142-why-did-the-second-machine-stay-behind) |
+| 172 | [14.3 Who can use the fix today?](14.md#143-who-can-use-the-fix-today) |
+| 173 | [14.4 Verify the fix in the running app](14.md#144-verify-the-fix-in-the-running-app) |
