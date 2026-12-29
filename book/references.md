@@ -232,6 +232,32 @@ R113 · [Theo’s coding agent prompts · ten collected examples](https://theo-p
 
 R114 · [Theo Browne · 24 December 2026 · original thread](https://x.com/theo/status/2136193752117252340)
 
-Lekce 13.11 až 13.16 používají vlastní příklady. Odkazy Prompt 01 až 10 míří na odpovídající zadání ve sbírce R113. Čísla videí mají vlastní řadu.
+R115 · [Marko Marinovic · six additional prompts](https://theo-prompts-3yjpl7.jartifacts.dev/marko)
 
-Lessons 13.11 to 13.16 use original examples. Links labeled Prompt 01 to 10 open the corresponding entries in collection R113. Video numbers are separate.
+R116 · [Marko Marinovic · X](https://x.com/markomarinovic/status/2136861596882231364)
+
+R117 · [Lauren Tan · Instruction audit](https://x.com/poteto/status/2128595523787431957)
+
+R118 · [Lauren Tan · Feature map](https://x.com/poteto/status/2082874054483255805)
+
+R119 · [Lauren Tan · Catching up](https://x.com/poteto/status/2109024196760305861)
+
+R120 · [Lauren Tan · Event triggers](https://x.com/poteto/status/2127826975704088770)
+
+R121 · [Lauren Tan · Challenge assumptions and test behavior](https://x.com/poteto/status/2097380152703615396)
+
+R122 · [Lauren Tan · State diagrams](https://x.com/poteto/status/2119521036660314339)
+
+R123 · [Cursor · maintain-verification-skill](https://github.com/cursor/plugins/blob/21a2ea88a5d73022a8f8079f6a710399e343113b/pstack/skills/maintain-verification-skill/SKILL.md)
+
+R124 · [Matt Pocock · improve-codebase-architecture](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/improve-codebase-architecture/SKILL.md)
+
+R125 · [Matt Pocock · retro](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/retro/SKILL.md)
+
+R126 · [Simon Willison · linear walkthroughs](https://simonwillison.net/guides/agentic-engineering-patterns/linear-walkthroughs/)
+
+R127 · [Simon Willison · interactive explanations](https://simonwillison.net/guides/agentic-engineering-patterns/interactive-explanations/)
+
+V lekcích 13.11 až 13.24 najdeš vlastní příklady a upravená zadání. Odkazy Prompt 01 až 10 a Marko M1 až M6 vedou k úplným předlohám. U Thea začínáme návrhem změny. Originály někdy počítají i s otevřením a sloučením PR. U Marka nejdřív nech druhého čtenáře zpochybnit všechny nálezy. Cvičení L1 až L6, P1 až P2 a S1 až S2 vycházejí z odkazovaných postupů. Číslování videí je samostatné.
+
+Lessons 13.11 to 13.24 use worked examples and adapted prompts. Prompt 01 to 10 and Marko M1 to M6 link to the full originals. The Theo exercises start with proposals. Some originals also call for opening and merging PRs. In Marko’s series, let another reader challenge every finding before fixes. L1 to L6, P1 to P2 and S1 to S2 are exercises based on the linked methods. Videos have separate numbers.
