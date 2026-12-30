@@ -1,8 +1,8 @@
 # Video inventory / Přehled videí
 
-[České lekce](../../book/CS) · [English lessons](../../book/EN) · [v6 → v7.3](../../book/migration.md)
+[České lekce](../../book/CS) · [English lessons](../../book/EN) · [v6 → v7.4](../../book/migration.md)
 
-Tabulka uvádí začátek prvního a posledního dostupného úseku. Čísla ve sloupci CS / EN odpovídají stranám vydání 7.3. Každý odkaz otevře lekci se zdroji a časy. U streamu 71 chybí záznam řeči před 12:16. V hlavní tabulce je 21 299 úseků, číslovaných od jedničky v každém videu. Přepisy nezveřejňujeme. Samotné titulky nedokládají obraz ani současné chování produktu.
+Tabulka uvádí začátek prvního a posledního dostupného úseku. Čísla ve sloupci CS / EN odpovídají stranám vydání 7.4. Každý odkaz otevře lekci se zdroji a časy. U streamu 71 chybí záznam řeči před 12:16. V hlavní tabulce je 21 299 úseků, číslovaných od jedničky v každém videu. Přepisy nezveřejňujeme. Samotné titulky nedokládají obraz ani současné chování produktu.
 
 The inventory covers 70 regular uploads on [Theo’s channel](https://www.youtube.com/@theo/videos) from 26 August through 26 December 2026, one stream and four videos featuring or discussing Lauren Tan. Dates use Central European time. Shorts, private uploads and other streams fall outside this set. A fresh collection from the YouTube transcript panels matched the earlier counts, start times of the first and last cues, sequential numbering and nonempty text. Times are cue starts. This check cannot establish what appeared on screen or detect words omitted by the caption provider.
 

@@ -4,7 +4,7 @@
 
 U každé lekce najdeš odkazy přímo na podklady. Číslo za jménem označuje video v přehledu. Čas tě přenese k rozhovoru nebo ukázce. Písmeno R odkazuje na seznam dalších zdrojů.
 
-Čísla ve cvičeních jsou modelová, pokud u nich výslovně neuvádím původ. Ukázková zadání jsem upravil pro knihu. Chování nástrojů, ceny i dostupné volby si ověř ve své verzi.
+Čísla ve cvičeních jsou modelová, pokud u nich výslovně neuvádím původ. V lekci 13.25 najdeš český překlad mého původního anglického zadání. Chování nástrojů, ceny i dostupné volby si ověř ve své verzi.
 
 ## Od koho jsem se učil
 

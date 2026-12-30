@@ -170,7 +170,8 @@
 | 167 | [13.22 Je chyba tam, kde ji hledáš?](13.md#1322-je-chyba-tam-kde-ji-hledáš) |
 | 168 | [13.23 Kde další změna ušetří práci?](13.md#1323-kde-další-změna-ušetří-práci) |
 | 169 | [13.24 Jak si ověřit, že rozumíš kódu?](13.md#1324-jak-si-ověřit-že-rozumíš-kódu) |
-| 170 | [14.1 Přežije poznámka návrat ke starší verzi?](14.md#141-přežije-poznámka-návrat-ke-starší-verzi) |
-| 171 | [14.2 Proč se druhý počítač neaktualizoval?](14.md#142-proč-se-druhý-počítač-neaktualizoval) |
-| 172 | [14.3 Kdo už může opravu používat?](14.md#143-kdo-už-může-opravu-používat) |
-| 173 | [14.4 Ověř opravu přímo v běžící aplikaci](14.md#144-ověř-opravu-přímo-v-běžící-aplikaci) |
+| 170–171 | [13.25 Kdy méně tokenů znamená víc práce?](13.md#1325-kdy-méně-tokenů-znamená-víc-práce) |
+| 172 | [14.1 Přežije poznámka návrat ke starší verzi?](14.md#141-přežije-poznámka-návrat-ke-starší-verzi) |
+| 173 | [14.2 Proč se druhý počítač neaktualizoval?](14.md#142-proč-se-druhý-počítač-neaktualizoval) |
+| 174 | [14.3 Kdo už může opravu používat?](14.md#143-kdo-už-může-opravu-používat) |
+| 175 | [14.4 Ověř opravu přímo v běžící aplikaci](14.md#144-ověř-opravu-přímo-v-běžící-aplikaci) |
