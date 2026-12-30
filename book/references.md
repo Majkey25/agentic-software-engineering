@@ -261,3 +261,9 @@ R127 · [Simon Willison · interactive explanations](https://simonwillison.net/g
 V lekcích 13.11 až 13.24 najdeš vlastní příklady a upravená zadání. Odkazy Prompt 01 až 10 a Marko M1 až M6 vedou k úplným předlohám. U Thea začínáme návrhem změny. Originály někdy počítají i s otevřením a sloučením PR. U Marka nejdřív nech druhého čtenáře zpochybnit všechny nálezy. Cvičení L1 až L6, P1 až P2 a S1 až S2 vycházejí z odkazovaných postupů. Číslování videí je samostatné.
 
 Lessons 13.11 to 13.24 use worked examples and adapted prompts. Prompt 01 to 10 and Marko M1 to M6 link to the full originals. The Theo exercises start with proposals. Some originals also call for opening and merging PRs. In Marko’s series, let another reader challenge every finding before fixes. L1 to L6, P1 to P2 and S1 to S2 are exercises based on the linked methods. Videos have separate numbers.
+
+[13.25 Česky](CS/13.md#1325-kdy-méně-tokenů-znamená-víc-práce) · [13.25 English](EN/13.md#1325-when-do-fewer-tokens-mean-more-work)
+
+Agent Efficiency & Token Waste Audit napsal Matěj Teplý. Vychází z Theových zadání 02, 03 a 05.
+
+Matěj Teplý wrote Agent Efficiency & Token Waste Audit. Theo’s Compute usage, Tool calls and Agent evals prompts inspired it.

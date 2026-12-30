@@ -1,6 +1,6 @@
 # How I work with AI agents
 
-**Matěj Teplý · Jak pracuji s AI agenty · Vydání 7.3 / Edition 7.3 · 174 stran / pages**
+**Matěj Teplý · Jak pracuji s AI agenty · Vydání 7.4 / Edition 7.4 · 176 stran / pages**
 
 | | PDF | GitHub | |
 | --- | --- | --- | --- |
@@ -27,9 +27,13 @@ Pokud příkaz `python` chybí, zkus `python3` nebo ve Windows `py -3.12`. If `p
 
 [Jak využít čas před obnovou limitu](book/CS/13.md#1311-jak-využít-zbývající-tokeny-před-obnovou-limitu) · [How to use spare capacity before a reset](book/EN/13.md#1311-how-to-use-spare-tokens-before-a-reset)
 
-Vyber si jedno z **26 zadání** na stranách 157 až 169. Připiš rozsah, povolené podklady, limit a čas ukončení. Zadání v knize jsou upravená. Vycházejí z obou sbírek ([Theo](https://theo-prompts-3yjpl7.jartifacts.dev/) a [Marko](https://theo-prompts-3yjpl7.jartifacts.dev/marko)) a deseti námětů dalších autorů. U každé dvojice najdeš zdroje.
+Vyber si z **27 zadání** na stranách 157 až 171. Připiš rozsah, povolené podklady, limit a čas ukončení. Prvních 26 zadání jsem upravil podle sbírek [Thea](https://theo-prompts-3yjpl7.jartifacts.dev/) a [Marka](https://theo-prompts-3yjpl7.jartifacts.dev/marko) a deseti námětů dalších autorů.
 
-Pick one of **26 prompts** on pages 157 to 169. Add scope, permitted inputs, budget and deadline. The exercises adapt all prompts from [Theo](https://theo-prompts-3yjpl7.jartifacts.dev/) and [Marko](https://theo-prompts-3yjpl7.jartifacts.dev/marko), plus ten ideas from other authors. Each pair links to its sources.
+Choose from **27 prompts** on pages 157 to 171. Add scope, permitted inputs, budget and deadline. I adapted the first 26 from [Theo](https://theo-prompts-3yjpl7.jartifacts.dev/) and [Marko](https://theo-prompts-3yjpl7.jartifacts.dev/marko) and ten ideas from other authors.
+
+**Agent Efficiency & Token Waste Audit · Matěj Teplý** · [Český překlad](book/CS/13.md#1325-kdy-méně-tokenů-znamená-víc-práce) · [Original English prompt](book/EN/13.md#1325-when-do-fewer-tokens-mean-more-work)
+
+Kdy se úspora 30 % tokenů prodraží? V mém zadání započítáš i opravy a ověření výsledku. How can a 30% saving backfire? My prompt counts fixes and verification as part of the task.
 
 | PDF | Autor / Author | Česky | English |
 | ---: | --- | --- | --- |
@@ -46,6 +50,7 @@ Pick one of **26 prompts** on pages 157 to 169. Add scope, permitted inputs, bud
 | 167 | Lauren Tan | [Ověření domněnky](book/CS/13.md#l5-který-pokus-vyvrátí-zadání) · [Diagramy stavů](book/CS/13.md#l6-kde-na-sebe-dvě-části-čekají) | [Test a premise](book/EN/13.md#l5-which-experiment-could-disprove-the-brief) · [State diagrams](book/EN/13.md#l6-where-do-two-parts-wait-on-each-other) |
 | 168 | Matt Pocock | [Návrh rozhraní](book/CS/13.md#p1-co-by-se-přesunulo-po-zrušení-vrstvy) · [Rozbor práce](book/CS/13.md#p2-kde-se-agent-zbytečně-vrátil-na-začátek) | [Interfaces](book/EN/13.md#p1-what-would-move-if-we-removed-a-layer) · [Retrospective](book/EN/13.md#p2-why-did-the-agent-start-over) |
 | 169 | Simon Willison | [Průchod kódem](book/CS/13.md#s1-kudy-projde-jedna-zpráva) · [Interaktivní příklad](book/CS/13.md#s2-co-uvidíš-při-změně-jednoho-čísla) | [Code walkthrough](book/EN/13.md#s1-which-path-does-one-message-take) · [Interactive example](book/EN/13.md#s2-what-happens-when-you-change-one-number) |
+| 170–171 | Matěj Teplý | [Audit práce agentů](book/CS/13.md#1325-kdy-méně-tokenů-znamená-víc-práce) | [Agent efficiency audit](book/EN/13.md#1325-when-do-fewer-tokens-mean-more-work) |
 
 ## Obsah / Contents
 
@@ -63,15 +68,15 @@ Pick one of **26 prompts** on pages 157 to 169. Add scope, permitted inputs, bud
 | 116–124 | [Data a obnova po chybě](book/CS/10.md) | [Data and recovery](book/EN/10.md) |
 | 125–136 | [Měření výkonu](book/CS/11.md) | [Measuring performance](book/EN/11.md) |
 | 137–145 | [Jak porovnat dva postupy](book/CS/12.md) | [Comparing approaches](book/EN/12.md) |
-| 146–169 | [Čas, cena a výsledky](book/CS/13.md) | [Time, cost and results](book/EN/13.md) |
-| 170–173 | [Od vydání k uživateli](book/CS/14.md) | [From release to user](book/EN/14.md) |
-| 174 | [O zdrojích a příkladech](book/CS/credits.md) | [Sources and examples](book/EN/credits.md) |
+| 146–171 | [Čas, cena a výsledky](book/CS/13.md) | [Time, cost and results](book/EN/13.md) |
+| 172–175 | [Od vydání k uživateli](book/CS/14.md) | [From release to user](book/EN/14.md) |
+| 176 | [O zdrojích a příkladech](book/CS/credits.md) | [Sources and examples](book/EN/credits.md) |
 
 ## Jak dokončit PR / Finish a pull request
 
-Na straně 96 převádíš hlášení na návrh změny. Vyřeš připomínky na stranách 87–89. Pak si na stranách 103–105 vyzkoušej, co zůstává v platnosti po dalším commitu. Na straně 170 otestuj návrat ke starší verzi a na straně 173 ověř, co uživatel skutečně dostal.
+Na straně 96 převádíš hlášení na návrh změny. Vyřeš připomínky na stranách 87–89. Pak si na stranách 103–105 vyzkoušej, co zůstává v platnosti po dalším commitu. Na straně 172 otestuj návrat ke starší verzi a na straně 175 ověř, co uživatel skutečně dostal.
 
-Turn an issue into a proposed change on page 96. Resolve review findings on pages 87–89. On pages 103–105, test what still holds after another commit. Rehearse a rollback on page 170 and check the version the user actually received on page 173.
+Turn an issue into a proposed change on page 96. Resolve review findings on pages 87–89. On pages 103–105, test what still holds after another commit. Rehearse a rollback on page 172 and check the version the user actually received on page 175.
 
 ## Šablony pro projekt / Project templates
 

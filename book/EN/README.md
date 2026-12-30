@@ -170,7 +170,8 @@
 | 167 | [13.22 Are you looking in the right place?](13.md#1322-are-you-looking-in-the-right-place) |
 | 168 | [13.23 Where will a change save work next time?](13.md#1323-where-will-a-change-save-work-next-time) |
 | 169 | [13.24 How can you check your understanding?](13.md#1324-how-can-you-check-your-understanding) |
-| 170 | [14.1 Will a note survive a rollback?](14.md#141-will-a-note-survive-a-rollback) |
-| 171 | [14.2 Why did the second machine stay behind?](14.md#142-why-did-the-second-machine-stay-behind) |
-| 172 | [14.3 Who can use the fix today?](14.md#143-who-can-use-the-fix-today) |
-| 173 | [14.4 Verify the fix in the running app](14.md#144-verify-the-fix-in-the-running-app) |
+| 170–171 | [13.25 When do fewer tokens mean more work?](13.md#1325-when-do-fewer-tokens-mean-more-work) |
+| 172 | [14.1 Will a note survive a rollback?](14.md#141-will-a-note-survive-a-rollback) |
+| 173 | [14.2 Why did the second machine stay behind?](14.md#142-why-did-the-second-machine-stay-behind) |
+| 174 | [14.3 Who can use the fix today?](14.md#143-who-can-use-the-fix-today) |
+| 175 | [14.4 Verify the fix in the running app](14.md#144-verify-the-fix-in-the-running-app) |

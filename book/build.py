@@ -1,5 +1,5 @@
 """Build the two editions from their chapter files. Run with Python 3.12."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
 import re
@@ -7,7 +7,7 @@ import pymupdf as pdf
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/Majkey25/agentic-software-engineering"
-EDITION = "7.3"
+EDITION = "7.4"
 INK, TEAL, DIM, RULE, PALE, WHITE = [
     pdf.sRGB_to_pdf(c) for c in (0x152643, 0x006960, 0x42546B, 0xCCDAD9, 0xEBF6F3, 0xFFFFFF)
 ]
@@ -24,6 +24,7 @@ class Lesson:
     blocks: list[str]
     urls: list[tuple[str, str]]
     related: str
+    continuation: str = ""
 
     @property
     def key(self):
@@ -35,17 +36,28 @@ def read(lang):
     for path in sorted((ROOT / lang).glob("[0-9][0-9].md")):
         name, *sections = path.read_text(encoding="utf-8").split("\n## ")
         for n, section in enumerate(sections, 1):
-            # GitHub offers a copy button for fenced prompts. Reflow them like quoted prompts.
-            section = re.sub(r"(?ms)^```text\n(.+?)\n```$",
-                             lambda m: "> " + " ".join(m[1].splitlines()), section)
-            title, *blocks, related, links = [s for s in section.splitlines() if s]
+            # Keep one GitHub copy button for a long prompt spanning two PDF pages.
+            lines, continuation = [], ""
+            parts = re.split(r"(?ms)^```text\n(.+?)\n```$", section)
+            for i, part in enumerate(parts):
+                if i % 2 == 0:
+                    lines.extend(s for s in part.splitlines() if s)
+                elif "\n\n" in part:
+                    assert not continuation and i == len(parts)-2, 'Only the last prompt can span pages'
+                    breaks = [m.start() for m in re.finditer("\n\n", part)]
+                    cut = min(breaks, key=lambda x: abs(2*x - len(part)))
+                    lines.append("> " + part[:cut])
+                    continuation = "> " + part[cut+2:]
+                else:
+                    lines.append("> " + " ".join(part.splitlines()))
+            title, *blocks, related, links = lines
             assert title.startswith(f"{int(path.stem)}.{n} ")
             assert blocks[-1].startswith("> "), title
             related = re.search(r"\[(\d+\.\d+) ", related)[1]
             urls = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", links)
             assert urls, title
             lessons.append(Lesson(name.splitlines()[0][2:], path.name, title,
-                                  blocks, urls, related))
+                                  blocks, urls, related, continuation))
     return lessons
 
 
@@ -80,9 +92,11 @@ class Book:
     def __init__(self, lang):
         self.lang = lang
         self.lessons = read(lang)
-        self.pages = {l.key: i for i, l in enumerate(self.lessons, 4)}
+        self.pages, self.n = {}, 4
+        for lesson in self.lessons:
+            self.pages[lesson.key] = self.n
+            self.n += 2 if lesson.continuation else 1
         self.by_key = {l.key: l for l in self.lessons}
-        self.n = len(self.lessons) + 4
         self.doc = pdf.open()
         blank = self.doc.new_page(width=W, height=H)
         for i, f in enumerate(FONTS):
@@ -191,11 +205,15 @@ class Book:
         assert i == 12 and y+34 < 790
         self.footer()
 
-    def lesson(self, lesson):
-        self.open(self.pages[lesson.key])
+    def lesson(self, lesson, part=1):
+        self.open(self.pages[lesson.key]+part-1)
         self.frame(lesson.chapter)
         self.put(L, 93, lesson.key, 15, 1, TEAL)
         title = lesson.title.split(" ", 1)[1]
+        if lesson.continuation:
+            title += f"  ({part}/2)"
+            if part == 2:
+                lesson = replace(lesson, blocks=[lesson.continuation])
         size = min(24, (R-L-63)/width(title, 1, 1))
         if size < 16:
             raise ValueError(title)
@@ -263,17 +281,21 @@ class Book:
             face = 1 if heading or checklist else 2 if command else 0
             text = raw.removeprefix("### ").removeprefix("> ").removeprefix("- [ ] ").strip().strip(chr(96))
             x = L + (16 if prompt else 24 if checklist else 0)
-            size = s * (1.13 if heading else 1.075 if not i else .89 if command else 1)
-            lines = wrap(text, size, face, R-x-(16 if prompt else 0))
+            size = s * (1.13 if heading else 1.075 if not i and not prompt else .89 if command else 1)
+            lines = [line for p in text.splitlines()
+                     for line in wrap(p, size, face, R-x-(16 if prompt else 0))]
             if prompt:
-                height = len(lines)*s*1.35+40
-                top = y+5 if paired else floor-height
+                height = (len(lines)*1.35 - lines.count(""))*s+40
+                top = y+5 if paired or lesson.continuation else floor-height
                 if y+5+height > floor:
                     return False
                 if draw:
                     self.rect(L, top, R, top+height, PALE)
                     self.rect(L, top, L+3, top+height, TEAL)
-                    self.put(x, top+18, self.tr("Zadání pro agenta", "Prompt for the agent"), 10, 1, TEAL)
+                    label = self.tr("Zadání pro agenta", "Prompt for the agent")
+                    if lesson.continuation:
+                        label += self.tr("  ·  Pošli obě části najednou", "  ·  Send both parts together")
+                    self.put(x, top+18, label, 10, 1, TEAL)
                 y = top+25+s
             elif heading or checklist:
                 y += .8*s
@@ -288,6 +310,9 @@ class Book:
                 w.text_color, w.fill_color = TEAL, WHITE
                 self.page.add_widget(w)
             for line in lines:
+                if not line:
+                    y += .35*s
+                    continue
                 if draw:
                     self.put(x, y, line, size, face, TEAL if heading or command else INK)
                 y += size*1.35
@@ -335,6 +360,8 @@ class Book:
                 outline.append([1, l.chapter, self.pages[l.key]])
             outline.append([2, l.title, self.pages[l.key]])
             self.lesson(l)
+            if l.continuation:
+                self.lesson(l, 2)
         self.credits()
         outline.append([1, self.tr("O zdrojích a příkladech", "Sources and examples"), self.n])
         self.doc.set_toc(outline)
@@ -343,6 +370,12 @@ class Book:
         self.doc.close()
         check = pdf.open(path)
         assert [x[:3] for x in check.get_toc()] == outline
+        for lesson in self.lessons:
+            if lesson.continuation:
+                page = self.pages[lesson.key]-1
+                for offset, block in enumerate((lesson.blocks[-1], lesson.continuation)):
+                    text = check[page+offset].get_text()
+                    assert " ".join(block[2:].split()) in " ".join(text.split()), lesson.title
         boxes, links = [], 0
         for p in check:
             words = p.get_text()
