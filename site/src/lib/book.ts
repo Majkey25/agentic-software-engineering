@@ -51,7 +51,11 @@ const read = (lang: Lang, file: string) =>
   readFileSync(resolve(ROOT, 'book', lang.toUpperCase(), file), 'utf8').replaceAll('\r\n', '\n');
 
 const escape = (text: string) =>
-  text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
 
 /** Point links between chapter files at the lesson pages and everything else at GitHub. */
 function resolveHref(lang: Lang, href: string): string {

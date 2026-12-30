@@ -29,7 +29,14 @@ const {
   pages: number;
   lang: string;
   other: string;
-  labels: { page: string; of: string; zoomIn: string; zoomOut: string; failed: string };
+  labels: {
+    page: string;
+    spread: string;
+    of: string;
+    zoomIn: string;
+    zoomOut: string;
+    failed: string;
+  };
 };
 /** Title and text address for every page, in order. */
 const index = JSON.parse(document.querySelector('#pages')!.textContent!) as [string, string][];
@@ -42,7 +49,7 @@ let at = 0;
 let aim = 0; // Where the last request points, even while its pages still load.
 let text: PageText[] | undefined;
 let query: string[] = [];
-let pushed = false;
+let closing = false;
 
 // Positions. In a spread, 0 is the closed cover and n shows pages 2n and 2n + 1.
 const last = () => (spread ? Math.floor(total / 2) : total - 1);
@@ -71,7 +78,14 @@ function pageElement(n: number): HTMLElement {
     img.alt = '';
     img.draggable = false;
     img.src = pageUrl(n);
-    img.addEventListener('error', () => el!.classList.add('failed'), { once: true });
+    img.addEventListener(
+      'error',
+      () => {
+        el!.classList.add('failed');
+        elements.delete(n); // The next visit tries again.
+      },
+      { once: true },
+    );
     el.dataset.failed = labels.failed;
     el.append(img);
     addText(el, n);
@@ -310,7 +324,7 @@ function announce(i: number) {
   const page = firstPage(i);
   const [title, address] = index[page - 1];
   const [a, b] = pagesAt(i);
-  count.textContent = `${labels.page} ${a && b ? `${a}–${b}` : page} ${labels.of} ${total}`;
+  count.textContent = `${a && b ? `${labels.spread} ${a}–${b}` : `${labels.page} ${page}`} ${labels.of} ${total}`;
   heading.textContent = title;
   slider.value = String(page);
   slider.setAttribute('aria-valuetext', `${labels.page} ${page}, ${title}`);
@@ -318,11 +332,26 @@ function announce(i: number) {
   book.style.setProperty('--read', String(i / last()));
   $<HTMLAnchorElement>('[data-text]').href = address;
   $<HTMLAnchorElement>('[data-other]').href = `${base}${other}/#${page}`;
-  $<HTMLButtonElement>('.turn.back').disabled = i === 0;
-  $<HTMLButtonElement>('.turn.on').disabled = i === last();
+  for (const [name, off] of [
+    ['back', i === 0],
+    ['on', i === last()],
+  ] as const) {
+    const button = $<HTMLButtonElement>(`.turn.${name}`);
+    // A disabled button loses focus, and the arrow keys with it.
+    if (off && button === document.activeElement) stage.focus();
+    button.disabled = off;
+  }
   document.querySelector('[data-lang-link]')?.setAttribute('href', `${base}${other}/`);
   history.replaceState(history.state, '', `#${page}`);
   if (page > 1) save('page', String(page));
+}
+
+/** Drop a request whose pages are still loading. */
+function forget() {
+  if (aim === at) return;
+  ticket++;
+  aim = at;
+  announce(at);
 }
 
 type How = 'turn' | 'key' | 'jump';
@@ -334,7 +363,7 @@ async function go(i: number, how: How = 'turn') {
     turn.goal = busy ? (turn.dir > 0 ? 1 : 0) : turn.dir > 0 ? 0 : 1;
     settle();
   }
-  if (i === at) return;
+  if (i === at) return forget();
   aim = i;
   announce(i);
   if (how === 'jump' || calm.matches || zoomed || (how === 'key' && busy)) {
@@ -360,7 +389,7 @@ const PEEK = 0.07;
 const isPeek = () => !!turn && !turn.held && turn.goal !== (turn.dir > 0 ? 1 : 0);
 
 function peek(dir: 1 | -1) {
-  if (turn || calm.matches || zoomed) return;
+  if (turn || aim !== at || calm.matches || zoomed) return;
   const to = at + dir;
   if (to < 0 || to > last()) return;
   begin(to, dir).goal = dir > 0 ? PEEK : 1 - PEEK;
@@ -387,6 +416,7 @@ function onDown(e: PointerEvent) {
 
 function onMove(e: PointerEvent) {
   if (!grab || e.pointerId !== grab.id) return;
+  if (!e.buttons) return void (grab = undefined);
   const dx = e.clientX - grab.x;
   if (!grab.dir) {
     if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - grab.y) * 1.2) return;
@@ -398,7 +428,7 @@ function onMove(e: PointerEvent) {
     }
     const to = at + dir;
     if (to < 0 || to > last()) return void (grab = undefined);
-    ticket++;
+    if (!turn) forget();
     if (!turn) begin(to, dir);
     turn!.held = true;
     dragged = true;
@@ -443,8 +473,11 @@ function onUp(e: PointerEvent) {
 function layout() {
   const box = stage.getBoundingClientRect();
   if (!box.width) return;
-  const page = firstPage(at);
+  // A resize ends a drag, and a turn in progress lands before pages are counted again.
+  grab = undefined;
+  book.classList.remove('held');
   if (turn) settle();
+  const page = firstPage(aim);
   const wide = box.width >= 820 && box.width / box.height > 1.12;
   const roomX = box.width - (wide ? 150 : box.width > 600 ? 144 : 0);
   const roomY = box.height - (box.width > 600 ? 28 : 0);
@@ -454,6 +487,7 @@ function layout() {
   w = Math.round(h / RATIO);
   h = Math.round(w * RATIO);
   drawings.clear();
+  ticket++;
   at = Math.min(last(), positionOf(page));
   book.style.setProperty('--w', `${w}px`);
   book.style.setProperty('--h', `${h}px`);
@@ -481,7 +515,7 @@ async function open(page: number, from: 'cover' | 'link') {
   if (dialog.open) return void go(positionOf(page));
   const reveal = () => {
     cover?.style.removeProperty('view-transition-name');
-    at = 0;
+    at = aim = 0;
     dialog.showModal();
     layout();
     if (from === 'link') {
@@ -507,26 +541,30 @@ async function open(page: number, from: 'cover' | 'link') {
     reveal();
     sides.right.style.setProperty('view-transition-name', 'book');
   });
-  await transition.finished;
+  await transition.finished.catch(() => {});
   sides.right.style.removeProperty('view-transition-name');
+  if (!dialog.open) return;
   void go(Math.max(1, positionOf(page)));
 }
 
 function close() {
-  if (pushed) history.back();
-  else {
+  if (closing) return;
+  if (history.state?.book) {
+    closing = true;
+    history.back();
+  } else {
     history.replaceState(null, '', location.pathname + location.search);
     sync();
   }
 }
 
 function sync() {
+  closing = false;
   const page = Number(/^#(\d+)$/.exec(location.hash)?.[1]);
   if (page >= 1 && page <= total) {
     if (!dialog.open) void open(page, 'link');
     else if (positionOf(page) !== aim) void go(positionOf(page));
   } else if (dialog.open) {
-    pushed = false;
     if (zoomed) zoom(false);
     if (turn) settle();
     dialog.close();
@@ -545,7 +583,6 @@ function resume() {
 
 function push(page: number) {
   history.pushState({ book: true }, '', `#${page}`);
-  pushed = true;
 }
 
 document.addEventListener('click', (e) => {
