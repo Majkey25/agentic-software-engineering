@@ -12,7 +12,7 @@ Pokud terminál nenajde `python`, zkus `python3 --version`, ve Windows také `py
 | ---: | --- | --- |
 | 4 | `python zdroje/decisions/read_state.py` | All three repeat. Only `mark_one` has the right effect. Všechny tři projdou opakováním. Jen `mark_one` změní správnou zprávu. |
 | 10 | `python output/demo/check_balance.py` | The recorded values cross zero at event 7 and end at −0.24 dB. The audio engine stays off. Záznam projde nulou v kroku 7 a skončí na −0,24 dB bez spuštění zvukového modulu. |
-| 70 | `python output/demo/thumbnail_order.py` | A thumbnail appears on B in the fourth simulation. The fifth uses an ID to restore it to A. Ve čtvrtém běhu se náhled ukáže u B. Pátý ho podle ID vrátí na A. |
+| 71 | `python output/demo/thumbnail_order.py` | A thumbnail appears on B in the fourth simulation. The fifth uses an ID to restore it to A. Ve čtvrtém běhu se náhled ukáže u B. Pátý ho podle ID vrátí na A. |
 
 ## Two stages of a PR check / Dvě fáze kontroly PR
 
@@ -25,10 +25,10 @@ python -m unittest discover -s zdroje/replay-lab -p replay.py
 python -m unittest discover -s zdroje/cases -p pr_batches.py
 ```
 
-1. **103** · A late success for commit A leaves B pending. At time 12 B fails. Pozdní výsledek A neplatí pro B. Kontrola B v čase 12 selže.
-2. **104** · At time 11 nothing is due. At 12 only batch B can resume. PR 41 has both records, PR 42 only its check and PR 43 neither. V čase 11 neobnovuj nic, ve 12 jen dávku B. U PR 41 platí oba záznamy. U PR 42 patří schválení ke starší verzi. U PR 43 ověř obojí.
+1. **105** · A late success for commit A leaves B pending. At time 12 B fails. Pozdní výsledek A neplatí pro B. Kontrola B v čase 12 selže.
+2. **106** · At time 11 nothing is due. At 12 only batch B can resume. PR 41 has both records, PR 42 only its check and PR 43 neither. V čase 11 neobnovuj nic, ve 12 jen dávku B. U PR 41 platí oba záznamy. U PR 42 patří schválení ke starší verzi. U PR 43 ověř obojí.
 
-For a real pull request on **105**, first confirm the repository. Replace 41 with the actual number. Ověř repozitář a nahraď 41 skutečným číslem PR. Jde o čtení stavu. Zkontroluj také pravidla cílové větve, otevřené diskuse a frontu sloučení. Prázdný výpis nepotvrzuje úspěch povinných kontrol.
+For a real pull request on **107**, first confirm the repository. Replace 41 with the actual number. Ověř repozitář a nahraď 41 skutečným číslem PR. Jde o čtení stavu. Zkontroluj také pravidla cílové větve, otevřené diskuse a frontu sloučení. Prázdný výpis nepotvrzuje úspěch povinných kontrol.
 
 ```sh
 gh pr view 41 --json state,isDraft,baseRefName,headRefOid,mergeable,mergeStateStatus,reviewDecision,statusCheckRollup
@@ -39,7 +39,7 @@ Use the merge panel or applicable repository rules for anything these commands d
 
 ## Score an observation / Vyhodnocení odpovědi
 
-**138** · `python zdroje/workshop/score_export.py zdroje/workshop/example-answer.json`
+**141** · `python zdroje/workshop/score_export.py zdroje/workshop/example-answer.json`
 
 Expect **2/3 and exit code 1**. The first pair differs at offset 1, counting from zero. In a separate answer file set the first verdict to `mismatch` and its `first_difference` to `1`. Run the same command with the new file to get 3/3 and exit 0. For a blind trial show only the two hex strings with an opaque ID and restore the scorer’s IDs after collection.
 

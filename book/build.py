@@ -7,7 +7,7 @@ import pymupdf as pdf
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/Majkey25/agentic-software-engineering"
-EDITION = "7.4"
+EDITION = "7.5"
 INK, TEAL, DIM, RULE, PALE, WHITE = [
     pdf.sRGB_to_pdf(c) for c in (0x152643, 0x006960, 0x42546B, 0xCCDAD9, 0xEBF6F3, 0xFFFFFF)
 ]
