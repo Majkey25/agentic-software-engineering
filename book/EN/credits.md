@@ -4,7 +4,7 @@
 
 Each lesson links directly to the material behind it. The number after a name identifies the video in the inventory. The time opens a passage in the discussion or demonstration. R numbers refer to the reading list.
 
-Exercise figures are illustrative unless I give their origin. Lesson 13.25 gives my original English prompt. Check tool behavior, pricing and options in the version you use.
+Exercise figures are illustrative unless I give their origin. I adapted 26 prompts for lessons 13.12 to 13.24. Lesson 13.25 contains my original English prompt. Check tool behavior, pricing and options in the version you use.
 
 ## Who I learned from
 
