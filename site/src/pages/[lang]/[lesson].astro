@@ -1,0 +1,102 @@
+---
+import Bar from '../../components/Bar.astro';
+import Icon from '../../components/Icon.astro';
+import Search from '../../components/Search.astro';
+import Layout from '../../layouts/Layout.astro';
+import { books, home, type Lesson } from '../../lib/book';
+import { langs, strings, type Lang } from '../../lib/i18n';
+
+export const getStaticPaths = () =>
+  langs.flatMap((lang) =>
+    books[lang].lessons.map((lesson, i, all) => ({
+      params: { lang, lesson: lesson.slug },
+      props: { lesson, prev: all[i - 1], next: all[i + 1] },
+    })),
+  );
+interface Props {
+  lesson: Lesson;
+  prev?: Lesson;
+  next?: Lesson;
+}
+const { lesson, prev, next } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = strings[lang];
+const url = (l: Lesson) => `${home(lang)}${l.slug}/`;
+const chapter = books[lang].chapters[lesson.chapter - 1];
+---
+
+<Layout
+  lang={lang}
+  title={`${lesson.title} | ${t.title}`}
+  description={lesson.summary}
+  path={`${lesson.slug}/`}
+  type="article"
+  prev={prev && url(prev)}
+  next={next && url(next)}
+>
+  <Bar lang={lang} path={`${lesson.slug}/`}>
+    <a
+      class="tool"
+      href={`${home(lang)}#${lesson.page}`}
+      aria-label={t.bookLabel}
+      title={t.bookLabel}
+    >
+      <Icon name="book" />
+      <span>{t.book}</span>
+    </a>
+  </Bar>
+  <div class="reading">
+    <main id="content">
+      <article data-again={t.copy} data-copied={t.copied} data-failed={t.copyFailed}>
+        <h1>
+          <span>{lesson.key}</span>
+          {lesson.title}
+        </h1>
+        <Fragment set:html={lesson.html} />
+        <dl class="refs">
+          <dt>{t.related}</dt>
+          <dd>
+            <a href={lesson.related.href}>{lesson.related.label}</a>
+          </dd>
+          <dt>{t.sources}</dt>
+          <dd>
+            {lesson.sources.map((s) => (
+              <a href={s.href}>{s.label}</a>
+            ))}
+          </dd>
+        </dl>
+      </article>
+      <nav class="turns" aria-label={`${t.prevLesson}, ${t.nextLesson}`}>
+        {prev && (
+          <a href={url(prev)} rel="prev">
+            <small>{t.prevLesson}</small>
+            {prev.title}
+          </a>
+        )}
+        {next && (
+          <a href={url(next)} rel="next">
+            <small>{t.nextLesson}</small>
+            {next.title}
+          </a>
+        )}
+      </nav>
+    </main>
+    <nav class="chapter" aria-labelledby="chapter-title">
+      <h2 id="chapter-title">{chapter.title}</h2>
+      <ol>
+        {chapter.lessons.map((l) => (
+          <li>
+            <a href={url(l)} aria-current={l.key === lesson.key ? 'page' : undefined}>
+              <span>{l.key}</span>
+              {l.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </div>
+  <Search lang={lang} />
+  <script>
+    import '../../scripts/lesson';
+  </script>
+</Layout>

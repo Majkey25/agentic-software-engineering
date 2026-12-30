@@ -1,0 +1,28 @@
+---
+import '../styles/site.css';
+import { home } from '../lib/book';
+import { langs, strings } from '../lib/i18n';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Stránka tu není / Page not found</title>
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body class="choose">
+    <main>
+      <h1>
+        <span lang="cs">Tahle stránka tu není.</span> This page does not exist.
+      </h1>
+      {langs.map((l) => (
+        <a href={home(l)} lang={l}>
+          {strings[l].title}
+        </a>
+      ))}
+    </main>
+  </body>
+</html>

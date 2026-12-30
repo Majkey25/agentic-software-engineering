@@ -16,6 +16,8 @@ Lauren mluví na konferenci AI Engineer, v pořadu Syntax a v rozhovoru s Mattem
 
 ## Kde pokračovat
 
+[Interaktivní kniha na webu](https://majkey25.github.io/agentic-software-engineering/cs/)
+
 [Obsah a ukázky na GitHubu](https://github.com/Majkey25/agentic-software-engineering/tree/main/book/CS)
 
 [Přehled videí a omezení přepisů](https://github.com/Majkey25/agentic-software-engineering/blob/main/zdroje/decisions/coverage.md)

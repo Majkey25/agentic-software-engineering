@@ -6,7 +6,7 @@ The cover and three menus (1, 2, 126 and 163) lead to the new cover, contents an
 
 Titulní stranu a tři rozcestníky (1, 2, 126 a 163) nahrazují strany 1–3. Zdroje ze stran 74–81 najdeš v seznamu literatury, u lekcí a na poslední straně. Tabulka ukazuje hlavní místo, kam jsme každé téma přesunuli.
 
-| v6 | v7.5 | Česky | English |
+| v6 | v7.6 | Česky | English |
 | ---: | ---: | --- | --- |
 | 3 | 6 | [1.3 Kdo vlastně spustil příkaz?](CS/01.md#13-kdo-vlastně-spustil-příkaz) | [1.3 Who ran the command?](EN/01.md#13-who-ran-the-command) |
 | 4 | 9 | [1.6 Kam zmizely dva bajty?](CS/01.md#16-kam-zmizely-dva-bajty) | [1.6 Where did two bytes go?](EN/01.md#16-where-did-two-bytes-go) |

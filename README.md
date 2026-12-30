@@ -1,11 +1,13 @@
 # How I work with AI agents
 
-**Matěj Teplý · Jak pracuji s AI agenty · Vydání 7.5 / Edition 7.5 · 179 stran / pages**
+**Matěj Teplý · Jak pracuji s AI agenty · Vydání 7.6 / Edition 7.6 · 179 stran / pages**
 
-| | PDF | GitHub | |
-| --- | --- | --- | --- |
-| Česky | [Stáhnout PDF](https://github.com/Majkey25/agentic-software-engineering/releases/latest/download/Agentic-Software-Engineering-CS.pdf) | [Všechny lekce](book/CS/README.md) | [Vybrat podle úkolu](book/CS/tasks.md) |
-| English | [Download PDF](https://github.com/Majkey25/agentic-software-engineering/releases/latest/download/Agentic-Software-Engineering-EN.pdf) | [All lessons](book/EN/README.md) | [Find a task](book/EN/tasks.md) |
+[**Číst online / Read online**](https://majkey25.github.io/agentic-software-engineering/)
+
+| | Web | PDF | GitHub | |
+| --- | --- | --- | --- | --- |
+| Česky | [Otevřít knihu](https://majkey25.github.io/agentic-software-engineering/cs/) | [Stáhnout PDF](https://github.com/Majkey25/agentic-software-engineering/releases/latest/download/Agentic-Software-Engineering-CS.pdf) | [Všechny lekce](book/CS/README.md) | [Vybrat podle úkolu](book/CS/tasks.md) |
+| English | [Open the book](https://majkey25.github.io/agentic-software-engineering/en/) | [Download PDF](https://github.com/Majkey25/agentic-software-engineering/releases/latest/download/Agentic-Software-Engineering-EN.pdf) | [All lessons](book/EN/README.md) | [Find a task](book/EN/tasks.md) |
 
 ## První pokus / First exercise
 

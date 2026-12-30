@@ -1,0 +1,39 @@
+---
+import '../styles/site.css';
+import { home } from '../lib/book';
+import { langs, strings } from '../lib/i18n';
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How I work with AI agents | Jak pracuji s AI agenty</title>
+    <meta name="description" content={strings.en.description} />
+    <link rel="canonical" href={new URL(home('en'), Astro.site).href} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <meta property="og:title" content={strings.en.title} />
+    <meta property="og:description" content={strings.en.description} />
+    <meta property="og:image" content={new URL(`${base}share-en.png`, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline define:vars={{ base }}>
+      let lang;
+      try {
+        lang = localStorage.getItem('ase:lang');
+      } catch {}
+      lang ??= navigator.languages.some((l) => /^(cs|sk)\b/i.test(l)) ? 'cs' : 'en';
+      location.replace(`${base}${lang}/${location.hash}`);
+    </script>
+  </head>
+  <body class="choose">
+    <main>
+      {langs.map((l) => (
+        <a href={home(l)} lang={l}>
+          {strings[l].title}
+        </a>
+      ))}
+    </main>
+  </body>
+</html>
