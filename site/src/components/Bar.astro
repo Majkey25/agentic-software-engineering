@@ -1,0 +1,43 @@
+---
+import { books, home } from '../lib/book';
+import { otherLang, strings, type Lang } from '../lib/i18n';
+import Icon from './Icon.astro';
+
+const {
+  lang,
+  path = '',
+  brand = true,
+} = Astro.props as { lang: Lang; path?: string; brand?: boolean };
+const t = strings[lang];
+const other = otherLang(lang);
+---
+
+<a class="skip" href="#content">
+  {t.skip}
+</a>
+<header class="bar">
+  {brand ? (
+    <a class="brand" href={home(lang)}>
+      {t.title}
+    </a>
+  ) : (
+    <span class="brand">
+      {t.edition} {books[lang].edition}
+    </span>
+  )}
+  <button type="button" class="tool" data-search aria-label={t.searchLabel}>
+    <Icon name="search" />
+    <span>{t.search}</span>
+  </button>
+  <slot />
+  <a
+    class="tool"
+    data-lang-link
+    href={`${home(other)}${path}`}
+    hreflang={other}
+    lang={other}
+    aria-label={t.otherLabel}
+  >
+    <span class="keep">{other.toUpperCase()}</span>
+  </a>
+</header>

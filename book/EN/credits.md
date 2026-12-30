@@ -16,6 +16,8 @@ Lauren speaks at AI Engineer, on Syntax and in an interview with Matt Pocock. Li
 
 ## Where to go next
 
+[Interactive book on the web](https://majkey25.github.io/agentic-software-engineering/en/)
+
 [Contents and examples on GitHub](https://github.com/Majkey25/agentic-software-engineering/tree/main/book/EN)
 
 [Videos and caption limits](https://github.com/Majkey25/agentic-software-engineering/blob/main/zdroje/decisions/coverage.md)

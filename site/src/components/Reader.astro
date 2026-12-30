@@ -1,0 +1,94 @@
+---
+import { books, home, pdfFile } from '../lib/book';
+import { otherLang, strings, type Lang } from '../lib/i18n';
+import Icon from './Icon.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = strings[lang];
+const book = books[lang];
+const other = otherLang(lang);
+const data = {
+  base: import.meta.env.BASE_URL,
+  pages: book.pages,
+  lang,
+  other,
+  labels: {
+    page: t.page,
+    spread: t.spread,
+    of: t.of,
+    zoomIn: t.zoomIn,
+    zoomOut: t.zoomOut,
+    failed: t.pageFailed,
+  },
+};
+---
+
+<dialog id="reader" class="reader" aria-label={t.title} data-book={JSON.stringify(data)}>
+  <header>
+    <button type="button" class="tool" data-close aria-label={t.close} title={t.close}>
+      <Icon name="close" />
+    </button>
+    <p class="now" aria-live="polite"></p>
+    <button type="button" class="tool" data-search aria-label={t.searchLabel} title={t.searchLabel}>
+      <Icon name="search" />
+      <span>{t.search}</span>
+    </button>
+    <a class="tool" data-text href={home(lang)} aria-label={t.textLabel} title={t.textLabel}>
+      <Icon name="text" />
+      <span>{t.text}</span>
+    </a>
+    <button
+      type="button"
+      class="tool"
+      data-zoom
+      aria-pressed="false"
+      aria-label={t.zoomIn}
+      title={t.zoomIn}
+    >
+      <Icon name="zoom" />
+    </button>
+    <a class="tool wide" href={pdfFile(lang)} download aria-label={t.download} title={t.download}>
+      <Icon name="download" />
+    </a>
+    <a
+      class="tool"
+      data-other
+      href={home(other)}
+      hreflang={other}
+      lang={other}
+      aria-label={t.otherLabel}
+    >
+      <span class="keep">{other.toUpperCase()}</span>
+    </a>
+  </header>
+  <div class="stage" tabindex="-1" autofocus>
+    <div class="book">
+      <div class="side left"></div>
+      <div class="side right"></div>
+      <canvas class="sheet" aria-hidden="true"></canvas>
+      <div class="edge back" aria-hidden="true"></div>
+      <div class="edge on" aria-hidden="true"></div>
+    </div>
+  </div>
+  <button type="button" class="turn back" aria-label={t.prev}>
+    <Icon name="back" />
+  </button>
+  <button type="button" class="turn on" aria-label={t.next}>
+    <Icon name="on" />
+  </button>
+  <footer>
+    <div class="scrub">
+      <div class="chapters" aria-hidden="true">
+        {book.chapters.map((c, i) => (
+          <i style={`flex:${(book.chapters[i + 1]?.page ?? book.pages + 1) - (i ? c.page : 1)}`} />
+        ))}
+      </div>
+      <input type="range" min="1" max={book.pages} value="1" aria-label={t.scrub} />
+      <output></output>
+    </div>
+    <p class="count"></p>
+  </footer>
+</dialog>
+<script>
+  import '../scripts/reader';
+</script>

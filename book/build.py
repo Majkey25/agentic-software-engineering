@@ -7,7 +7,8 @@ import pymupdf as pdf
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/Majkey25/agentic-software-engineering"
-EDITION = "7.5"
+WEB = "https://majkey25.github.io/agentic-software-engineering"
+EDITION = "7.6"
 INK, TEAL, DIM, RULE, PALE, WHITE = [
     pdf.sRGB_to_pdf(c) for c in (0x152643, 0x006960, 0x42546B, 0xCCDAD9, 0xEBF6F3, 0xFFFFFF)
 ]
@@ -168,6 +169,8 @@ class Book:
             self.link((L, y-25, R, y+17), dest)
         self.put(L, 766, "Matěj Teplý", 17, 1, WHITE)
         self.put(R, 766, "GitHub", 14, 1, mint, REPO, True)
+        self.put(R-width("GitHub", 14, 1)-24, 766, self.tr("Číst na webu", "Read online"), 14, 1, mint,
+                 f"{WEB}/{self.lang.lower()}/", True)
 
     def contents(self):
         self.open(2)

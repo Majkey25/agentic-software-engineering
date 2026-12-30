@@ -1,0 +1,50 @@
+---
+import { books, home } from '../lib/book';
+import { strings, type Lang } from '../lib/i18n';
+import { pageIndex } from '../lib/pages';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = strings[lang];
+const base = import.meta.env.BASE_URL;
+---
+
+<script
+  is:inline
+  type="application/json"
+  id="pages"
+  set:html={JSON.stringify(pageIndex(lang, books[lang]))}
+/>
+<dialog
+  id="search"
+  class="search"
+  closedby="any"
+  aria-labelledby="search-title"
+  data-text={`${base}text/${lang}.json`}
+  data-home={home(lang)}
+  data-hint={t.searchHint}
+  data-loading={t.searchLoading}
+  data-none={t.searchNone}
+  data-failed={t.searchFailed}
+>
+  <form>
+    <h1 id="search-title" class="visually-hidden">
+      {t.searchLabel}
+    </h1>
+    <input
+      type="search"
+      name="q"
+      aria-label={t.searchLabel}
+      placeholder={t.searchLabel}
+      autocomplete="off"
+      autofocus
+    />
+    <button type="button" class="plain" aria-label={t.closeSearch}>
+      {t.close.split(' ')[0]}
+    </button>
+  </form>
+  <p role="status">{t.searchHint}</p>
+  <ol></ol>
+</dialog>
+<script>
+  import '../scripts/search';
+</script>

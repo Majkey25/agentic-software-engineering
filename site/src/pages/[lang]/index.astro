@@ -1,0 +1,125 @@
+---
+import Bar from '../../components/Bar.astro';
+import Reader from '../../components/Reader.astro';
+import Search from '../../components/Search.astro';
+import Layout from '../../layouts/Layout.astro';
+import { books, home, pdfFile, REPO } from '../../lib/book';
+import { langs, strings, type Lang } from '../../lib/i18n';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = strings[lang];
+const book = books[lang];
+const pages = `${import.meta.env.BASE_URL}pages/${lang}/`;
+---
+
+<Layout lang={lang} title={t.title} description={t.description}>
+  <div class="hero">
+    <Bar lang={lang} brand={false} />
+    <main id="content" class="opening">
+      <div class="words">
+        <h1>{t.title}</h1>
+        <p>{t.lead(book.lessons.length)}</p>
+        <div class="actions">
+          <button type="button" class="primary" data-open="2" data-resume={t.resume}>
+            {t.open}
+          </button>
+          <a href={pdfFile(lang)} download>
+            {t.download}
+          </a>
+        </div>
+      </div>
+      <button type="button" class="volume" data-open="2" tabindex="-1" aria-hidden="true">
+        <span class="back"></span>
+        <span class="block"></span>
+        <img class="under" src={`${pages}3.svg`} width="595" height="842" alt="" />
+        <img
+          class="cover"
+          src={`${pages}1.svg`}
+          width="595"
+          height="842"
+          alt=""
+          fetchpriority="high"
+        />
+      </button>
+    </main>
+  </div>
+
+  <section id="tasks" class="tasks" aria-labelledby="tasks-title">
+    <h2 id="tasks-title">{t.tasks}</h2>
+    <dl>
+      {book.tasks.map((task) => (
+        <div>
+          <dt>{task.label}</dt>
+          <dd>
+            {task.links.map((l) => (
+              <a href={l.href} data-page={l.page}>
+                {l.label}
+              </a>
+            ))}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section id="contents" class="contents" aria-labelledby="contents-title">
+    <div class="list">
+      <div class="top">
+        <h2 id="contents-title">{t.contents}</h2>
+        <fieldset class="mode">
+          <legend>{t.mode}</legend>
+          <label>
+            <input type="radio" name="mode" value="book" checked />
+            {t.modeBook}
+          </label>
+          <label>
+            <input type="radio" name="mode" value="text" />
+            {t.modeText}
+          </label>
+        </fieldset>
+      </div>
+      {book.chapters.map((c, i) => (
+        <details name="chapter" open={i === 0}>
+          <summary data-page={c.page}>
+            <span>{c.number}</span>
+            {c.title}
+          </summary>
+          <ol>
+            {c.lessons.map((l) => (
+              <li>
+                <a href={`${home(lang)}${l.slug}/`} data-page={l.page}>
+                  <span>{l.key}</span>
+                  {l.title}
+                  <span>{l.page}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      ))}
+    </div>
+    <div class="preview" data-pages={pages} aria-hidden="true">
+      <img src={`${pages}4.svg`} width="595" height="842" alt="" loading="lazy" />
+    </div>
+  </section>
+
+  <footer id="about" class="about">
+    <p>
+      {t.edition} {book.edition}. Matěj Teplý
+    </p>
+    <a href={`${REPO}`}>{t.source}</a>
+    <a href={`#${book.pages}`}>
+      {lang === 'cs' ? 'O zdrojích a příkladech' : 'Sources and examples'}
+    </a>
+    <a href={pdfFile(lang)} download>
+      {t.download}
+    </a>
+  </footer>
+
+  <Reader lang={lang} />
+  <Search lang={lang} />
+  <script>
+    import '../../scripts/contents';
+  </script>
+</Layout>
